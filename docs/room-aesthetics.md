@@ -120,6 +120,10 @@ Commit the source, run `build-dist` and commit `dist/`, run the suite, and
 run `node tools/live-compare.mjs --ref origin/main`. Then push, open the PR,
 merge, and deploy with `wrangler pages deploy dist --project-name=artbitrage
 --branch=main --commit-hash=<merge>`. Afterwards run `live-compare` again,
-compare the new files' hashes live and look at the page in a browser. Each
-step waits for Yu's go-ahead; finishing the build is not a reason to
-publish it.
+compare the new files' hashes live and look at the page in a browser. Before
+deploying, note the current production Pages deployment id as the rollback.
+A deploy that only changes pages people see can go ahead under Yu's standing
+yes for human-facing frontends, on the Mac where he gave it (the Air);
+anywhere else, ask him first. A deploy that changes what agents read
+(`functions/`, `llms.txt`, `api-explorer.html`, or data files the API serves)
+waits for his word.
