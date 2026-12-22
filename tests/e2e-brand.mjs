@@ -21,7 +21,7 @@ const ico = read('favicon.ico');
 assert.equal(ico.readUInt16LE(2), 1, 'favicon.ico is an icon'); assert.equal(ico[6], 32, 'favicon.ico holds a 32px frame');
 const webmanifest = JSON.parse(text('site.webmanifest'));
 assert.equal(webmanifest.short_name, 'Artbitrage');
-assert.equal(webmanifest.theme_color, '#121018');
+assert.equal(webmanifest.theme_color, '#e2b23d');
 for (const icon of webmanifest.icons) {
   assert.deepEqual(pngSize(read(icon.src.slice(1))), icon.sizes.split('x').map(Number), `${icon.src} matches its declared size`);
 }
@@ -51,7 +51,7 @@ const ROOMS = { index: 'home', visit: 'visit', elements: 'elements', noticing: '
   catalog: 'catalog', pigments: 'pigments', psyche: 'psyche' };
 assert.doesNotMatch(headOf(text('still-we-meet.html')), /<link\b|og:image/, 'still-we-meet.html keeps its zero-link head');
 mirrored('still-we-meet.html');
-const THEME = { index: '#121018', visit: '#17271f', elements: '#1e2922', noticing: '#eeece3', unsigned: '#1c211d',
+const THEME = { index: '#e2b23d', visit: '#17271f', elements: '#1e2922', noticing: '#eeece3', unsigned: '#1c211d',
   'behind-the-work': '#242d27', trip: '#19231e', psyche: '#100f10' };
 const ICON_PAGES = [...Object.keys(ROOMS), '404', 'api-explorer', 'logos', 'nen-combat', 'nen-tuner', 'whitehack'];
 for (const page of ICON_PAGES) {

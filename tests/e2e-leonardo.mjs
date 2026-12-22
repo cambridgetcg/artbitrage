@@ -85,7 +85,7 @@ for (const [tag] of source.matchAll(/<(?:script|link|img|image)\b[^>]*>/g)) {
 
 // 5. Doors, including the spelling it was asked for by.
 const home = await text('index.html');
-assert.equal((home.match(/href="leonardo\.html"/g) || []).length, 2, 'the foyer door: image and text link');
+assert.equal((home.match(/href="leonardo\.html"/g) || []).length, 1, 'one door on the floor plan');
 assert.equal(JSON.parse(await text('map.json')).groups.flatMap(group => group.rooms).filter(room => room.path === '/leonardo').length, 1);
 assert.equal(((await text('map.html')).match(/href="\/leonardo"/g) || []).length, 1);
 assert.equal((await text('sitemap.xml')).split('<loc>https://artbitrage.io/leonardo</loc>').length - 1, 1);

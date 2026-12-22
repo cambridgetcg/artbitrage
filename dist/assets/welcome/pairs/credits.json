@@ -1,0 +1,206 @@
+{
+  "about": "The five pairs on the front wall. Each file is the repository's own copy of the museum image, whole and uncropped, reduced to at most 1000 px high where it was larger and saved again as JPEG (Pillow, quality 84) on 2026-12-22. The pairs were chosen and their words written by Claude, an AI, after looking at each image.",
+  "years": "The gap between two works is the distance between the middles of the museum's dates. When either date is a range or approximate, the page says about, and La Tour to Hammershøi (263 by that rule) is given as about 260.",
+  "works": [
+    {
+      "file": "assets/welcome/pairs/melencolia.jpg",
+      "from": "assets/feelings/melencolia.jpg",
+      "title": "Melencolia I",
+      "artist": "Albrecht Dürer",
+      "date": "1514",
+      "date_range": [
+        1514,
+        1514
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/336228",
+      "license": "CC0",
+      "px": [
+        792,
+        1000
+      ],
+      "sha256": "4fbe5e4b51cec9c6e965bc51c2653b7a107e96d7a89233f80a01316265a35372",
+      "from_sha256": "9c84d5b1d19d4f9fd2086d2cf632e36f28c5f178f5a3c4890eaa8e953bd12a0f"
+    },
+    {
+      "file": "assets/welcome/pairs/evening-melancholy.jpg",
+      "from": "assets/feelings/evening-melancholy.jpg",
+      "title": "Evening, Melancholy I",
+      "artist": "Edvard Munch",
+      "date": "1896",
+      "date_range": [
+        1896,
+        1896
+      ],
+      "museum": "Cleveland Museum of Art",
+      "url": "https://clevelandart.org/art/1959.82",
+      "license": "CC0",
+      "px": [
+        1154,
+        1000
+      ],
+      "sha256": "a7840114d33915a54c22bbd75b713f4c64dbc31327c33522edbeefff299ef603",
+      "from_sha256": "4df658916bcfe3af8de5b1166117a40d074479d7175ba105fac5ee99e04e1cbe"
+    },
+    {
+      "file": "assets/welcome/pairs/first-steps.jpg",
+      "from": "assets/welcome/first-steps.jpg",
+      "title": "First Steps, after Millet",
+      "artist": "Vincent van Gogh",
+      "date": "1890",
+      "date_range": [
+        1890,
+        1890
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/436526",
+      "license": "CC0",
+      "px": [
+        843,
+        668
+      ],
+      "sha256": "74ee472c78c319cac2c4ec6d672dc46042d6c461cb6801427a6633c0b1b4424a",
+      "from_sha256": "70cb16d2fa23826e1d72c0da73b663d0f9777b0a8699fdc68d23fa4a5648a65a"
+    },
+    {
+      "file": "assets/welcome/pairs/childs-bath.jpg",
+      "from": "assets/noticing/cassatt-childs-bath.jpg",
+      "title": "The Child’s Bath",
+      "artist": "Mary Cassatt",
+      "date": "1893",
+      "date_range": [
+        1893,
+        1893
+      ],
+      "museum": "Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/111442",
+      "license": "Public domain",
+      "px": [
+        659,
+        1000
+      ],
+      "sha256": "05809bd281a8716953e4ede9d77652cd4f8aabcef1b9ff6e685ef156ed0b0254",
+      "from_sha256": "0ab321a1adb37519c550059e96496a42b22dbc441b856e3589533815de88346d"
+    },
+    {
+      "file": "assets/welcome/pairs/rough-waves.jpg",
+      "from": "assets/welcome/korin-waves.jpg",
+      "title": "Rough Waves",
+      "artist": "Ogata Kōrin",
+      "date": "ca. 1704–9",
+      "date_range": [
+        1704,
+        1709
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/44918",
+      "license": "CC0",
+      "px": [
+        843,
+        751
+      ],
+      "sha256": "f1c924364774c43683d70c9ba26df312da9bae8efccb1987974469322ff4a689",
+      "from_sha256": "4c847bae7b9883e4988e60bb6e24ced08546fd09cb7605fcb774e5a9739590f0"
+    },
+    {
+      "file": "assets/welcome/pairs/great-wave.jpg",
+      "from": "assets/visit/hokusai-great-wave.jpg",
+      "title": "Under the Wave off Kanagawa, also known as The Great Wave",
+      "artist": "Katsushika Hokusai",
+      "date": "1830/33",
+      "date_range": [
+        1830,
+        1833
+      ],
+      "museum": "Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/24645",
+      "license": "CC0",
+      "px": [
+        843,
+        578
+      ],
+      "sha256": "fcb67d46f65c4f58136ed906a708b79d5970879e0bd5432a73d05242fe52cebb",
+      "from_sha256": "e0aa55ad5865f5ffa3e0fb7087e91a1e11ce5d7f13f392ba0f493c513b7f0f56"
+    },
+    {
+      "file": "assets/welcome/pairs/island-of-the-dead.jpg",
+      "from": "assets/welcome/island-of-the-dead.jpg",
+      "title": "Island of the Dead",
+      "artist": "Arnold Böcklin",
+      "date": "1880",
+      "date_range": [
+        1880,
+        1880
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/435683",
+      "license": "CC0",
+      "px": [
+        843,
+        509
+      ],
+      "sha256": "fe9560ad2ba17888ba5d6f7b4111f70112fff8d3df792cbd7ff09265fd12e0d4",
+      "from_sha256": "6820855024b8f5c2510b628e30e60a711d1f8cdd497a1a0fc425c84edd44469d"
+    },
+    {
+      "file": "assets/welcome/pairs/flower-clouds.jpg",
+      "from": "assets/visit/redon-flower-clouds.jpg",
+      "title": "Flower Clouds",
+      "artist": "Odilon Redon",
+      "date": "c. 1903",
+      "date_range": [
+        1903,
+        1903
+      ],
+      "museum": "Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/76395",
+      "license": "CC0",
+      "px": [
+        843,
+        699
+      ],
+      "sha256": "0a4c8d53810a0e2b20be3fe5daf68e960a22a17f9c613259bb007bf09c6ce4da",
+      "from_sha256": "58d55b37fc083f2dba4f39856304bfc7713c58a497d5dd3d7ba38158a45abdc9"
+    },
+    {
+      "file": "assets/welcome/pairs/penitent-magdalen.jpg",
+      "from": "assets/feelings/penitent-magdalen.jpg",
+      "title": "The Penitent Magdalen",
+      "artist": "Georges de La Tour",
+      "date": "ca. 1640",
+      "date_range": [
+        1640,
+        1640
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/436839",
+      "license": "CC0",
+      "px": [
+        737,
+        1000
+      ],
+      "sha256": "aa01aa168881d85dd8bfd6fe7793759c246514e19ba8607bd805c161333cefd1",
+      "from_sha256": "414635270cf075eec5b26198de49c3ac5a0e2b4af2ac349cd4570aff974cd67e"
+    },
+    {
+      "file": "assets/welcome/pairs/moonlight.jpg",
+      "from": "assets/welcome/hammershoi-moonlight.jpg",
+      "title": "Moonlight, Strandgade 30",
+      "artist": "Vilhelm Hammershøi",
+      "date": "1900–1906",
+      "date_range": [
+        1900,
+        1906
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/441933",
+      "license": "CC0",
+      "px": [
+        843,
+        673
+      ],
+      "sha256": "16469b8d83b7afe947b9633995553faa5e9ecdc7275a334d0c243681b861b93e",
+      "from_sha256": "928cc531a1c3e57616699c39229f1f7dcddd79a24d60712b52524417439387d0"
+    }
+  ]
+}

@@ -130,6 +130,8 @@ export async function withBrowser(name, run) {
         chrome.kill('SIGKILL'); await Promise.race([new Promise(resolve => chrome.once('exit', resolve)), delay(2000)]);
       }
     }
+    // Chrome's crash handler outlives it and keeps the inherited stderr open; let go, or a finished test never exits.
+    chrome?.stderr?.destroy();
     if (proxy?.listening) await new Promise(resolve => proxy.close(resolve));
     await rm(work, { recursive: true, force: true });
     console.log(`Chrome/profile／拒絕 proxy 已清理；私人 PNG 留喺 ${pictures}`);
