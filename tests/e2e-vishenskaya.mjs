@@ -138,6 +138,11 @@ assert.equal((source.match(/<p class="label">A reading<\/p>/g) || []).length, 3)
 assert.equal((source.match(/<p class="returned" data-returned>/g) || []).length, 3);
 assert.match(source, /The artist has published no note for this work/, 'Poignant Wonder: no invented artist note');
 assert.match(source, /not the artist’s statements/);
+assert.match(await text('dist/_headers'), /\/assets\/vishenskaya\/\*\n  X-Robots-Tag: noindex/, 'her image files ask not to be indexed, wherever they are shown');
+const sitting = source.slice(source.indexOf('<dialog class="sit"'), source.indexOf('</dialog>'));
+assert.equal((sitting.match(/© the artist/g) || []).length, 3, 'the sitting names her under every painting');
+assert.ok(sitting.includes('Only at this distance does the image fully reveal itself, returning the gaze as much as it receives it.'), 'the sitting ends in her own words');
+for (const [, question] of source.matchAll(/<span class="returned-text" aria-live="polite">([^<]+)</g)) assert.ok(sitting.includes(question), 'the sitting asks what the room asks');
 
 // 5. Accessibility and page hygiene.
 for (const [, id] of source.matchAll(/<a class="panel"[^>]*aria-describedby="([^"]+)"/g)) {
@@ -162,8 +167,8 @@ assert.match(source, /id="corridor-hold"/, 'the moving corridor can be held stil
 
 // 6. Doors: the foyer, the visitor guide, the sitemap and the short paths lead here once each.
 const home = await text('index.html');
-assert.equal((home.match(/href="vishenskaya\.html"/g) || []).length, 3, 'the foyer door (image and text link) and the footer credit for the foyer palette');
-assert.match(home, /class="footer-palette">The foyer’s sky, floor and thread of gold come from Anna Vishenskaya’s panels/);
+assert.equal((home.match(/href="vishenskaya\.html"/g) || []).length, 1, 'one door on the floor plan');
+assert.doesNotMatch(home, /Anna Vishenskaya’s panels/, 'the front page no longer wears her palette, so it no longer claims to');
 assert.match(home, /© the artist/);
 assert.ok(JSON.parse(await text('map.json')).groups.flatMap(group => group.rooms).filter(room => room.path === '/vishenskaya').length === 1);
 assert.equal(((await text('map.html')).match(/href="\/vishenskaya"/g) || []).length, 1);
@@ -255,6 +260,48 @@ if (process.argv.includes('--browser')) await withBrowser('vishenskaya', async b
   await b.shot('desktop-artist', '#artist');
   await b.shot('desktop-footer', '.colophon');
 
+  // The sitting: the light moves only while the visitor doesn't.
+  const light = () => b.evaluate(`Number(document.querySelector('#sit').style.getPropertyValue('--p'))`);
+  const sat = () => b.evaluate(`({ open: document.querySelector('#sit').open, step: document.querySelector('#sit').dataset.step, visible: [...document.querySelectorAll('.sit-page, .sit-work')].filter(el => !el.hidden).map(el => el.dataset.light || el.id), next: document.querySelector('#sit-next').textContent })`);
+  await b.click('#sit-open');
+  assert.deepEqual((await sat()).visible, ['sit-start']);
+  await b.click('#sit-begin');
+  assert.deepEqual([(await sat()).step, await light()], ['down', 0], 'it begins in the dark');
+  await until(async () => await light() > .002, 'held still, the light starts', 9000);
+  assert.equal(await b.evaluate(`document.querySelector('#sit').classList.contains('is-still')`), true, 'and the controls step aside');
+  await b.evaluate(`document.querySelector('#sit').dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }))`);
+  const waiting = await light();
+  await new Promise(resolve => setTimeout(resolve, 700));
+  assert.equal(await light(), waiting, 'movement makes the light wait, and never takes any away');
+  assert.equal(await b.evaluate(`document.querySelector('#sit').classList.contains('is-still')`), false);
+  for (const [index, step] of ['down', 'out', 'up'].entries()) {
+    assert.equal((await sat()).step, step);
+    await b.click('#sit-next');
+    assert.deepEqual(await b.evaluate(`(() => { const style = getComputedStyle(document.querySelector('.sit-work.is-lit:not([hidden]) img')); return [style.maskImage, style.opacity, style.filter]; })()`), ['none', '1', 'none'], `${step}: lit, nothing is laid over her image`);
+    await new Promise(resolve => setTimeout(resolve, 1900));
+    await b.shot(`desktop-sitting-${step}`);
+    assert.equal((await sat()).next, index < 2 ? 'The next painting' : 'Finish');
+    await b.click('#sit-next');
+  }
+  assert.deepEqual((await sat()).visible, ['sit-end']);
+  await b.shot('desktop-sitting-end');
+  // Nine more, each with the words she wrote for it, and a way back to choose again.
+  const nine = await b.evaluate(`[...document.querySelectorAll('.sit-more button')].map(el => el.textContent)`);
+  assert.deepEqual(nine, wallWorks.map(work => work.title));
+  for (const [index, title] of nine.entries()) {
+    await b.click(`.sit-more button:nth-child(${index + 1})`);
+    assert.equal((await sat()).step, 'from'); assert.equal((await sat()).next, 'Light it now');
+    await b.click('#sit-next');
+    const shown = await b.evaluate(`(() => { const work = document.querySelector('.sit-work.is-lit:not([hidden])'); return { label: work.getAttribute('aria-label'), caption: work.querySelector('figcaption').textContent, mask: getComputedStyle(work.querySelector('img')).maskImage, words: document.querySelector('#${wallWorks[index].id} .words').textContent.trim() }; })()`);
+    assert.equal(shown.label, title); assert.equal(shown.mask, 'none');
+    assert.ok(shown.caption.includes('© the artist') && shown.caption.includes('In the artist’s words') && shown.caption.includes(shown.words), `${title}: her words, unchanged`);
+    assert.equal((await sat()).next, 'Choose another');
+    await b.click('#sit-next');
+    assert.deepEqual((await sat()).visible, ['sit-end']);
+  }
+  await b.click('#sit-stay');
+  await until(() => b.evaluate(`!document.querySelector('#sit').open && document.activeElement === document.querySelector('#sit-open')`), 'leaving gives focus back');
+
   // Reduced motion: no corridor animation and no hold button to press.
   await b.media([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await b.load({ html, path: '/vishenskaya.html', route });
@@ -272,6 +319,15 @@ if (process.argv.includes('--browser')) await withBrowser('vishenskaya', async b
   const small = await b.evaluate(`[...document.querySelectorAll('a, button')].filter(el => el.getClientRects().length && !el.closest('[hidden]') && getComputedStyle(el).visibility !== 'hidden').filter(el => el.getBoundingClientRect().height < 44 && !el.closest('p, li, blockquote, figcaption')).map(el => el.textContent.trim())`);
   assert.deepEqual(small, [], 'standalone controls are at least 44px tall');
   await b.shot('mobile-intro');
+  await b.click('#sit-open'); await b.click('#sit-begin'); await b.click('#sit-next');
+  await new Promise(resolve => setTimeout(resolve, 1900));
+  assert.ok(await b.evaluate(`document.querySelector('.sit-work.is-lit figcaption').getBoundingClientRect().bottom <= document.querySelector('.sit-controls').getBoundingClientRect().top`), 'on a phone the question clears the controls');
+  await b.shot('mobile-sitting');
+  await b.viewport(844, 390, true);
+  assert.ok(await b.evaluate(`(() => { const box = q => document.querySelector(q).getBoundingClientRect(), text = box('.sit-work.is-lit figcaption'), keys = box('.sit-controls'), picture = box('.sit-work.is-lit img'); return text.bottom <= keys.top && picture.bottom <= innerHeight && picture.right < text.left; })()`), 'sideways, painting, question and controls keep out of each other’s way');
+  await b.shot('sideways-sitting');
+  await b.viewport(390, 844, true);
+  await b.click('#sit-leave');
   await b.click('#veritas [data-closer]');
   await new Promise(resolve => setTimeout(resolve, 1300));
   await b.shot('mobile-veritas-close', '#veritas-wall');
@@ -282,7 +338,7 @@ if (process.argv.includes('--browser')) await withBrowser('vishenskaya', async b
   await b.load({ html, path: '/vishenskaya.html', route });
   const noJs = await b.evaluate(`({
     js: document.documentElement.classList.contains('js'),
-    buttons: [...document.querySelectorAll('[data-closer], [data-true-size], #corridor-hold')].every(el => el.hidden),
+    buttons: [...document.querySelectorAll('[data-closer], [data-true-size], #corridor-hold, #sit-open')].every(el => el.hidden),
     returned: [...document.querySelectorAll('.returned-text')].map(el => el.textContent),
     labels: [...document.querySelectorAll('.panel')].map(el => el.getAttribute('aria-label')),
     hrefs: [...document.querySelectorAll('.panel')].map(el => el.getAttribute('href'))

@@ -127,3 +127,30 @@ yes for human-facing frontends, on the Mac where he gave it (the Air);
 anywhere else, ask him first. A deploy that changes what agents read
 (`functions/`, `llms.txt`, `api-explorer.html`, or data files the API serves)
 waits for his word.
+
+## 10. The front door, since 22 December 2026
+
+The foyer stopped borrowing Anna Vishenskaya's key and took its own from the
+icon: 閒, light through the gap of a door. Two works hang on two leaves of a
+painted wall, and the opening between them is drawn to scale, one width per
+year. Her palette, her floor and the credit for them left the front page
+together, so the credit stays true; her room and its door stay.
+
+- The wall takes its colour from the pair. The light is one cool white for
+  every pair, because it is moonlight and not a tint of the wall.
+- "Drawn to scale" is a claim, so `tests/e2e-welcome.mjs` measures it in the
+  browser. A hidden half-pixel overlap once ate most of the three-year gap.
+- Say only what a record says. Kilometres between the works were planned and
+  dropped, because where Munch and Cassatt made theirs isn't settled.
+- To add a pair, add it to `welcome.js`, its wall to `welcome.css`, and its
+  record to `assets/welcome/pairs/credits.json`.
+- Anna Vishenskaya's room has its own entrance, because her paintings look
+  back. Every other door here slides; hers is an eye, and it opens when the
+  visitor holds still. Inside, the sitting works the same way: the light moves
+  only while you don't, and it follows each painting's own path (down from the
+  eye, out from the embryo, up from the skull). The dark is a mask that is
+  removed at the end, so her images are never altered. Moving makes the light
+  wait, never go out, and there is always a button for anyone who can't or
+  won't hold still.
+- The floor plan is the building: a room added to `map.json` needs a door on
+  it, and the test says so.
