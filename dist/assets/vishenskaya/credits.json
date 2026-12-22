@@ -719,5 +719,9 @@
    "context_source": "AIC description field (CC BY 4.0), paraphrased; Gellius, Attic Nights 12.11.7 via https://fgh.perseids.org/read/latinLit/phi1254/phi001/perseus-eng1/12.10-12.11 (read 2026-10-17)"
   }
  ],
- "portfolio": "https://www.artconnect.com/anna-vishenskaya-GOfOR9OOOj2zzx8s_KSzi?tab=portfolio"
+ "portfolio": "https://www.artconnect.com/anna-vishenskaya-GOfOR9OOOj2zzx8s_KSzi?tab=portfolio",
+ "display": {
+  "sitting": "Added 2026-12-22. All twelve of her works here can be shown one at a time out of darkness: Hello, Darkness, Poignant Wonder and Veritas in order, then any of the nine from her portfolio. The darkness is a CSS mask over the unchanged image files, and it is removed when each painting is fully lit.",
+  "front_page": "The front page has shown the Poignant Wonder thumbnail since 2026-10-17. Since 2026-12-22 it sits behind an eyelid that opens when the visitor is still, and that can blink to six more thumbnails: Mother’s Milk, Becoming Human, Hello, Darkness, Rivers of Time, The Father and Custodia. The same rule applies: a mask, removed when open, with © the artist beside every one."
+ }
 }

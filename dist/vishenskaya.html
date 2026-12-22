@@ -220,6 +220,70 @@ h1 em{font-weight:400}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c-plane{animation:none}.js .wall .panel img{transition:none}.wall::before{transition:none}.returned.is-answered{animation:none}}
 @media(forced-colors:active){.wall,.rhyme-art a,.piece-art a,.corridor{border:1px solid CanvasText}.engraved{color:CanvasText;-webkit-text-stroke:0}.c-shade{display:none}}
 @media print{body,.tone{background:white!important;color:black!important}.door,.room-links,.threshold,.wall-actions,.true-size,.true-note,.colophon nav,.band{display:none}.js .wall{min-height:0}.js .wall .panel img{max-height:420px}.wall,.rhyme-art a{background:white}.work,.rhyme,.piece{break-inside:avoid}.engraved{color:black;-webkit-text-stroke:0}}
+/* A sitting: each painting comes out of the dark along its own path, and only while the visitor is still.
+   The light is a mask that is removed when it has finished, so what is left is her image and nothing else. */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.sitting{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px clamp(28px,5vw,72px);padding-block:clamp(44px,8vw,88px);border-top:1px solid var(--line)}
+.sitting h2{margin:0;font-size:clamp(2rem,4.2vw,3.25rem);font-weight:400;font-style:italic;line-height:1.2;letter-spacing:-.02em}
+.sitting p{margin:0;max-width:46ch;font-size:clamp(1.1rem,1.8vw,1.3rem);line-height:1.65}
+.sit-button{min-height:48px;margin-top:24px;padding:8px 26px;border:0;background:#efe9dd;color:#0b0a0c;cursor:pointer;font-size:1.05rem}
+.sit-button:hover{background:#c9a45c}
+.sit{--night:#0b0a0c;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;background:var(--night);color:#efe9dd}
+.sit:focus,.sit-work:focus,.sit-page:focus{outline:none}
+.sit::backdrop{background:#0b0a0c}
+.sit[open]{display:grid;place-items:center}
+.sit.is-still{cursor:none}
+.sit-page{max-width:36rem;padding:80px 24px 110px;text-align:center}
+.sit-page h2,.sit-page blockquote p{margin:0;font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:400;font-style:italic;line-height:1.3;letter-spacing:-.015em}
+.sit-page blockquote{margin:0}
+.sit-page>p{margin:22px auto 0;max-width:42ch;color:#b4ac9f}
+.sit-ways{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 26px;margin-top:20px}
+.sit-ways .sit-button{margin:0}
+.sit-ways a{display:inline-flex;align-items:center;min-height:44px;color:#c9a45c}
+.sit-work{display:grid;justify-items:center;margin:0;padding:26px 22px 88px}
+.sit-work img{width:min(calc(100vw - 44px),(100dvh - 272px)*var(--ar));min-width:min(72vw,230px);height:auto;opacity:min(1,calc(var(--p)*14));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.sit-work{--core:calc(12% + var(--p)*88%)}
+.sit-work[data-light="down"] img{--mask:radial-gradient(ellipse calc(7% + var(--p)*88%) calc(4% + var(--p)*98%) at 52% calc(29% + var(--p)*24%),#000 var(--core),transparent)}
+.sit-work[data-light="out"] img{--mask:radial-gradient(ellipse calc(8% + var(--p)*88%) calc(6.5% + var(--p)*88%) at 48.5% 43.7%,#000 var(--core),transparent)}
+.sit-work[data-light="up"] img{--mask:radial-gradient(ellipse calc(12% + var(--p)*84%) calc(6% + var(--p)*98%) at 53% calc(83% - var(--p)*28%),#000 var(--core),transparent)}
+.sit-work[data-light="from"] img{--mask:radial-gradient(ellipse calc(8% + var(--p)*95%) calc(6% + var(--p)*100%) at calc(var(--x)*(100% - var(--p)*60%) + var(--p)*30%) calc(var(--y)*(100% - var(--p)*60%) + var(--p)*30%),#000 var(--core),transparent)}
+.sit-work img{-webkit-mask-image:var(--mask);mask-image:var(--mask)}
+.sit-work.is-lit img{-webkit-mask-image:none;mask-image:none;opacity:1}
+.sit-work figcaption{width:min(100%,38rem);margin-top:20px;text-align:center;font-size:.875rem;color:#b4ac9f;opacity:0;visibility:hidden;transition:opacity 1.8s ease}
+.sit-work.is-lit figcaption{opacity:1;visibility:visible}
+.sit-question{display:block;margin-top:12px;font-size:clamp(1.15rem,2.2vw,1.5rem);font-style:italic;line-height:1.45;color:#efe9dd;text-wrap:balance}
+.sit-words{font-size:clamp(1rem,1.7vw,1.15rem)}
+.sit-question .label{display:block;margin-bottom:2px;font-style:normal;color:#c9a45c}
+/* Veritas: as truth comes up, day arrives with it. */
+.sit[data-step="up"]{--day:clamp(0,(var(--p) - .42)*1.9,1);background:color-mix(in oklab,#e7e5e0 calc(var(--day)*100%),color-mix(in oklab,#7d7590 calc(min(1,var(--day)*2.2)*100%),var(--night)))}
+.sit[data-step="up"] .sit-work figcaption{color:#57524b}
+.sit[data-step="up"] .sit-question{color:#24221f}
+.sit[data-step="up"] .sit-question .label{color:#7a5a1e}
+.sit[data-step="end"]{background:#e7e5e0;color:#24221f}
+.sit[data-step="end"] .sit-page>p{color:#57524b}
+.sit[data-step="end"] .sit-button{background:#24221f;color:#f3efe5}
+.sit[data-step="end"] .sit-ways a{color:#7a5a1e}
+.sit-more{margin-top:34px}
+.sit-more p{margin:0;color:#57524b}
+.sit-more div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.sit-more button{min-height:44px;padding:0;border:0;background:none;color:#24221f;font-style:italic;font-size:1.1rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;cursor:pointer}
+.sit-more button.is-seen{color:#57524b;text-decoration-style:dotted}
+.sit-controls{position:fixed;inset:auto 0 20px;display:flex;justify-content:center;gap:10px;transition:opacity .7s ease}
+.sit-controls button{min-height:44px;padding:6px 18px;border:1px solid #4a4441;background:#0b0a0c;color:#efe9dd;cursor:pointer}
+.sit-controls button:hover{border-color:#c9a45c;color:#c9a45c}
+.sit.is-still .sit-controls:not(:has(:focus-visible)){opacity:0}
+.sit-work.is-lit~.sit-controls{opacity:1!important}
+@media (max-width:760px){.sitting{grid-template-columns:1fr}}
+@media (max-height:520px) and (min-width:560px){
+.sit-work{grid-template-columns:auto minmax(0,24rem);align-items:center;justify-content:center;gap:34px;padding:18px 22px}
+.sit-work img{min-width:0;width:calc((100dvh - 36px)*var(--ar))}
+.sit-work figcaption{margin:0 0 56px;text-align:left}
+.sit-work~.sit-controls,.sit-controls{justify-content:flex-end;inset:auto 22px 16px auto}
+.sit-page{padding-block:26px 70px;max-width:44rem}
+.sit-page h2,.sit-page blockquote p{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){.sit-work img{-webkit-mask-image:none;mask-image:none;opacity:1}.sit-work figcaption,.sit-controls{transition:none}}
 </style>
 </head>
 <body>
@@ -251,12 +315,22 @@ h1 em{font-weight:400}
         </div>
       </div>
       <nav class="room-links" aria-label="Inside this room">
+        <a href="#sitting">A sitting</a>
         <a href="#works">Enter the paintings</a>
         <a href="#rhymes">Older rooms, same weather</a>
         <a href="#process">How a panel is made</a>
         <a href="#further">Further in: nine more works</a>
         <a href="#artist">Visit the artist</a>
       </nav>
+    </section>
+
+    <section class="sitting" id="sitting" aria-labelledby="sitting-title">
+      <h2 id="sitting-title">A sitting</h2>
+      <div>
+        <p>Three of her paintings, one at a time, out of complete darkness. The light moves only while you don’t. It takes about three minutes. Nine more wait after that, for as long as you want to stay, and you can leave whenever you like.</p>
+        <button class="sit-button" id="sit-open" type="button" hidden>Sit down</button>
+        <noscript><p class="gaze-note">The sitting needs JavaScript. The paintings are below, already lit.</p></noscript>
+      </div>
     </section>
 
     <div class="threshold">
@@ -610,12 +684,38 @@ h1 em{font-weight:400}
       <p class="en">Come closer, and it looks back at you too.</p>
     </div>
     <p class="rights">Anna Vishenskaya’s paintings and photographs are © Anna Vishenskaya and appear here with her permission. Unlike the rest of Artbitrage’s collection, they are not public domain or CC0, and they are not part of the open catalogue, the River or the API. Please don’t copy or reuse them; ask the artist.</p>
-    <p>The three museum works are public-domain reproductions from the Art Institute of Chicago and The Metropolitan Museum of Art, credited beside each work. Passages marked “A reading” and the questions each painting “asks back” are interpretations written for this room by Claude, Artbitrage’s AI collaborator; they are not the artist’s statements. The checkered threshold and the layer drawing are made in code for this room. <a href="assets/vishenskaya/credits.json">Image records and credits</a> accompany this selection.</p>
+    <p>The three museum works are public-domain reproductions from the Art Institute of Chicago and The Metropolitan Museum of Art, credited beside each work. Passages marked “A reading” and the questions each painting “asks back” are interpretations written for this room by Claude, Artbitrage’s AI collaborator; they are not the artist’s statements. The checkered threshold and the layer drawing are made in code for this room. In the sitting, the darkness is drawn over her images in code and lifts away; the paintings themselves are not altered. <a href="assets/vishenskaya/credits.json">Image records and credits</a> accompany this selection.</p>
     <nav aria-label="Continue through the gallery"><a href="map.html#wings">← All the rooms</a><a href="leonardo.html">Read It in a Mirror</a><a href="psyche.html">The Lamp Between Us</a><a href="unsigned.html">Unsigned · 無名</a><a href="trip.html">Good Trip</a></nav>
   </footer>
 </div>
 </div>
 
+<dialog class="sit" id="sit" aria-labelledby="sit-title" tabindex="-1">
+  <div class="sit-page" id="sit-start">
+    <h2 id="sit-title">The light moves only while&nbsp;you&nbsp;don’t.</h2>
+    <p>Let go of the mouse, or rest the phone where you can see it. If you move, the light waits for you. Nothing here is counted.</p>
+    <button class="sit-button" id="sit-begin" type="button">I’m ready</button>
+  </div>
+  <figure class="sit-work" data-light="down" tabindex="-1" aria-label="Hello, Darkness" hidden>
+    <img src="assets/vishenskaya/hello-darkness-t.jpg" srcset="assets/vishenskaya/hello-darkness-t.jpg 700w, assets/vishenskaya/hello-darkness.jpg 1324w" sizes="min(88vw, 62vh)" width="1324" height="1566" loading="lazy" decoding="async" style="--ar:0.845" alt="A small painting in a deep black frame. Against a black sky, a dark eye hangs above a low bank of cloud. A single bright thread falls from its lower lid to the horizon, where it becomes a narrow stone path that zigzags toward the viewer, its edges dripping into the dark.">
+    <figcaption><span>Anna Vishenskaya · <i>Hello, Darkness</i> · 2026 · © the artist</span> <span class="sit-question"><span class="label">The painting asks back</span>What have you been walking away from, that only wanted to be greeted?</span></figcaption>
+  </figure>
+  <figure class="sit-work" data-light="out" tabindex="-1" aria-label="Poignant Wonder" hidden>
+    <img src="assets/vishenskaya/poignant-wonder-t.jpg" srcset="assets/vishenskaya/poignant-wonder-t.jpg 700w, assets/vishenskaya/poignant-wonder.jpg 2683w" sizes="min(88vw, 62vh)" width="2683" height="3328" loading="lazy" decoding="async" style="--ar:0.806" alt="A curled embryo, pale pink and veined with fine red lines, floats in a room whose walls, floor and ceiling are all black-and-white squares receding toward a black opening. Its cord rises and loops in the air; a round sac hangs beside it. Its one dark eye is open. The initials AV sit in the lower left corner.">
+    <figcaption><span>Anna Vishenskaya · <i>Poignant Wonder</i> · 2026 · © the artist</span> <span class="sit-question"><span class="label">The painting asks back</span>When did you last look at something as if it had only just begun?</span></figcaption>
+  </figure>
+  <figure class="sit-work" data-light="up" tabindex="-1" aria-label="Veritas" hidden>
+    <img src="assets/vishenskaya/veritas-t.jpg" srcset="assets/vishenskaya/veritas-t.jpg 700w, assets/vishenskaya/veritas.jpg 1871w" sizes="min(88vw, 62vh)" width="1871" height="2458" loading="lazy" decoding="async" style="--ar:0.761" alt="Under a wide sky of soft grey and white clouds, green hills and dark pine forest roll toward distant blue mountains. In the foreground the ground is cut open in section: a hollow of brown earth, and in it a pale skull resting on moss. Above the hollow, a cluster of clear, faintly lilac quartz crystals rises out of a tuft of grass. The initials AV are at the lower left.">
+    <figcaption><span>Anna Vishenskaya · <i>Veritas</i> · 2026 · © the artist</span> <span class="sit-question"><span class="label">The painting asks back</span>What do you already know that is still waiting for you to see it?</span></figcaption>
+  </figure>
+  <div class="sit-page" id="sit-end" tabindex="-1" hidden>
+    <blockquote><p>Only at this distance does the image fully reveal itself, returning the gaze as much as it receives it.</p></blockquote>
+    <p>Anna Vishenskaya, artistic statement</p>
+    <div class="sit-more" role="group" aria-labelledby="sit-more-title"><p id="sit-more-title">Sit with another</p><div></div></div>
+    <div class="sit-ways"><button class="sit-button" id="sit-stay" type="button">Stay in her room</button> <a href="https://annavishenskaya.com/">Visit the artist ↗</a></div>
+  </div>
+  <div class="sit-controls"><button type="button" id="sit-next" hidden>Light it now</button><button type="button" id="sit-leave">Leave</button></div>
+</dialog>
 <script>
 (() => {
   'use strict';
@@ -722,6 +822,101 @@ h1 em{font-weight:400}
     }
   });
   document.addEventListener('visibilitychange', () => resumers.forEach(resume => resume()));
+
+  // A sitting. Stillness is the only thing that moves the light: any input makes it wait, nothing makes it go back.
+  const sit = document.getElementById('sit');
+  const sitOpen = document.getElementById('sit-open');
+  if (sit && sitOpen && typeof sit.showModal === 'function') {
+    const LIGHT_MS = 45000, SETTLE_MS = 1400;
+    const start = document.getElementById('sit-start'), end = document.getElementById('sit-end');
+    const next = document.getElementById('sit-next'), leave = document.getElementById('sit-leave');
+    // The nine from her portfolio wall can be sat with too. Each pair says where in the painting the light begins:
+    // the roots, the hole full of stars, a fallen apple, the eye that hangs like a moon, the star's eye, one watcher, and so on.
+    const FROM = { extraction: [.56, .74], 'system-update': [.47, .94], 'the-origin': [.535, .69], 'the-father': [.73, .177], 'mothers-milk': [.508, .417],
+      custodia: [.8, .09], 'becoming-human': [.482, .329], pleroma: [.504, .427], 'rivers-of-time': [.495, .203] };
+    const three = [...sit.querySelectorAll('.sit-work')], choices = sit.querySelector('.sit-more div');
+    const nine = [...document.querySelectorAll('.salon .piece')].filter(piece => FROM[piece.id]).map(piece => {
+      const title = piece.querySelector('h3').textContent, picture = piece.querySelector('img').cloneNode();
+      const work = document.createElement('figure'), caption = document.createElement('figcaption'), record = document.createElement('span');
+      const words = document.createElement('span'), label = document.createElement('span'), choice = document.createElement('button');
+      work.className = 'sit-work'; work.dataset.light = 'from'; work.tabIndex = -1; work.hidden = true;
+      work.setAttribute('aria-label', title);
+      work.style.setProperty('--x', FROM[piece.id][0]); work.style.setProperty('--y', FROM[piece.id][1]);
+      picture.sizes = 'min(88vw, 62vh)';
+      picture.style.setProperty('--ar', (picture.getAttribute('width') / picture.getAttribute('height')).toFixed(3));
+      const name = document.createElement('i'); name.textContent = title;
+      record.append('Anna Vishenskaya · ', name, ` · ${piece.querySelector('.piece-year').textContent} · © the artist`);
+      words.className = 'sit-question sit-words'; label.className = 'label'; label.textContent = 'In the artist’s words';
+      words.append(label, piece.querySelector('.words').textContent.trim());
+      caption.append(record, ' ', words); work.append(picture, caption);
+      end.before(work);
+      choice.type = 'button'; choice.textContent = title;
+      choice.addEventListener('click', () => { choice.classList.add('is-seen'); sit.focus({ preventScroll: true }); go(three.length + nine.indexOf(work)); });
+      choices.append(choice);
+      return work;
+    });
+    const paintings = [...three, ...nine];
+    let step = -1, p = 0, lit = false, lastInput = 0, last = 0, frame = 0, pointer = null, lock = null;
+    const show = panel => {
+      for (const item of [start, ...paintings, end]) item.hidden = item !== panel;
+      sit.scrollTop = 0;
+      if (panel !== start) panel.focus({ preventScroll: true });
+    };
+    // Slow at first: the longest part of the sitting is the part with the least light.
+    const setLight = value => { p = value; sit.style.setProperty('--p', (p ** 1.6).toFixed(4)); };
+    const moved = () => { lastInput = performance.now(); sit.classList.remove('is-still'); };
+    const finish = () => {
+      lit = true; setLight(1);
+      paintings[step].classList.add('is-lit');
+      next.textContent = step < three.length - 1 ? 'The next painting' : step < three.length ? 'Finish' : 'Choose another';
+    };
+    const tick = now => {
+      frame = 0;
+      if (!sit.open || step < 0 || step >= paintings.length || lit) return;
+      const still = now - lastInput > SETTLE_MS && !document.hidden;
+      const image = paintings[step].querySelector('img');
+      sit.classList.toggle('is-still', still);
+      if (still && image.complete && image.naturalWidth) setLight(Math.min(1, p + Math.min(now - last, 100) / LIGHT_MS));
+      last = now;
+      if (p >= 1) { sit.classList.remove('is-still'); finish(); return; }
+      frame = requestAnimationFrame(tick);
+    };
+    const go = to => {
+      step = to; lit = false; setLight(0);
+      sit.classList.remove('is-still');
+      const painting = paintings[step];
+      sit.dataset.step = painting ? painting.dataset.light : 'end';
+      leave.hidden = !painting;
+      if (!painting) { next.hidden = true; show(end); return; }
+      painting.classList.remove('is-lit');
+      next.hidden = false; next.textContent = 'Light it now';
+      show(painting);
+      last = lastInput = performance.now();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    // A phone left alone goes dark after half a minute, which is the wrong kind of dark.
+    const stayAwake = async () => { try { lock = await navigator.wakeLock.request('screen'); if (!sit.open) release(); } catch { lock = null; } };
+    const release = () => { if (lock) lock.release().catch(() => {}); lock = null; };
+    const open = () => {
+      step = -1; lit = false; setLight(0); delete sit.dataset.step; next.hidden = true; leave.hidden = false;
+      paintings.forEach(painting => painting.classList.remove('is-lit'));
+      show(start); sit.showModal(); document.getElementById('sit-begin').focus({ preventScroll: true });
+    };
+    sitOpen.hidden = false;
+    sitOpen.addEventListener('click', open);
+    document.getElementById('sit-begin').addEventListener('click', () => { go(0); stayAwake(); });
+    next.addEventListener('click', () => { if (!lit) finish(); else go(step < three.length - 1 ? step + 1 : paintings.length); });
+    for (const id of ['sit-leave', 'sit-stay']) document.getElementById(id).addEventListener('click', () => sit.close());
+    sit.addEventListener('close', () => { step = -1; release(); if (location.hash === '#sitting') history.replaceState(null, '', location.pathname + location.search); sitOpen.focus({ preventScroll: true }); });
+    sit.addEventListener('pointermove', event => {
+      // A mouse resting on a desk still trembles; only a real move counts.
+      if (pointer && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 6) return;
+      pointer = { x: event.clientX, y: event.clientY }; moved();
+    });
+    for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown']) sit.addEventListener(type, moved, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && sit.open && step >= 0) { moved(); stayAwake(); } });
+    if (location.hash === '#sitting') open();
+  }
 })();
 </script>
 </body>

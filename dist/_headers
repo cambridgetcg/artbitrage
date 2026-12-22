@@ -1,0 +1,3 @@
+# Anna Vishenskaya’s images are hers. Her room asks image search not to index them; this says the same for the files.
+/assets/vishenskaya/*
+  X-Robots-Tag: noindex
