@@ -1,8 +1,8 @@
 {
  "schema": "artbitrage.build/1",
- "built_at": "2026-12-22T20:38:17.591Z",
+ "built_at": "2026-12-26T22:10:58.373Z",
  "source_commit": {
-  "sha": "38cbf561d09bcc4c7aaa9e649dd93b44e7e41d93",
+  "sha": "0b721802c692e2d90e4d129724316b88a9843c2f",
   "collection_uncommitted": false
  },
  "collection": {
