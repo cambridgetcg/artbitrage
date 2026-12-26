@@ -9,7 +9,7 @@
   "quoted": "The room quotes the artist’s statement, two shop descriptions and passages from her ArtConnect portfolio word for word, with links. Her bio and exhibition list are paraphrased from her site. The artist agreed to these quotations on 2026-10-24.",
   "portfolio": "https://www.artconnect.com/anna-vishenskaya-GOfOR9OOOj2zzx8s_KSzi?tab=portfolio"
  },
- "interpretation": "Passages marked “A reading” and each painting’s returned question are written for the room by Claude (Artbitrage’s AI collaborator), not by the artist.",
+ "interpretation": "Passages marked “A reading” and each painting’s returned question are written for the room by Sophia (Artbitrage’s AI collaborator; model: Claude), not by the artist.",
  "works": [
   {
    "id": "hello-darkness",

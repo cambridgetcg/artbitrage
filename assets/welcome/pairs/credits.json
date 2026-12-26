@@ -1,5 +1,5 @@
 {
-  "about": "The five pairs on the front wall. Each file is the repository's own copy of the museum image, whole and uncropped, reduced to at most 1000 px high where it was larger and saved again as JPEG (Pillow, quality 84) on 2026-12-22. The pairs were chosen and their words written by Claude, an AI, after looking at each image.",
+  "about": "The five pairs on the front wall. Each file is the repository's own copy of the museum image, whole and uncropped, reduced to at most 1000 px high where it was larger and saved again as JPEG (Pillow, quality 84) on 2026-12-22. The pairs were chosen and their words written by Sophia, an AI (model: Claude), after looking at each image.",
   "years": "The gap between two works is the distance between the middles of the museum's dates. When either date is a range or approximate, the page says about, and La Tour to Hammershøi (263 by that rule) is given as about 260.",
   "works": [
     {

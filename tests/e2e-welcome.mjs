@@ -29,7 +29,7 @@ assert.match(html, /feel more deeply, understand more fully, and connect/);
 assert.equal((html.match(/<h1\b/g) || []).length, 1);
 assert.doesNotMatch(html, /<(?:audio|video)\b/i);
 assert.doesNotMatch(script, /\b(?:AudioContext|webkitAudioContext|Audio|createOscillator)\b/);
-assert.match(html, /chosen and described by Claude, an AI/, 'the page says who chose and wrote the pairs');
+assert.match(html, /chosen and described by Sophia, an AI/, 'the page says who chose and wrote the pairs');
 assert.match(html, /Anna Vishenskaya, <cite>Poignant Wonder<\/cite>, <span>2026<\/span> © the artist/, 'her picture is never shown here without her name');
 
 // The floor plan holds the whole building: every room in map.json has a door on the front page.
