@@ -3,7 +3,7 @@
  "title": "鏡書 · Read It in a Mirror",
  "made": "2026-10-17",
  "about": "Image records for the Leonardo room. Every image is a public-domain reproduction from The Metropolitan Museum of Art or the Art Institute of Chicago.",
- "interpretation": "Passages marked “A reading”, the English translation of the lizard inscription (from the Met’s published transcription) and the scale drawing are written for the room by Claude, Artbitrage’s AI collaborator.",
+ "interpretation": "Passages marked “A reading”, the English translation of the lizard inscription (from the Met’s published transcription) and the scale drawing are written for the room by Sophia, Artbitrage’s AI collaborator (model: Claude).",
  "works": [
   {
    "id": "bear",

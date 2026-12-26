@@ -323,7 +323,7 @@
         "Follow one row of blue medallions across the cloth, then notice how the row below sits between them.",
         "Look at the left and right edges, where medallions are cut in half."
       ],
-      "curatorial_status": "Claude drafted the alt text and looking prompts from the downloaded image on 2026-10-09. Later that day an independent review pass (also an AI agent) viewed the image and found the alt text and both prompts accurate, and Claude checked them against the image again while applying the review. No human curator has reviewed them.",
+      "curatorial_status": "Sophia, an AI (model: Claude), drafted the alt text and looking prompts from the downloaded image on 2026-10-09. Later that day an independent review pass (also an AI agent) viewed the image and found the alt text and both prompts accurate, and Sophia checked them against the image again while applying the review. No human curator has reviewed them.",
       "looking_prompt": "Follow one row of blue medallions across the cloth, then notice how the row below sits between them.",
       "context_source": "https://www.artic.edu/artworks/6430",
       "context_sources": [

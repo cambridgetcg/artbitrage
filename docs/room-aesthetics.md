@@ -93,7 +93,7 @@ so use the bundled Shippori Mincho.
 ## 7. Say who wrote the words
 
 A line written by an AI says so, and by which one: the Feelings rooms
-mark fable's lines and Claude's separately. Public copy keeps people's
+mark fable's lines and Sophia's separately. Public copy keeps people's
 private details out; describe how a work emerges, not who knows whom.
 
 ## 8. Things the build and the browser will not tell you
