@@ -60,6 +60,11 @@ launch agents on the main Mac, or from the Hermes cron. Cycles were skipped on
 **Done when:** this repository documents the runner, its schedule, who owns its
 credentials, and how to stop it.
 
+**Status (27 December 2026): answered.** It was the Hermes job
+artbitrage-forever on the main Mac, every 4 hours from 20 June. Its last pieces
+are from 29 October; it failed after that and was removed on 4 December. The
+way back is in `~/backups/hermes-failing-crons-2026-12-04`.
+
 ## 4. Let the ladder rest honestly
 
 **Seen:** `consciousness_level` has been at 7 ("is") for a long time. 25,491 of
