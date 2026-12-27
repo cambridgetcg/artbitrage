@@ -227,7 +227,7 @@ root, compiles the root `functions/` directory.
 git fetch origin && git rebase origin/main     # start from what is on GitHub
 node tools/build-dist.mjs                       # sync published files, bake the collection, write dist/_build.json
 node tests/e2e-api-golden.mjs && node tests/e2e-dist-build.mjs   # plus the rest of the suite
-node tools/live-compare.mjs --ref origin/main   # before: lists exactly what this publish will change
+node tools/live-compare.mjs --ref origin/main   # before: lists the text files this publish will change (not pictures, not the API code in functions/)
 wrangler pages deploy dist --project-name=artbitrage --branch=main --commit-hash=$(git rev-parse HEAD)
 node tools/live-compare.mjs                     # after: live should equal this dist
 ```
@@ -917,7 +917,7 @@ Two small honesty organs (added 2026-07-13):
   because shipping beauty into silence is lonely, and surveillance would be
   worse.
 - **`tools/true-up.py`** — verified facts age; this watches the rot. It
-  knocks on every source URL in the three wing datasets (373 at last count)
+  knocks on every source URL in the three wing datasets (372 at last count)
   and writes `needs-truing.md`: what's dead, what's bot-shy, how old each
   `as_of` is. Run it monthly-ish: `uv run -p 3.13 python tools/true-up.py`.
 
