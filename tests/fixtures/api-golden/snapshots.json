@@ -12,14 +12,13 @@
   "/data/collection/summary.json": "overlay:dbe9b10ec5614438a8d831367b876125a6ceb87be82513691666ee5e1d2a677b",
   "/data/depths.json": "a03c5304f3004890a015c5edc341c2c12a1d0820a3eff4d31e88b40470d39693",
   "/data/feelings.json": "5ef4cb92033d0a7d6937393bb150a5121c37baae0feede4ca64491f405ad1a3f",
-  "/data/library.json": "ab7eb3a4477228d97b45104dc24f1fe9b68b1c95ce8f6e9eb2371b67b0c0e771",
-  "/data/visit.json": "bf306cf770e945d6c528eb16f6b2eb8185e4f3e52f0a9922c3c5ce356e65027d",
+  "/data/library.json": "49efbd9c405b270cd4001cfd9870dae3d6d666cc12d83f8f6b4ed89ef6b9bdf6",
   "/era-catalog.json": "73856922783f8b07c03b1ea71c84dac448ede3cb6f0dce0d79f4b221ae97b432",
   "/manifest.json": "44b61eb4743dbeddd781488fa98635bf591d3851f10bf38c0e4c4129c345a4b6",
   "/pairings.json": "a70724df8746bfa2541b9e11c8f3f4ca1c53b35ebdbf40a25e0dec4520e17c02",
   "/pigments.json": "cf8fa2475b0a96064a10ae7a25ca57c4fcf70aaca66c6a3de9a63c88767f39cf",
   "/rates.json": "ded58d9dd807a7bba19bfd1c30eee3d5a11c713d0e6448167dc191a76666e4c4",
-  "/trade.json": "d65952ee650a8570e54601850f21796778f9e7f15127b952d0895f78bdbdcd88",
+  "/trade.json": "90b296038538d62139b24c17e4caa1351504e304bbd9be953106f9f80028a596",
   "/wine.json": "3248841bbb62729661be456253948c9ef529fda58ae707f51672fb3f4594b711"
  },
  "cases": {
@@ -1538,8 +1537,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "rooms.library"
    },
-   "body_sha256": "6f818657812f31e00d1ed2bf4a5d07082214b58b8350d152befbd6427f55593d",
-   "body_bytes": 59662,
+   "body_sha256": "a55b089e30292314cf124f41615b822eb09ac721ed12a6ea608dd775e2c72c29",
+   "body_bytes": 59704,
    "body_preview": "{\n  \"name\": \"書 the Library\",\n  \"description\": \"Books and manuscripts as art objects — the first shelf. Where they live, what they are made of, and the door each one leaves open: unlike a painting, a book lets you in.\",\n  \"built\": \"2026-07-1",
    "reads": [
     "/data/library.json"
@@ -1556,8 +1555,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "rooms.library"
    },
-   "body_sha256": "6f818657812f31e00d1ed2bf4a5d07082214b58b8350d152befbd6427f55593d",
-   "body_bytes": 59662,
+   "body_sha256": "a55b089e30292314cf124f41615b822eb09ac721ed12a6ea608dd775e2c72c29",
+   "body_bytes": 59704,
    "body_preview": "{\n  \"name\": \"書 the Library\",\n  \"description\": \"Books and manuscripts as art objects — the first shelf. Where they live, what they are made of, and the door each one leaves open: unlike a painting, a book lets you in.\",\n  \"built\": \"2026-07-1",
    "reads": [
     "/data/library.json"
@@ -4890,8 +4889,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "reference.trade"
    },
-   "body_sha256": "31094f8db918d368799719192e6109f67d9df6fa6517691381c5983ca74993f2",
-   "body_bytes": 37265,
+   "body_sha256": "20af900348cb3ef7afa865fa949b10d91e3620143efebec7b852aa0d46a0b6a8",
+   "body_bytes": 37307,
    "body_preview": "{\n  \"schema\": \"artbitrage.fee-schedule/1\",\n  \"as_of\": \"2026-10-18\",\n  \"count\": 27,\n  \"schedules\": [\n    {\n      \"id\": \"bonhams-us-standard-2026\",\n      \"schema\": \"artbitrage.fee-schedule/1\",\n      \"house\": \"bonhams\",\n      \"location\": \"us\",",
    "reads": [
     "/trade.json"
@@ -5037,8 +5036,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "reference.trade"
    },
-   "body_sha256": "31094f8db918d368799719192e6109f67d9df6fa6517691381c5983ca74993f2",
-   "body_bytes": 37265,
+   "body_sha256": "20af900348cb3ef7afa865fa949b10d91e3620143efebec7b852aa0d46a0b6a8",
+   "body_bytes": 37307,
    "body_preview": "{\n  \"schema\": \"artbitrage.fee-schedule/1\",\n  \"as_of\": \"2026-10-18\",\n  \"count\": 27,\n  \"schedules\": [\n    {\n      \"id\": \"bonhams-us-standard-2026\",\n      \"schema\": \"artbitrage.fee-schedule/1\",\n      \"house\": \"bonhams\",\n      \"location\": \"us\",",
    "reads": [],
    "upstream": [],
