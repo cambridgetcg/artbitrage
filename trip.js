@@ -5,7 +5,7 @@
   const stage = $('trip-stage'), layers = [...stage.querySelectorAll('.trip-layer')];
   const breathHost = $('trip-breath-host');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const rooms = new Set(['water', 'dusk', 'form', 'poems', 'colour']);
+  const rooms = new Set(['water', 'dusk', 'form', 'poems', 'colour', 'signs']);
   const params = new URLSearchParams(location.search), requestedWork = params.get('work');
   const fromElements = params.get('from') === 'elements';
   const fromNoticing = params.get('from') === 'noticing';
@@ -39,7 +39,7 @@
   const validWork = w => w && typeof w.id === 'string' && typeof w.title === 'string'
     && typeof w.maker === 'string' && typeof w.alt === 'string'
     && /^\/assets\/(?:trip|visit|welcome|guide|elements|noticing)\/[a-z0-9-]+\.jpg$/.test(w.image)
-    && /^https:\/\/www\.artic\.edu\/artworks\/\d+(?:\/[a-z0-9-]+)?$/.test(w.source);
+    && /^https:\/\/www\.(?:artic\.edu\/artworks\/\d+(?:\/[a-z0-9-]+)?|clevelandart\.org\/art\/[\d.]+|metmuseum\.org\/art\/collection\/search\/\d+)$/.test(w.source);
   async function fetchJSON(path) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);

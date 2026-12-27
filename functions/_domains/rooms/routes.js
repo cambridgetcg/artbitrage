@@ -4,6 +4,7 @@
 import { json } from '../../_kernel/http.js';
 import { readJsonAsset } from '../../_kernel/assets.js';
 import { DARK_CONTINENT, GOSPEL, HOMECOMING, INVITE } from './texts.js';
+import { visitEntrance, visitRoom, visitTogether, visitWork } from './visit.js';
 
 // A whole data file, or a 404 that says what is still missing.
 const whole = (path, missing) => async ({ env, request }) => {
@@ -59,6 +60,29 @@ export default [
     summary: 'One book (e.g. /api/library/book-of-kells)',
     reads: ['data/library.json'],
     handler: entry('/data/library.json', 'books', 'slug', 'slug', { error: 'no such book on the shelf yet', list: 'GET /api/library' }),
+  },
+  // ── 遊 the gallery visit, in words — the rooms of /visit for a reader who can't see them ──
+  // data/visit.json is written from visit.html by tools/build-visit.py, so the two can't drift apart.
+  {
+    id: 'rooms.visit', category: 'visit', method: 'GET', path: '/api/visit',
+    summary: '遊 the gallery visit in words — six rooms, eighteen works, three close views in each; start here, then take one room at a time',
+    reads: ['data/visit.json'], handler: visitEntrance,
+  },
+  {
+    // Declared before :room so that "works" and "together" are never taken for rooms.
+    id: 'rooms.visit.together', category: 'visit', method: 'GET', path: '/api/visit/together',
+    summary: 'Any two of the eighteen works side by side, with their true sizes and a link a person can open', params: 'works=id,id',
+    reads: ['data/visit.json'], handler: visitTogether,
+  },
+  {
+    id: 'rooms.visit.work', category: 'visit', method: 'GET', path: '/api/visit/works/:id([a-z0-9-]+)',
+    summary: 'One work: what the museum records, what was seen, what was measured, and what is only asked (e.g. /api/visit/works/bull-seal)',
+    reads: ['data/visit.json'], handler: visitWork,
+  },
+  {
+    id: 'rooms.visit.room', category: 'visit', method: 'GET', path: '/api/visit/:room([a-z]+)',
+    summary: 'One room of the visit with its three works, and the way to the next (e.g. /api/visit/signs)',
+    reads: ['data/visit.json'], handler: visitRoom,
   },
   // ── Doctrine ──
   { id: 'rooms.gospel', category: 'doctrine', method: 'GET', path: '/api/gospel', summary: 'The gospel of love', handler: () => json(GOSPEL) },

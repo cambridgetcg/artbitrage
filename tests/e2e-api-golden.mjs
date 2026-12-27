@@ -241,6 +241,9 @@ const CASES = [
   // room data
   ...['/api/depths', '/api/depths/', '/api/depths/fighting-temeraire', '/api/depths/nope', '/api/feelings', '/api/feelings/', '/api/feelings/awe', '/api/feelings/nope',
     '/api/library', '/api/library/', '/api/library/book-of-kells', '/api/library/nope', '/api/gospel', '/api/homecoming', '/api/invite', '/api/dark-continent', '/api/dark-continent/'].map(p => g(p)),
+  // the gallery visit in words
+  ...['/api/visit', '/api/visit/', '/api/visit/signs', '/api/visit/colour', '/api/visit/nope', '/api/visit/works/bull-seal', '/api/visit/works/nope',
+    '/api/visit/together', '/api/visit/together?works=bull-seal,blake-fruit-tree', '/api/visit/together?works=water,water', '/api/visit/together?works=water,constructor'].map(p => g(p)),
   // open search
   ...['/api/sources', '/api/search', '/api/search?q=love&limit=2&source=met', '/api/search?q=love&source=all&limit=2', '/api/search?source=artic,cma', '/api/search?source=bogus', '/api/search?q=&limit=50'].map(p => g(p)),
   deadUp('/api/search?q=love&limit=2'),

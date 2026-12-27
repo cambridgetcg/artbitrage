@@ -133,5 +133,32 @@
     "alt": "White water streams through a vivid scene of red millwheels, blue buildings, green foliage, and small animals.",
     "source": "https://www.artic.edu/artworks/9021",
     "room": "colour"
+  },
+  {
+    "id": "bull-seal",
+    "title": "Seal with Two-Horned Bull and Inscription",
+    "maker": "Indus Valley civilization · c. 2000 BCE",
+    "image": "/assets/visit/bull-seal.jpg",
+    "alt": "A small square stone seal, cut with a two-horned bull in profile and a row of signs above its back.",
+    "source": "https://www.clevelandart.org/art/1973.160",
+    "room": "signs"
+  },
+  {
+    "id": "oracle-bone",
+    "title": "Oracle Bone Fragment",
+    "maker": "China, Shang dynasty · 13th–11th century BCE",
+    "image": "/assets/visit/oracle-bone.jpg",
+    "alt": "A broken brown piece of bone with thin, dark, straight-cut characters slanting across it.",
+    "source": "https://www.metmuseum.org/art/collection/search/42022",
+    "room": "signs"
+  },
+  {
+    "id": "barley-tablet",
+    "title": "Proto-Cuneiform tablet: administrative account of barley distribution",
+    "maker": "Sumerian · ca. 3100–2900 BCE",
+    "image": "/assets/visit/barley-tablet.jpg",
+    "alt": "A small, almost square clay tablet divided by lines into boxes, with cut signs, plant shapes and round holes.",
+    "source": "https://www.metmuseum.org/art/collection/search/329081",
+    "room": "signs"
   }
 ]

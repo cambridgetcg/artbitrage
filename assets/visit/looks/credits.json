@@ -1,0 +1,839 @@
+[
+ {
+  "file": "water-1.jpg",
+  "work": "water",
+  "box": [
+   0.255,
+   0.245,
+   0.08,
+   0.08
+  ],
+  "width": 1100,
+  "height": 728,
+  "sha256": "d9c18e7864fb78e549df9bbd8c2786356abf175461915eea5d569c107ab67441",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+  "matching_points": 807,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "water-2.jpg",
+  "work": "water",
+  "box": [
+   0.78,
+   0.2,
+   0.055,
+   0.07
+  ],
+  "width": 1100,
+  "height": 926,
+  "sha256": "66894389fd4aeb1caf40b5fe24878c2d3bfc3ea751a217281b165542a7af0145",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+  "matching_points": 807,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "water-3.jpg",
+  "work": "water",
+  "box": [
+   0.892,
+   0.93,
+   0.075,
+   0.07
+  ],
+  "width": 1100,
+  "height": 679,
+  "sha256": "316cbe0e5f015790e6b677371c83a9696c039dfe1a9e7dc7252eabe525e02c3f",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+  "matching_points": 807,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "monet-water-lilies-1.jpg",
+  "work": "monet-water-lilies",
+  "box": [
+   0.7,
+   0.735,
+   0.11,
+   0.1
+  ],
+  "width": 327,
+  "height": 288,
+  "sha256": "90e4ac88b74c526a0df54d84a1a373d4be0adba8853ca818a63dc88595fd9181",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 929,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "monet-water-lilies-2.jpg",
+  "work": "monet-water-lilies",
+  "box": [
+   0.42,
+   0.29,
+   0.14,
+   0.13
+  ],
+  "width": 417,
+  "height": 374,
+  "sha256": "735abdb995d6e013168ce2b534efc9e38bf177dde0947c2228d0ce2c75d3ba1b",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 929,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "monet-water-lilies-3.jpg",
+  "work": "monet-water-lilies",
+  "box": [
+   0.12,
+   0.91,
+   0.13,
+   0.09
+  ],
+  "width": 387,
+  "height": 259,
+  "sha256": "1c9c6064264e39cc0b95a4b6951d23120f137a6be05d0a8f39b81eb519c7b9b8",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 929,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "hokusai-great-wave-1.jpg",
+  "work": "hokusai-great-wave",
+  "box": [
+   0.42,
+   0.08,
+   0.38,
+   0.38
+  ],
+  "width": 320,
+  "height": 220,
+  "sha256": "b6f50c37741096b69de63fc76a881d0b4ee2537bef12d373e3fca08645f8dfd6",
+  "cut_from": "assets/visit/hokusai-great-wave.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "hokusai-great-wave-2.jpg",
+  "work": "hokusai-great-wave",
+  "box": [
+   0.52,
+   0.42,
+   0.38,
+   0.38
+  ],
+  "width": 321,
+  "height": 219,
+  "sha256": "2271d6891bdaeca128be411afdaeb0c14dafa0744c637a0d0347695dd1541c4f",
+  "cut_from": "assets/visit/hokusai-great-wave.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "hokusai-great-wave-3.jpg",
+  "work": "hokusai-great-wave",
+  "box": [
+   0,
+   0.44,
+   0.35,
+   0.32
+  ],
+  "width": 295,
+  "height": 185,
+  "sha256": "263933f2cdeb0193bfee809f646bf7724d6be01dfdfda3e00cd8d63ba42b2d87",
+  "cut_from": "assets/visit/hokusai-great-wave.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "dusk-1.jpg",
+  "work": "dusk",
+  "box": [
+   0.39,
+   0.36,
+   0.15,
+   0.125
+  ],
+  "width": 375,
+  "height": 375,
+  "sha256": "a550afbf16f003f5e353d9faffbe419f7ee384e7eaf4e4d43cbb607f5ec059e6",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/93/George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3661,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "dusk-2.jpg",
+  "work": "dusk",
+  "box": [
+   0.32,
+   0.525,
+   0.12,
+   0.145
+  ],
+  "width": 301,
+  "height": 435,
+  "sha256": "12b50c2936232209d8ac8a59f0499560b9900a89ad921f3af24ae3bc84ba49a8",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/93/George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3661,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "dusk-3.jpg",
+  "work": "dusk",
+  "box": [
+   0.575,
+   0.57,
+   0.11,
+   0.08
+  ],
+  "width": 275,
+  "height": 240,
+  "sha256": "f8b9dc2269e199b10b9fd82da09aac53121791440fd4409f75a3eaede79788a8",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/93/George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3661,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "whistler-nocturne-1.jpg",
+  "work": "whistler-nocturne",
+  "box": [
+   0.275,
+   0.235,
+   0.08,
+   0.1
+  ],
+  "width": 482,
+  "height": 399,
+  "sha256": "c3753572c17f925eeeafe6f0de3a48c3f04a5010246a69248d09a2f0a2e277ca",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+  "matching_points": 1117,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "whistler-nocturne-2.jpg",
+  "work": "whistler-nocturne",
+  "box": [
+   0,
+   0.26,
+   0.165,
+   0.15
+  ],
+  "width": 993,
+  "height": 601,
+  "sha256": "bf149eb82be6cd6baebba13eaae894937d98d49f1706cb5992610df28bccc66c",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+  "matching_points": 1117,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "whistler-nocturne-3.jpg",
+  "work": "whistler-nocturne",
+  "box": [
+   0.924,
+   0.755,
+   0.073,
+   0.165
+  ],
+  "width": 442,
+  "height": 655,
+  "sha256": "34230e6c099201fef193ca62523040f8ca8b155a8c86c9f2d729949149e2c4b4",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+  "matching_points": 1117,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "redon-flower-clouds-1.jpg",
+  "work": "redon-flower-clouds",
+  "box": [
+   0.245,
+   0.74,
+   0.17,
+   0.15
+  ],
+  "width": 1100,
+  "height": 816,
+  "sha256": "00b2665e6edf3872b075d0d1b7c503fec67bac0dfb77074e7d603d8d817e117f",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+  "matching_points": 3079,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "redon-flower-clouds-2.jpg",
+  "work": "redon-flower-clouds",
+  "box": [
+   0.7,
+   0.32,
+   0.14,
+   0.11
+  ],
+  "width": 1029,
+  "height": 680,
+  "sha256": "ce11408fc7856478b89e73d8e0deb8051e0d5a57848e6d377dfe90064f567919",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+  "matching_points": 3079,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "redon-flower-clouds-3.jpg",
+  "work": "redon-flower-clouds",
+  "box": [
+   0,
+   0.895,
+   0.11,
+   0.1
+  ],
+  "width": 809,
+  "height": 618,
+  "sha256": "75001601ef4bf155059ed30d9b6cb79e62ffb9715875b870aa5ee8a84f84049e",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+  "matching_points": 3079,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "form-1.jpg",
+  "work": "form",
+  "box": [
+   0.32,
+   0.075,
+   0.355,
+   0.21
+  ],
+  "width": 299,
+  "height": 186,
+  "sha256": "e4285d4ea6029849397331e190a3c01b271d60dae018c3875a03fe5da38c37cf",
+  "cut_from": "assets/welcome/moon-jar.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "form-2.jpg",
+  "work": "form",
+  "box": [
+   0.4,
+   0.32,
+   0.36,
+   0.27
+  ],
+  "width": 304,
+  "height": 239,
+  "sha256": "4ca1dc76fffbdbe02eea19a804b150814840e81380508d953c207f9192ee9151",
+  "cut_from": "assets/welcome/moon-jar.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "form-3.jpg",
+  "work": "form",
+  "box": [
+   0.325,
+   0.755,
+   0.36,
+   0.21
+  ],
+  "width": 303,
+  "height": 186,
+  "sha256": "a51617228ab2304af7279cbd2127b0933e49825ac236cd293971f0a7ff4dbf58",
+  "cut_from": "assets/welcome/moon-jar.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "cycladic-figure-1.jpg",
+  "work": "cycladic-figure",
+  "box": [
+   0.33,
+   0.08,
+   0.35,
+   0.24
+  ],
+  "width": 295,
+  "height": 253,
+  "sha256": "f7da75bb6a6eb6fe7eedab3ad678bf377e369994fb0024e1b6a6c0240de4a434",
+  "cut_from": "assets/visit/cycladic-figure.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "cycladic-figure-2.jpg",
+  "work": "cycladic-figure",
+  "box": [
+   0.33,
+   0.365,
+   0.35,
+   0.18
+  ],
+  "width": 295,
+  "height": 189,
+  "sha256": "ac536635f0f26bbe9980426818808cf6329d43aa6c0a2de13b92ba6bfdd1b633",
+  "cut_from": "assets/visit/cycladic-figure.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "cycladic-figure-3.jpg",
+  "work": "cycladic-figure",
+  "box": [
+   0.33,
+   0.64,
+   0.35,
+   0.29
+  ],
+  "width": 295,
+  "height": 305,
+  "sha256": "96f650b1e88639000aba8fba6e257095ad5b62b95c519f02b0ca35555e02f821",
+  "cut_from": "assets/visit/cycladic-figure.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "roman-glass-bowl-1.jpg",
+  "work": "roman-glass-bowl",
+  "box": [
+   0.2,
+   0.17,
+   0.35,
+   0.31
+  ],
+  "width": 295,
+  "height": 178,
+  "sha256": "ba1c25acd34b333be2b6693da66c06ee0322bd5c43a17cef998d70b57bbb681c",
+  "cut_from": "assets/visit/roman-glass-bowl.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "roman-glass-bowl-2.jpg",
+  "work": "roman-glass-bowl",
+  "box": [
+   0.3,
+   0.39,
+   0.35,
+   0.305
+  ],
+  "width": 295,
+  "height": 175,
+  "sha256": "c90586cff7a0a5c2396d668b6feb6cc95c31c8b918b1a3db1e5ebd1ce35e4404",
+  "cut_from": "assets/visit/roman-glass-bowl.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "roman-glass-bowl-3.jpg",
+  "work": "roman-glass-bowl",
+  "box": [
+   0.315,
+   0.52,
+   0.365,
+   0.32
+  ],
+  "width": 307,
+  "height": 184,
+  "sha256": "5e8a10aad4ceb1f241e8cd84915592d4b7b9ddc017ced0c130f28cd2995db5ad",
+  "cut_from": "assets/visit/roman-glass-bowl.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "poems-1.jpg",
+  "work": "poems",
+  "box": [
+   0.265,
+   0.42,
+   0.075,
+   0.17
+  ],
+  "width": 219,
+  "height": 249,
+  "sha256": "b8ca1b23e572277a456ace250d8627a60ffe1d103108657114e842fd815c80c4",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 702,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "poems-2.jpg",
+  "work": "poems",
+  "box": [
+   0.17,
+   0.72,
+   0.1,
+   0.2
+  ],
+  "width": 293,
+  "height": 293,
+  "sha256": "ccbb756d332d670093c8b0efe0b9858381ffc7d4f04cc8d0c081e18cad0637ab",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 702,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "poems-3.jpg",
+  "work": "poems",
+  "box": [
+   0.425,
+   0.4,
+   0.1,
+   0.26
+  ],
+  "width": 293,
+  "height": 380,
+  "sha256": "1e04bab25eb90cff5fb6c1b2d147d9a608eb2c3237380e07be5ce2ccf4c98857",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 702,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "blake-fruit-tree-1.jpg",
+  "work": "blake-fruit-tree",
+  "box": [
+   0.38,
+   0.18,
+   0.36,
+   0.38
+  ],
+  "width": 304,
+  "height": 184,
+  "sha256": "b1b9c859aced484eeaf6372ef80cf5bf26a34d1a7c887639d9a8fda87dfed328",
+  "cut_from": "assets/visit/blake-fruit-tree.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "blake-fruit-tree-2.jpg",
+  "work": "blake-fruit-tree",
+  "box": [
+   0.33,
+   0.41,
+   0.35,
+   0.37
+  ],
+  "width": 295,
+  "height": 180,
+  "sha256": "2c344d0b9bdb43141e6b992f0a2b30c9abe6f05dc112666f101ee5bf6c14e2a5",
+  "cut_from": "assets/visit/blake-fruit-tree.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "blake-fruit-tree-3.jpg",
+  "work": "blake-fruit-tree",
+  "box": [
+   0.1,
+   0.6,
+   0.38,
+   0.4
+  ],
+  "width": 321,
+  "height": 194,
+  "sha256": "2840d926db000a9d0a785f5beacf377a57bddd7a2c4004c4bc91257cac357f72",
+  "cut_from": "assets/visit/blake-fruit-tree.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "hiroshige-plum-garden-1.jpg",
+  "work": "hiroshige-plum-garden",
+  "box": [
+   0.6,
+   0.05,
+   0.36,
+   0.22
+  ],
+  "width": 303,
+  "height": 273,
+  "sha256": "06f8cdf936cf6db494c242322d7987e65d27f73cd2fb91166861884919ff4595",
+  "cut_from": "assets/visit/hiroshige-plum-garden.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "hiroshige-plum-garden-2.jpg",
+  "work": "hiroshige-plum-garden",
+  "box": [
+   0.14,
+   0.55,
+   0.35,
+   0.18
+  ],
+  "width": 295,
+  "height": 223,
+  "sha256": "426b8c18e6bb3c2bef6192df4441fb64e0f5d47239e8b4e3ff8ff9b59f50cf53",
+  "cut_from": "assets/visit/hiroshige-plum-garden.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "hiroshige-plum-garden-3.jpg",
+  "work": "hiroshige-plum-garden",
+  "box": [
+   0.52,
+   0.77,
+   0.35,
+   0.2
+  ],
+  "width": 295,
+  "height": 248,
+  "sha256": "1c1974651576dc8de43b95c31951ad2df9093a3bf3a4935f039866858c265679",
+  "cut_from": "assets/visit/hiroshige-plum-garden.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "colour-1.jpg",
+  "work": "colour",
+  "box": [
+   0.02,
+   0.555,
+   0.13,
+   0.12
+  ],
+  "width": 392,
+  "height": 363,
+  "sha256": "45d697b231ed3d844770e960eb7366cf52ee04ab9245aebca84f6908c82afda9",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vasily_Kandinsky_-_Improvisation_No._30_%28Cannons%29_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 1736,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "colour-2.jpg",
+  "work": "colour",
+  "box": [
+   0.27,
+   0.585,
+   0.17,
+   0.13
+  ],
+  "width": 513,
+  "height": 394,
+  "sha256": "93f7c5a8d197ece42411b18f75d2726b735a6bd0e876e9e9092bb68ea873f03c",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vasily_Kandinsky_-_Improvisation_No._30_%28Cannons%29_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 1736,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "colour-3.jpg",
+  "work": "colour",
+  "box": [
+   0.195,
+   0.265,
+   0.1,
+   0.1
+  ],
+  "width": 301,
+  "height": 303,
+  "sha256": "2989eb7f25a3752e40ac578bea10d72449c256bf9ca9543299e0563ef5db615a",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vasily_Kandinsky_-_Improvisation_No._30_%28Cannons%29_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 1736,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "morisot-garden-1.jpg",
+  "work": "morisot-garden",
+  "box": [
+   0.38,
+   0.095,
+   0.14,
+   0.115
+  ],
+  "width": 233,
+  "height": 256,
+  "sha256": "61d7563bfd5b27a54fe670e7d76b495a3eb6fbbc73ab6db58358e00460010fbd",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3193,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "morisot-garden-2.jpg",
+  "work": "morisot-garden",
+  "box": [
+   0.31,
+   0.765,
+   0.18,
+   0.14
+  ],
+  "width": 300,
+  "height": 312,
+  "sha256": "0247f835899f349dc4773dbd1861b76800d6ab71f2bf01b50702434f512cce0b",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3193,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "morisot-garden-3.jpg",
+  "work": "morisot-garden",
+  "box": [
+   0.78,
+   0.5,
+   0.16,
+   0.12
+  ],
+  "width": 267,
+  "height": 268,
+  "sha256": "d4b2c8b73d001622096b1165fbb51eba9e4b094c240ff58b7cf0cc296487eab4",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+  "matching_points": 3193,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "marc-bewitched-mill-1.jpg",
+  "work": "marc-bewitched-mill",
+  "box": [
+   0.4,
+   0.305,
+   0.16,
+   0.115
+  ],
+  "width": 662,
+  "height": 688,
+  "sha256": "942e0ad6037cfdca99f0a842e6727feec3c938064acd4d96ee08b3266aa4cd0e",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+  "matching_points": 1139,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "marc-bewitched-mill-2.jpg",
+  "work": "marc-bewitched-mill",
+  "box": [
+   0.78,
+   0.88,
+   0.16,
+   0.1
+  ],
+  "width": 662,
+  "height": 599,
+  "sha256": "c99e8230f4075487ffd4c2557e03300ae48e2a922a0e36c978432c8a1c06a48d",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+  "matching_points": 1139,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "marc-bewitched-mill-3.jpg",
+  "work": "marc-bewitched-mill",
+  "box": [
+   0.12,
+   0.835,
+   0.12,
+   0.08
+  ],
+  "width": 497,
+  "height": 479,
+  "sha256": "b96e8620693fe57379f2bed7da7916d1b935cb6c4d174c9caeb6837f66a974f7",
+  "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+  "matching_points": 1139,
+  "license": "Public domain, as marked on Wikimedia Commons"
+ },
+ {
+  "file": "bull-seal-1.jpg",
+  "work": "bull-seal",
+  "box": [
+   0.14,
+   0.48,
+   0.17,
+   0.18
+  ],
+  "width": 396,
+  "height": 393,
+  "sha256": "6febbb7f68a7385d9a43cc1911f39d30dbc957a68badc645984d29a07965e100",
+  "cut_from": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "bull-seal-2.jpg",
+  "work": "bull-seal",
+  "box": [
+   0.665,
+   0.17,
+   0.12,
+   0.15
+  ],
+  "width": 280,
+  "height": 327,
+  "sha256": "64b3c62992e41038d0be435b43ee80b4216de96c283d3c3fbf7ed237cf18d70f",
+  "cut_from": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "bull-seal-3.jpg",
+  "work": "bull-seal",
+  "box": [
+   0.685,
+   0.695,
+   0.09,
+   0.12
+  ],
+  "width": 210,
+  "height": 262,
+  "sha256": "4d222dd14cece5af0b70cf196c8fd8735a53fd6c5914af34ea46f668b2fc801b",
+  "cut_from": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "oracle-bone-1.jpg",
+  "work": "oracle-bone",
+  "box": [
+   0.11,
+   0.55,
+   0.13,
+   0.18
+  ],
+  "width": 351,
+  "height": 396,
+  "sha256": "54c4817db2907814a3281cf9eb7ee9e379d9592b8aefd523a6cca091070d31b1",
+  "cut_from": "https://images.metmuseum.org/CRDImages/as/original/LC-18_56_71_002.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "oracle-bone-2.jpg",
+  "work": "oracle-bone",
+  "box": [
+   0.6,
+   0.285,
+   0.1,
+   0.15
+  ],
+  "width": 270,
+  "height": 330,
+  "sha256": "cfb88f9252e7962d171b2eb98d7a0557fc7c5bf1beb9646d5373cde04d2e47d9",
+  "cut_from": "https://images.metmuseum.org/CRDImages/as/original/LC-18_56_71_002.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "oracle-bone-3.jpg",
+  "work": "oracle-bone",
+  "box": [
+   0.535,
+   0.69,
+   0.11,
+   0.17
+  ],
+  "width": 298,
+  "height": 374,
+  "sha256": "f4a2461b636fcfca70fafe7bb5263f21dc677b6182b30d2426a0596e20cf5ebb",
+  "cut_from": "https://images.metmuseum.org/CRDImages/as/original/LC-18_56_71_002.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "barley-tablet-1.jpg",
+  "work": "barley-tablet",
+  "box": [
+   0.23,
+   0.61,
+   0.18,
+   0.17
+  ],
+  "width": 393,
+  "height": 330,
+  "sha256": "223a835bac8ea96b50b1ef9fdfc851ceb3ce312097fe9054491a64802822f0de",
+  "cut_from": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "barley-tablet-2.jpg",
+  "work": "barley-tablet",
+  "box": [
+   0.7,
+   0.15,
+   0.14,
+   0.19
+  ],
+  "width": 305,
+  "height": 369,
+  "sha256": "b5a8237c62eb9433d47b0acde8e50899adc423e48e93fcea35082960300ceb7e",
+  "cut_from": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+  "license": "CC0"
+ },
+ {
+  "file": "barley-tablet-3.jpg",
+  "work": "barley-tablet",
+  "box": [
+   0.63,
+   0.72,
+   0.14,
+   0.14
+  ],
+  "width": 306,
+  "height": 271,
+  "sha256": "fd66ca5813421801cf1a634fb0354daaabc8850ca02ecc36a67d730ec651607b",
+  "cut_from": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+  "license": "CC0"
+ }
+]

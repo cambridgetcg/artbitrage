@@ -8,16 +8,16 @@ const page=readFileSync(new URL('visit.html',root),'utf8');
 const breathing=readFileSync(new URL('breathing.js',root),'utf8');
 const works=JSON.parse(readFileSync(new URL('assets/visit/works.json',root),'utf8'));
 for(const file of ['breathing.js','breathing.css','visit.html','visit.js','visit.css','assets/visit/works.json'])assert.deepEqual(readFileSync(new URL(file,root)),readFileSync(new URL(`dist/${file}`,root)),`${file} deploy mirror`);
-assert.equal(works.length,15);
-assert.equal(new Set(works.map(work=>work.id)).size,15);
+assert.equal(works.length,18);
+assert.equal(new Set(works.map(work=>work.id)).size,18);
 for(const work of works){
   assert.match(work.image,/^\/assets\/(?:welcome|visit|guide)\/[a-z0-9-]+\.jpg$/);
-  assert.match(work.source,/^https:\/\/www\.artic\.edu\/artworks\/\d+$/);
-  assert.ok(work.title&&work.maker&&work.alt&&['water','dusk','form','poems','colour'].includes(work.room));
+  assert.match(work.source,/^https:\/\/www\.(?:artic\.edu\/artworks|clevelandart\.org\/art|metmuseum\.org\/art\/collection\/search)\/[\d.]+$/);
+  assert.ok(work.title&&work.maker&&work.alt&&['water','dusk','form','poems','colour','signs'].includes(work.room));
 }
 assert.doesNotMatch(breathing,/\b(?:fetch|AudioContext|Audio|localStorage|sessionStorage)\b/);
 assert.ok(process.argv.slice(2).every(arg=>arg==='--browser'));
-console.log('breathing static checks passed: shared assets mirrored, fifteen bounded artwork records, guide has no audio/network API');
+console.log('breathing static checks passed: shared assets mirrored, eighteen bounded artwork records, guide has no audio/network API');
 if(!process.argv.includes('--browser'))process.exit(0);
 
 const files=new Set(['breathing.js','breathing.css','visit.js','visit.css',...works.map(work=>work.image.slice(1))]);
@@ -107,7 +107,7 @@ await withBrowser('breathing',async b=>{
   await until(()=>evaluate(`!!document.querySelector('#gallery-breath-host').breathing`),'gallery guide is ready');
   assert.equal(await evaluate('__phaseTimers.size'),0);
   const displayedWorks=await evaluate(`Array.from(document.querySelectorAll('.gallery-room .artwork-view'),link=>{const exhibit=link.closest('.exhibit'),image=link.querySelector('img');return{id:link.dataset.art,title:exhibit.querySelector('cite').textContent,maker:exhibit.querySelector('.work-heading p').textContent,image:new URL(image.src).pathname,alt:image.alt,source:exhibit.querySelector('.museum-source').href,room:link.closest('.gallery-room').id};})`);
-  assert.deepEqual(works,displayedWorks,'all fifteen Trip records exactly preserve the gallery artwork metadata');
+  assert.deepEqual(works,displayedWorks,'all eighteen Trip records exactly preserve the gallery artwork metadata');
   const context=async id=>{
     const work=works.find(work=>work.id===id);
     await until(()=>evaluate(`document.querySelector('#breathing-work-image').naturalWidth>0`),'context artwork loads');
@@ -184,7 +184,7 @@ await withBrowser('breathing',async b=>{
   await send('Emulation.setScriptExecutionDisabled',{value:true});await load({html:page,path:'/visit.html',route});
   assert.equal(await evaluate(`document.querySelector('#breath-toggle').hidden`),true);
   assert.equal(await evaluate(`document.querySelector('#viewer-rest').hidden`),true);
-  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .artwork-view').length`),15);
+  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .artwork-view').length`),18);
   const fallback=new URL(await evaluate(`document.querySelector('[data-rest-work="dusk"]').href`));
   assert.equal(fallback.pathname,'/trip');assert.equal(fallback.searchParams.get('work'),'dusk');
   assert.ok(requests.every(request=>new URL(request.url).origin===origin));

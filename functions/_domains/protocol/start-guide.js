@@ -23,6 +23,7 @@ export const ARTBITRAGE_START = Object.freeze({
         "Begin with one catalogued work and its source, then follow its era or current.",
       doors: {
         encounter: { human: "/#reading", machine: "/api/museum/random" },
+        visit: { human: "/visit", machine: "/api/visit", in_words: "/visit.md" },
         find: { human: "/#search", machine: "/api/search?q={query}&limit=3" },
         stable_record: { machine: "/api/museum/{source}/{id}" },
       },

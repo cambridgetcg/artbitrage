@@ -38,7 +38,7 @@ for (const work of catalogue.works) {
   assert.ok(work.looking.every(prompt => typeof prompt === 'string' && prompt.trim().length > 10));
   assert.deepEqual(read(work.image.slice(1)), read(`dist${work.image}`), `${work.id} image mirror`);
 }
-const handoffOnly = new Set(['hokusai-great-wave', 'colour']);
+const handoffOnly = new Set(['hokusai-great-wave', 'colour', 'bull-seal', 'oracle-bone', 'barley-tablet']);
 for (const work of manifest) assert.equal(catalogue.works.some(item => item.image === work.image), !handoffOnly.has(work.id), `${work.id} curated/handoff boundary`);
 assert.equal(catalogue.works.filter(work => !manifest.some(item => item.image === work.image)).length, 6, 'six additional works');
 const attributedWork = catalogue.works.find(work => work.id === 'hartley-movement');

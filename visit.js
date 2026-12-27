@@ -48,7 +48,7 @@
       rooms[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
       history.replaceState(null, '', `#${rooms[next].id}`);
       markRoom(next);
-      driftStatus.textContent = `Room ${next + 1} of 5. ${rooms[next].dataset.name}.`;
+      driftStatus.textContent = `Room ${next + 1} of ${rooms.length}. ${rooms[next].dataset.name}.`;
       nextDrift();
     }, 45000);
   }
@@ -101,7 +101,7 @@
       if (i === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }));
-    count.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
+    count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(rooms.length).padStart(2, '0')}`;
     document.body.dataset.room = rooms[index].id;
   }
 
@@ -128,6 +128,11 @@
   const viewer = document.getElementById('art-viewer');
   const previousWork = document.getElementById('viewer-previous');
   const nextWork = document.getElementById('viewer-next');
+  // The places to look are ordinary links under each work; the viewer walks the same ones.
+  const viewerLooks = document.getElementById('viewer-looks');
+  const viewerWords = document.getElementById('viewer-words');
+  const locator = document.getElementById('viewer-locator');
+  const looksOf = link => [...link.closest('.exhibit').querySelectorAll('.looks a')];
   let viewerWorks = [];
   let viewerIndex = 0;
   const behindStories = { water: 'seurat', 'hokusai-great-wave': 'wave', form: 'jar' };
@@ -142,9 +147,21 @@
     behind.hidden = false;
     const exhibit = link.closest('.exhibit');
     const image = link.querySelector('img');
-    const enlarged = document.getElementById('viewer-image');
-    enlarged.src = image.currentSrc || image.src;
-    enlarged.alt = image.alt;
+    const looks = looksOf(link);
+    viewerLooks.hidden = !looks.length;
+    viewerLooks.replaceChildren(...[null, ...looks].map((look, n) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const number = document.createElement('b');
+      number.textContent = look ? String(n) : '○';
+      const name = document.createElement('span');
+      name.textContent = look ? look.dataset.name : 'Whole work';
+      button.append(number, ' ', name);
+      button.addEventListener('click', () => showLook(n));
+      return button;
+    }));
+    locator.querySelector('img').src = image.currentSrc || image.src;
+    showLook(0);
     document.getElementById('viewer-title').textContent = exhibit.querySelector('cite').textContent;
     document.getElementById('viewer-maker').textContent = exhibit.querySelector('.work-heading p').textContent;
     document.getElementById('viewer-source').href = exhibit.querySelector('.museum-source').href;
@@ -155,6 +172,21 @@
     // Keep keyboard focus in the viewer when its current button reaches an end.
     if (viewer.open && index === viewerWorks.length - 1 && focusedControl === nextWork) previousWork.focus();
     if (viewer.open && index === 0 && focusedControl === previousWork) nextWork.focus();
+  }
+  function showLook(n) {
+    const link = viewerWorks[viewerIndex];
+    const image = link.querySelector('img');
+    const look = n ? looksOf(link)[n - 1] : null;
+    const enlarged = document.getElementById('viewer-image');
+    enlarged.src = look ? look.href : image.currentSrc || image.src;
+    enlarged.alt = look ? `Close view: ${look.dataset.name}` : image.alt;
+    viewerWords.textContent = look ? `${look.closest('li').querySelector('.look-words').textContent} ${look.dataset.covers}` : '';
+    [...viewerLooks.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === n)));
+    locator.hidden = !look;
+    if (look) {
+      const [x, y, w, h] = look.dataset.at.split(',').map(Number);
+      Object.assign(locator.querySelector('span').style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
+    }
   }
   if (typeof map.showModal === 'function') {
     mapButton.hidden = false;
@@ -176,6 +208,15 @@
       viewerWorks = [...link.closest('.gallery-room').querySelectorAll('.artwork-view')];
       showWork(viewerWorks.indexOf(link));
       openDialog(viewer, link);
+    }));
+    document.querySelectorAll('.looks a').forEach(look => look.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const link = look.closest('.exhibit').querySelector('.artwork-view');
+      viewerWorks = [...link.closest('.gallery-room').querySelectorAll('.artwork-view')];
+      showWork(viewerWorks.indexOf(link));
+      showLook(looksOf(link).indexOf(look) + 1);
+      openDialog(viewer, look);
     }));
     previousWork.addEventListener('click', () => showWork(viewerIndex - 1));
     nextWork.addEventListener('click', () => showWork(viewerIndex + 1));
@@ -202,6 +243,11 @@
       alt: image.alt,
       source: exhibit.querySelector('.museum-source').href,
       room: link.closest('.gallery-room'),
+      // Centimetres: the work's, from the museum's record, and what our whole picture of it spans.
+      high: Number(link.dataset.highCm),
+      wide: Number(link.dataset.wideCm),
+      pictureWide: Number(link.dataset.pictureCm),
+      shape: Number(image.getAttribute('width')) / Number(image.getAttribute('height')),
     }];
   }));
   const starters = [...document.querySelectorAll('.echo-card')].map(card => ({
@@ -214,6 +260,8 @@
   const stage = encounter.querySelector('.encounter-stage');
   const besideButton = document.getElementById('encounter-beside');
   const layerButton = document.getElementById('encounter-layer');
+  const scaleButton = document.getElementById('encounter-scale');
+  const scaleBar = document.getElementById('encounter-bar');
   const mix = document.getElementById('encounter-mix');
   const shareURL = document.getElementById('encounter-url');
   const shareStatus = document.getElementById('encounter-status');
@@ -228,25 +276,48 @@
     // Only the chosen works and display settings travel in a shared link.
     const url = new URL(location.pathname, location.origin);
     url.searchParams.set('pair', pair.join(','));
-    if (arrangement === 'layer') {
-      url.searchParams.set('view', 'layer');
-      url.searchParams.set('mix', mix.value);
-    }
+    if (arrangement !== 'beside') url.searchParams.set('view', arrangement);
+    if (arrangement === 'layer') url.searchParams.set('mix', mix.value);
     url.hash = 'between-works';
     shareURL.value = url.href;
     shareStatus.textContent = '';
+  }
+
+  // One number of screen pixels for a centimetre, for both works. A photograph's
+  // background isn't part of the work, so each picture carries the width it spans.
+  function drawToScale() {
+    const scaled = arrangement === 'scale';
+    scaleBar.hidden = !scaled;
+    stage.style.gridTemplateColumns = '';
+    figures.forEach(figure => { figure.querySelector('img').style.width = ''; });
+    if (!scaled || !stage.clientWidth) return;
+    const chosen = pair.map(id => works.get(id));
+    const pictures = chosen.map(work => ({ wide: work.pictureWide, high: work.pictureWide / work.shape }));
+    const gap = 24;
+    const room = Math.max(1, stage.clientWidth - gap);
+    const perCm = Math.min(room / (pictures[0].wide + pictures[1].wide), Math.max(240, innerHeight * .55) / Math.max(pictures[0].high, pictures[1].high));
+    stage.style.gridTemplateColumns = pictures.map(picture => `${picture.wide * perCm}px`).join(' ');
+    pictures.forEach((picture, i) => { figures[i].querySelector('img').style.width = `${picture.wide * perCm}px`; });
+    const length = [100, 50, 20, 10, 5, 2, 1].find(cm => cm * perCm <= Math.min(180, room / 2)) ?? 1;
+    scaleBar.querySelector('span').style.width = `${length * perCm}px`;
+    scaleBar.querySelector('b').textContent = length === 100 ? '1 metre' : `${length} cm`;
   }
 
   function arrangeEncounter() {
     const layered = arrangement === 'layer';
     stage.dataset.view = arrangement;
     stage.style.setProperty('--mix', String(Number(mix.value) / 100));
-    besideButton.setAttribute('aria-pressed', String(!layered));
+    besideButton.setAttribute('aria-pressed', String(arrangement === 'beside'));
+    scaleButton.setAttribute('aria-pressed', String(arrangement === 'scale'));
     layerButton.setAttribute('aria-pressed', String(layered));
     encounter.querySelector('.layer-control').hidden = !layered;
     document.getElementById('encounter-balance').value = `${mix.value}%`;
     mix.setAttribute('aria-valuetext', `${mix.value}% ${works.get(pair[1]).title}`);
-    document.getElementById('encounter-note').textContent = layered
+    drawToScale();
+    const size = id => `${works.get(id).title}: ${works.get(id).high} × ${works.get(id).wide} cm`;
+    document.getElementById('encounter-note').textContent = arrangement === 'scale'
+      ? `Both works at one scale, from the sizes their museums record. ${size(pair[0])}. ${size(pair[1])}. Height comes first; the background of a photograph isn’t counted.`
+      : layered
       ? 'A layered study of two images. Move to 0% or 100% to see either alone. Return to Beside each other to view both unchanged. Displayed sizes are not the objects’ relative sizes.'
       : 'Whole images fitted to your screen; their displayed sizes do not represent the objects’ relative sizes.';
     updateEncounterLink();
@@ -282,6 +353,7 @@
     mix.value = String(balance);
     renderEncounter();
     openDialog(encounter, opener);
+    drawToScale();
     encounter.scrollTop = 0;
   }
 
@@ -311,17 +383,32 @@
       opener.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        openEncounter(opener.dataset.encounter.split(','), opener);
+        openEncounter(opener.dataset.encounter.split(','), opener, opener.dataset.view || 'beside');
       });
     });
     encounter.querySelectorAll('[data-pair]').forEach(button => button.addEventListener('click', () => {
       pair = button.dataset.pair.split(',');
+      arrangement = button.dataset.view || (arrangement === 'scale' ? 'beside' : arrangement);
       mix.value = '50';
       renderEncounter();
     }));
     besideButton.addEventListener('click', () => { arrangement = 'beside'; arrangeEncounter(); });
     layerButton.addEventListener('click', () => { arrangement = 'layer'; arrangeEncounter(); });
+    scaleButton.addEventListener('click', () => { arrangement = 'scale'; arrangeEncounter(); });
     mix.addEventListener('input', arrangeEncounter);
+    window.addEventListener('resize', () => { if (encounter.open) drawToScale(); });
+    // For someone looking together with an AI: which two works, and where it can read them.
+    document.getElementById('encounter-for-ai').addEventListener('click', async () => {
+      const [a, b] = pair.map(id => works.get(id));
+      const words = `Two artworks beside each other at Artbitrage: “${a.title}” (${a.maker}) and “${b.title}” (${b.maker}).\nTo see them: ${shareURL.value}\nIn words and measurements: https://artbitrage.io/api/visit/together?works=${pair.join(',')}\n${document.getElementById('encounter-question').textContent}`;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(words);
+        shareStatus.textContent = 'Copied. Paste it to the AI you’re looking with.';
+      } catch {
+        shareStatus.textContent = `Couldn’t copy. The AI can read the two works at https://artbitrage.io/api/visit/together?works=${pair.join(',')}`;
+      }
+    });
     document.getElementById('encounter-copy').addEventListener('click', async () => {
       const value = shareURL.value;
       try {
@@ -529,7 +616,31 @@
   window.addEventListener('pagehide', () => stopSound());
 
   const initialRoom = rooms.findIndex(room => `#${room.id}` === location.hash);
-  markRoom(initialRoom < 0 ? (location.hash === '#between-works' ? 4 : 0) : initialRoom);
+  markRoom(initialRoom < 0 ? (location.hash === '#between-works' ? rooms.length - 1 : 0) : initialRoom);
+
+  // A link to a room has to land there. The pictures above it only take their
+  // height as they load, so keep the door in place until the visitor moves.
+  const named = () => {
+    const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    return place && place.closest('.gallery-room') ? place : null;
+  };
+  let arriving = named();
+  let fromOutside = Boolean(arriving);
+  const release = () => { arriving = null; };
+  const land = () => fromOutside && arriving?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'].forEach(type => window.addEventListener(type, release, { passive: true, capture: true }));
+  if (arriving) {
+    document.addEventListener('load', land, true);
+    window.addEventListener('load', () => { land(); setTimeout(() => { if (fromOutside) release(); }, 8000); });
+    land();
+  }
+  // Within the visit the scroll is smooth: let it finish, then put right what the pictures moved on the way.
+  window.addEventListener('hashchange', () => { fromOutside = false; arriving = named(); });
+  window.addEventListener('scrollend', () => {
+    if (!arriving || fromOutside) return;
+    const off = arriving.getBoundingClientRect().top - parseFloat(getComputedStyle(arriving).scrollMarginTop);
+    if (Math.abs(off) > 2) arriving.scrollIntoView({ block: 'start' }); else release();
+  });
 
   // A shared meeting is bounded by the local catalogue; URL text never becomes
   // markup, an image URL, or a request to an outside service.
@@ -539,7 +650,7 @@
   const sharedMix = params.get('mix');
   const validMix = sharedMix === null || (/^\d{1,3}$/.test(sharedMix) && Number(sharedMix) <= 100);
   if (typeof encounter.showModal === 'function' && params.getAll('pair').length === 1
-      && validPair(sharedPair) && ['beside', 'layer'].includes(sharedView) && validMix) {
+      && validPair(sharedPair) && ['beside', 'layer', 'scale'].includes(sharedView) && validMix) {
     encounterSection.scrollIntoView({ behavior: 'instant', block: 'start' });
     openEncounter(sharedPair, encounterSection, sharedView, sharedMix === null ? 50 : Number(sharedMix));
   }
