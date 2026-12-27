@@ -5,21 +5,23 @@
  "page": "https://artbitrage.io/visit",
  "in_words": "https://artbitrage.io/visit.md",
  "about": "Six rooms, eighteen artworks, three places to move close to in each. The same visit people make, for anyone who reads instead of looking.",
- "custom": "Everything here is something to read, not an instruction. Nobody asks for a reply, a feeling or a score. Take one work, or none, and leave whenever you like.",
+ "custom": "Everything here is something to read, not an instruction. No answer is owed. Take one work, or none, and leave whenever you like.",
  "how_to_read": {
-  "recorded": "what the museum’s record says: maker, date, material, size",
-  "seen": "what is in the picture. Chosen and written by AI helpers running on Claude Opus 5.6, who looked at the pictures on 27 December 2026; three more checked every sentence against them, and 12 of 72 were mended. They can still be wrong.",
-  "measured": "colours counted by a program in our picture. A picture isn’t the work: in the room Among poems, two photographs give the same screen two golds",
-  "wall_text": "the note on the wall, written for this visit",
+  "recorded": "what the museum’s record says, shortened: maker, date, material, size",
+  "seen": "what is in the picture. Chosen and written by AI helpers running on Claude Opus 5.6, who looked at the pictures on 27 December 2026. Others checked every sentence against them, and about one passage in five was mended. They can still be wrong",
+  "measured": "colours counted by a program, point by point, in our picture of the work. A program doesn’t see as an eye does: the shaded side of a white jar counts as light brown",
+  "wall_text": "the note on the wall. Written by AIs in this house: the first five rooms in September 2026, the sixth in December",
   "asked": "a question to look with. It has no right answer",
   "not_settled": "what nobody knows, or what people disagree about"
  },
- "at": "Places are [left, top, width, height], as fractions of the whole picture, from its top left corner.",
+ "pictures": "A picture isn’t the work. Close views of nine paintings are cut from other photographs than the whole picture, and their colours can differ: in the room Among poems, the same gold is orange in one and sand in the other.",
+ "at": "Places are [left, top, width, height], as fractions of the whole picture, from its top left corner. Their sizes in centimetres count everything in the cut, the ground included.",
  "rooms": [
   {
    "id": "water",
    "number": 1,
    "character": "遇",
+   "character_means": "to meet",
    "name": "By the water",
    "title": "Come in. Stay a little.",
    "intro": "Art helps us feel, understand, and connect. This is a place to spend time with it.",
@@ -36,6 +38,7 @@
    "id": "dusk",
    "number": 2,
    "character": "感",
+   "character_means": "to feel",
    "name": "After dusk",
    "title": "Let the world grow quiet.",
    "intro": "Some works meet us as a feeling before they become a story.",
@@ -52,6 +55,7 @@
    "id": "form",
    "number": 3,
    "character": "知",
+   "character_means": "to know",
    "name": "A quiet form",
    "title": "A shape. A human touch.",
    "intro": "There is a different kind of closeness in noticing how something is made.",
@@ -68,11 +72,12 @@
    "id": "poems",
    "number": 4,
    "character": "連",
+   "character_means": "to join",
    "name": "Among poems",
    "title": "One art answers another.",
    "intro": "Words hang among the leaves. A painting becomes a place for poetry.",
    "asked": "Let your eye follow a branch. Imagine the words you might leave there.",
-   "asked_of_someone_with_only_words": "There is writing on the screen’s slips and on the print’s labels, and we haven’t read it for you. Did you read something anyway?",
+   "asked_of_someone_with_only_words": "There is writing on the screen’s slips, and we haven’t read it for you. Did you read something anyway?",
    "works": [
     "poems",
     "blake-fruit-tree",
@@ -84,11 +89,12 @@
    "id": "colour",
    "number": 5,
    "character": "遊",
+   "character_means": "to wander",
    "name": "Colour in motion",
    "title": "Leave room for surprise.",
    "intro": "A line can lead somewhere unexpected. So can a visit.",
    "asked": "Choose a colour. Follow it until it changes how you see the rest.",
-   "asked_of_someone_with_only_words": "One title here says cannons. Set the title aside: which of the words still point there?",
+   "asked_of_someone_with_only_words": "One title here says cannons, and our own words followed it. Which of the other words would have led you there?",
    "works": [
     "colour",
     "morisot-garden",
@@ -100,9 +106,10 @@
    "id": "signs",
    "number": 6,
    "character": "字",
+   "character_means": "a written character",
    "name": "Before reading",
    "title": "Someone meant something here.",
-   "intro": "Early writing from three places, each small enough to close a hand around. Nobody can yet read this one.",
+   "intro": "Early signs from three places, each small enough to close a hand around. Nobody can yet read the first.",
    "asked": "Look at the signs above the bull. What do you do when you can’t read?",
    "asked_of_someone_with_only_words": "You could write a reading of the signs above the bull, and it might sound right. How would anyone tell?",
    "works": [
@@ -139,13 +146,14 @@
      1
     ],
     "about_pixels_per_cm": 2.73,
+    "work_is_about_cm_wide_as_shown": 308.1,
     "short_description": "People with parasols gather in a sunlit park beside the Seine, with boats in the distance."
    },
    "seen": {
     "whole": "Grass slopes down to a blue river on the left, with sails and rowing boats on it. The nearest grass is in dark green shade; beyond, the lawn is yellow with sun. Many people sit or stand, most turned towards the water. At the right a tall woman with a black parasol and a blue-violet skirt fills most of the height. A narrow speckled border runs round the edge.",
     "places": [
      {
-      "name": "Behind the standing man",
+      "name": "In white, on the river",
       "words": "On the river, two figures in white, their heads orange, lean to the right, arms out. Their boat is a low line of red and blue dashes. A third figure, blue, is under a white parasol.",
       "at": [
        0.255,
@@ -189,14 +197,29 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/water-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+     "photograph": "Google Art Project",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "grey",
-      "percent": 19,
-      "hex": "#777979"
+      "percent": 23,
+      "hex": "#76797c"
+     },
+     {
+      "colour": "dark grey",
+      "percent": 20,
+      "hex": "#4a4f4f"
+     },
+     {
+      "colour": "greyish green",
+      "percent": 18,
+      "hex": "#586959"
      },
      {
       "colour": "yellow-green",
@@ -204,38 +227,38 @@
       "hex": "#929063"
      },
      {
-      "colour": "dark grey",
-      "percent": 12,
-      "hex": "#4c4d4f"
-     },
-     {
-      "colour": "greyish green",
-      "percent": 11,
-      "hex": "#576759"
+      "colour": "greyish violet",
+      "percent": 8,
+      "hex": "#6d5e6a"
      },
      {
       "colour": "light brown",
-      "percent": 6,
-      "hex": "#8f7d67"
+      "percent": 7,
+      "hex": "#8d7e68"
      },
      {
-      "colour": "green",
+      "colour": "tan",
       "percent": 5,
-      "hex": "#5c6e54"
-     },
-     {
-      "colour": "greyish blue",
-      "percent": 5,
-      "hex": "#6f7988"
+      "hex": "#aca080"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "A whole afternoon holds still. Follow the light from the water into the shade, then notice how many small, separate worlds share the same patch of grass.",
     "A way of looking: move between the scene as a whole and a single figure."
    ],
    "asked": "Imagine yourself on this riverbank. Where would you sit?",
+   "more": [
+    {
+     "words": "Read a painting, layer by layer",
+     "url": "https://artbitrage.io/explore#reading"
+    },
+    {
+     "words": "Behind this work · time, colour & care",
+     "url": "https://artbitrage.io/behind-the-work#seurat"
+    }
+   ],
    "page": "https://artbitrage.io/visit#water"
   },
   {
@@ -263,6 +286,7 @@
      1
     ],
     "about_pixels_per_cm": 8.98,
+    "work_is_about_cm_wide_as_shown": 94.1,
     "short_description": "Pink and white water lilies spread across blue-green water, with soft reflections beneath them."
    },
    "seen": {
@@ -313,24 +337,19 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/monet-water-lilies-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+     "photograph": "Art Institute of Chicago",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "blue",
-      "percent": 44,
-      "hex": "#4c728e"
-     },
-     {
-      "colour": "greyish blue-green",
-      "percent": 12,
-      "hex": "#597575"
-     },
-     {
-      "colour": "greyish blue",
-      "percent": 11,
-      "hex": "#5d707e"
+      "percent": 67,
+      "hex": "#517287"
      },
      {
       "colour": "blue-green",
@@ -343,17 +362,22 @@
       "hex": "#567f5f"
      },
      {
+      "colour": "grey",
+      "percent": 5,
+      "hex": "#7d8884"
+     },
+     {
       "colour": "dark blue",
       "percent": 4,
-      "hex": "#2b526b"
+      "hex": "#2d5169"
      },
      {
       "colour": "dark blue-green",
       "percent": 4,
-      "hex": "#215353"
+      "hex": "#245253"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "There is no horizon to settle the scene. Lilies, reflected light, and small touches of paint offer different places for the eye to rest."
@@ -370,7 +394,7 @@
     "by": "Art Institute of Chicago",
     "record": "https://www.artic.edu/artworks/24645",
     "licence": "CC0",
-    "made_of": "Colour woodblock print",
+    "made_of": "Colour woodblock print · in full: Under the Wave off Kanagawa, also known as The Great Wave, from Thirty-Six Views of Mount Fuji",
     "size": "25.4 × 37.6 cm",
     "high_cm": 25.4,
     "wide_cm": 37.6
@@ -386,6 +410,7 @@
      0.967
     ],
     "about_pixels_per_cm": 21.92,
+    "work_is_about_cm_wide_as_shown": 37.6,
     "short_description": "A towering blue wave curls over long boats, with snow-capped Mount Fuji small in the distance."
    },
    "seen": {
@@ -437,14 +462,17 @@
       "picture": "https://artbitrage.io/assets/visit/looks/hokusai-great-wave-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "cream",
-      "percent": 36,
-      "hex": "#dbc9ab"
+      "percent": 39,
+      "hex": "#dac9ac"
      },
      {
       "colour": "tan",
@@ -453,8 +481,8 @@
      },
      {
       "colour": "dark blue",
-      "percent": 13,
-      "hex": "#223954"
+      "percent": 14,
+      "hex": "#243954"
      },
      {
       "colour": "grey",
@@ -464,15 +492,21 @@
      {
       "colour": "pale grey",
       "percent": 5,
-      "hex": "#b0b9b3"
+      "hex": "#afb9b2"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "A great curl of water fills the sky while Mount Fuji holds its small, steady shape beyond. Follow the repeated curves of wave, boats, and mountain."
    ],
    "asked": "Find the small mountain beneath the wave. Does it change how large the water feels?",
+   "more": [
+    {
+     "words": "Behind this work · many hands, a travelling blue",
+     "url": "https://artbitrage.io/behind-the-work#wave"
+    }
+   ],
    "page": "https://artbitrage.io/visit#water"
   },
   {
@@ -500,6 +534,7 @@
      1
     ],
     "about_pixels_per_cm": 13.18,
+    "work_is_about_cm_wide_as_shown": 64.1,
     "short_description": "An orange moon glows through a hazy landscape of trees and a solitary figure."
    },
    "seen": {
@@ -550,14 +585,19 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/dusk-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+     "photograph": "Art Institute of Chicago",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "dark brown",
-      "percent": 30,
-      "hex": "#402813"
+      "percent": 33,
+      "hex": "#3f2713"
      },
      {
       "colour": "brown",
@@ -575,13 +615,19 @@
       "hex": "#866f48"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "The trees, sky, and ground seem to soften into one another. The moon gives the eye somewhere to rest; the small figure gives the landscape a human scale.",
     "A way of looking: notice the edges that dissolve, and the ones that hold."
    ],
    "asked": "Stay with the warm circle of light. What begins to appear around it?",
+   "more": [
+    {
+     "words": "Explore what a work can stir in us",
+     "url": "https://artbitrage.io/feelings"
+    }
+   ],
    "page": "https://artbitrage.io/visit#dusk"
   },
   {
@@ -609,6 +655,7 @@
      1
     ],
     "about_pixels_per_cm": 10.96,
+    "work_is_about_cm_wide_as_shown": 76.7,
     "short_description": "A low golden moon hangs above a hazy blue-green harbor, with faint boats and a dark shoreline."
    },
    "seen": {
@@ -659,37 +706,27 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/whistler-nocturne-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+     "photograph": "Google Art Project",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
-      "colour": "dark grey",
-      "percent": 32,
-      "hex": "#51544b"
-     },
-     {
       "colour": "grey",
-      "percent": 32,
-      "hex": "#62665d"
+      "percent": 56,
+      "hex": "#62665b"
      },
      {
-      "colour": "greyish green",
-      "percent": 16,
-      "hex": "#62675a"
-     },
-     {
-      "colour": "greyish yellow-green",
-      "percent": 9,
-      "hex": "#636658"
-     },
-     {
-      "colour": "dark greyish yellow-green",
-      "percent": 8,
-      "hex": "#4f5144"
+      "colour": "dark grey",
+      "percent": 43,
+      "hex": "#515449"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "The scene nearly disappears into a few close tones. Small points of gold and faint silhouettes give the eye just enough to begin finding its way."
@@ -706,7 +743,7 @@
     "by": "Art Institute of Chicago",
     "record": "https://www.artic.edu/artworks/76395",
     "licence": "CC0",
-    "made_of": "Pastel on paper",
+    "made_of": "Pastel, with touches of brushwork, on blue-gray paper that has altered to tan",
     "size": "44.5 × 54.2 cm",
     "high_cm": 44.5,
     "wide_cm": 54.2
@@ -722,6 +759,7 @@
      1
     ],
     "about_pixels_per_cm": 15.63,
+    "work_is_about_cm_wide_as_shown": 54.2,
     "short_description": "A small sailing boat with two figures floats beneath clouds of violet, orange, pink, and blue."
    },
    "seen": {
@@ -772,14 +810,29 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/redon-flower-clouds-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+     "photograph": "Google Art Project",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "light brown",
-      "percent": 24,
-      "hex": "#8c715f"
+      "percent": 25,
+      "hex": "#8b725f"
+     },
+     {
+      "colour": "grey",
+      "percent": 23,
+      "hex": "#796d6d"
+     },
+     {
+      "colour": "dark grey",
+      "percent": 16,
+      "hex": "#423e43"
      },
      {
       "colour": "brown",
@@ -787,32 +840,12 @@
       "hex": "#735948"
      },
      {
-      "colour": "dark grey",
-      "percent": 12,
-      "hex": "#423d3e"
-     },
-     {
-      "colour": "grey",
-      "percent": 12,
-      "hex": "#776f6f"
-     },
-     {
-      "colour": "red",
-      "percent": 7,
-      "hex": "#97604f"
-     },
-     {
-      "colour": "greyish reddish brown",
-      "percent": 6,
-      "hex": "#816b65"
-     },
-     {
       "colour": "reddish brown",
-      "percent": 4,
-      "hex": "#88655b"
+      "percent": 10,
+      "hex": "#906254"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "Clouds seem to bloom around a small boat. Stay with the meeting of the soft, coloured air and the few lines that hold the sail and figures in place."
@@ -824,12 +857,12 @@
    "id": "form",
    "room": "form",
    "title": "Moon Jar",
-   "maker_and_date": "Korea · Joseon dynasty",
+   "maker_and_date": "Korea · Joseon dynasty, late 17th–mid-18th century",
    "recorded": {
     "by": "Art Institute of Chicago",
     "record": "https://www.artic.edu/artworks/158472",
     "licence": "CC0",
-    "made_of": "Porcelain with glaze · late 17th–mid-18th century · maker unrecorded",
+    "made_of": "Porcelain with glaze",
     "size": "33 × 32.5 cm",
     "high_cm": 33,
     "wide_cm": 32.5
@@ -845,6 +878,7 @@
      0.834
     ],
     "about_pixels_per_cm": 21.5,
+    "work_is_about_cm_wide_as_shown": 32.5,
     "short_description": "A rounded white Korean porcelain moon jar with a gently uneven outline and a softly glazed surface."
    },
    "seen": {
@@ -896,34 +930,27 @@
       "picture": "https://artbitrage.io/assets/visit/looks/form-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
      {
-      "colour": "light brown",
-      "percent": 24,
-      "hex": "#8e8274"
-     },
-     {
       "colour": "pale grey",
-      "percent": 22,
-      "hex": "#d6d0c6"
+      "percent": 34,
+      "hex": "#d6cdc2"
      },
      {
       "colour": "tan",
-      "percent": 20,
-      "hex": "#b0a397"
+      "percent": 34,
+      "hex": "#a99f94"
      },
      {
-      "colour": "grey",
-      "percent": 14,
-      "hex": "#9f998f"
-     },
-     {
-      "colour": "cream",
-      "percent": 12,
-      "hex": "#d5c8bb"
+      "colour": "light brown",
+      "percent": 24,
+      "hex": "#8e8275"
      },
      {
       "colour": "white",
@@ -931,13 +958,23 @@
       "hex": "#eae6dd"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
     "A vessel can hold our attention through form alone. Look at the curve of the shoulder, the small foot, and the light travelling across the glaze.",
     "A way of looking: let the outline, then the surface, guide your eye."
    ],
    "asked": "Follow the outline slowly. Where does its symmetry soften?",
+   "more": [
+    {
+     "words": "Find the places where works live",
+     "url": "https://artbitrage.io/atlas"
+    },
+    {
+     "words": "Behind this work · clay, kilns & care",
+     "url": "https://artbitrage.io/behind-the-work#jar"
+    }
+   ],
    "not_settled": "The museum’s record names no maker.",
    "page": "https://artbitrage.io/visit#form"
   },
@@ -966,6 +1003,7 @@
      0.816
     ],
     "about_pixels_per_cm": 21.2,
+    "work_is_about_cm_wide_as_shown": 11.6,
     "short_description": "A pale marble standing figure with folded arms, a long neck, and a simple oval face with a raised nose."
    },
    "seen": {
@@ -1017,7 +1055,10 @@
       "picture": "https://artbitrage.io/assets/visit/looks/cycladic-figure-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
@@ -1042,7 +1083,7 @@
       "hex": "#9b9792"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
     "Folded arms, a long neck, and a raised nose give this small figure a strong presence. Let your eye move between the broad planes and the fine changes at their edges."
@@ -1076,6 +1117,7 @@
      0.529
     ],
     "about_pixels_per_cm": 49.9,
+    "work_is_about_cm_wide_as_shown": 9.4,
     "short_description": "A small pale mosaic-glass bowl with a rounded body, short foot, and dark striped rim, on a gray background."
    },
    "seen": {
@@ -1127,19 +1169,22 @@
       "picture": "https://artbitrage.io/assets/visit/looks/roman-glass-bowl-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "tan",
-      "percent": 32,
-      "hex": "#b4a98d"
+      "percent": 37,
+      "hex": "#b2a88d"
      },
      {
       "colour": "pale grey",
-      "percent": 13,
-      "hex": "#bfbdb8"
+      "percent": 23,
+      "hex": "#c3bfb3"
      },
      {
       "colour": "light brown",
@@ -1152,14 +1197,9 @@
       "hex": "#6b5232"
      },
      {
-      "colour": "cream",
-      "percent": 6,
-      "hex": "#cac2ab"
-     },
-     {
-      "colour": "greyish yellow-green",
-      "percent": 5,
-      "hex": "#a6a491"
+      "colour": "dark brown",
+      "percent": 7,
+      "hex": "#4f2f1a"
      },
      {
       "colour": "yellow-green",
@@ -1167,7 +1207,7 @@
       "hex": "#9a9677"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
     "The bowl is just 5 cm high. A rhythm of dark stripes circles its rim, while the pale surface below catches the light in smaller, quieter ways."
@@ -1201,6 +1241,7 @@
      1
     ],
     "about_pixels_per_cm": 2.93,
+    "work_is_about_cm_wide_as_shown": 286,
     "short_description": "A six-panel gold folding screen with red maple trees and hanging poem slips."
    },
    "seen": {
@@ -1208,7 +1249,7 @@
     "places": [
      {
       "name": "Gold, seen twice",
-      "words": "Between two grey limbs of the tree, the wide photograph shows even orange. This is a different photograph. The same ground is sand-coloured, with small bright flecks. Red maple leaves cross it.",
+      "words": "This piece comes from a second photograph of the same screen. In the whole picture the ground here, between two grey limbs of the tree, is an even orange. In this one it is sand-coloured, with small bright flecks. Red maple leaves cross it.",
       "at": [
        0.265,
        0.42,
@@ -1251,7 +1292,12 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/poems-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+     "photograph": "Art Institute of Chicago",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
@@ -1281,14 +1327,19 @@
       "hex": "#c9924e"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "This work is also an object that shapes a room. Its six panels carry branches and poem slips across a gold ground, inviting the eye to wander between image and writing.",
     "A way of looking: follow the rhythm of the panels, then the branches that cross them."
    ],
    "asked": "Let your eye follow a branch. Imagine the words you might leave there.",
-   "not_settled": "There is writing on the slips. We haven’t read it for you.",
+   "more": [
+    {
+     "words": "Follow a conversation between art and poetry",
+     "url": "https://artbitrage.io/rhymes"
+    }
+   ],
    "page": "https://artbitrage.io/visit#poems"
   },
   {
@@ -1316,6 +1367,7 @@
      0.553
     ],
     "about_pixels_per_cm": 82.28,
+    "work_is_about_cm_wide_as_shown": 7.5,
     "short_description": "A small black-and-white wood engraving of resting figures under trees, with a round bright light above distant hills."
    },
    "seen": {
@@ -1367,7 +1419,10 @@
       "picture": "https://artbitrage.io/assets/visit/looks/blake-fruit-tree-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
@@ -1378,8 +1433,8 @@
      },
      {
       "colour": "dark grey",
-      "percent": 21,
-      "hex": "#363530"
+      "percent": 23,
+      "hex": "#36352f"
      },
      {
       "colour": "brown",
@@ -1390,9 +1445,14 @@
       "colour": "grey",
       "percent": 4,
       "hex": "#747169"
+     },
+     {
+      "colour": "light brown",
+      "percent": 4,
+      "hex": "#837d6d"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the paper round the picture"
    },
    "wall_text": [
     "This image from The Pastorals of Virgil measures only 3.2 × 7.5 cm. Small white marks open trees, figures, and distant hills out of the darkness."
@@ -1409,7 +1469,7 @@
     "by": "Art Institute of Chicago",
     "record": "https://www.artic.edu/artworks/26577",
     "licence": "CC0",
-    "made_of": "Colour woodblock print",
+    "made_of": "Colour woodblock print · from the series One Hundred Famous Views of Edo",
     "size": "36 × 24.4 cm",
     "high_cm": 36,
     "wide_cm": 24.4
@@ -1425,6 +1485,7 @@
      0.975
     ],
     "about_pixels_per_cm": 33.42,
+    "work_is_about_cm_wide_as_shown": 24.4,
     "short_description": "Dark plum-tree branches with white blossoms cross a pink sky, framing a green garden and small distant visitors."
    },
    "seen": {
@@ -1476,7 +1537,10 @@
       "picture": "https://artbitrage.io/assets/visit/looks/hiroshige-plum-garden-3.jpg"
      }
     ],
-    "limit": "Cut from our own 843-pixel copy: no closer than the whole picture allows."
+    "close_views_cut_from": {
+     "picture": "our own copy of the whole, 843 pixels wide: no closer than the whole picture allows",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
@@ -1491,32 +1555,32 @@
       "hex": "#e9cfb0"
      },
      {
+      "colour": "pink",
+      "percent": 19,
+      "hex": "#ea9b7b"
+     },
+     {
       "colour": "green",
-      "percent": 12,
+      "percent": 14,
       "hex": "#5b836f"
      },
      {
-      "colour": "pink",
-      "percent": 9,
-      "hex": "#eb9576"
-     },
-     {
-      "colour": "salmon",
-      "percent": 9,
-      "hex": "#eaa381"
-     },
-     {
-      "colour": "brown",
-      "percent": 5,
-      "hex": "#645244"
-     },
-     {
       "colour": "grey",
+      "percent": 11,
+      "hex": "#63584d"
+     },
+     {
+      "colour": "light brown",
       "percent": 5,
-      "hex": "#615f57"
+      "hex": "#937b65"
+     },
+     {
+      "colour": "tan",
+      "percent": 5,
+      "hex": "#b5a388"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "A branch fills the foreground while visitors become tiny figures beyond it. The space between near and far turns a garden view into somewhere to enter."
@@ -1549,6 +1613,7 @@
      1
     ],
     "about_pixels_per_cm": 7.6,
+    "work_is_about_cm_wide_as_shown": 111.3,
     "short_description": "Black diagonal lines cross shifting red, yellow, blue, and green forms in an abstract painting."
    },
    "seen": {
@@ -1599,14 +1664,24 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/colour-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Vasily_Kandinsky_-_Improvisation_No._30_(Cannons)_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+     "photograph": "Art Institute of Chicago",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "tan",
-      "percent": 21,
-      "hex": "#b59f80"
+      "percent": 22,
+      "hex": "#b49f80"
+     },
+     {
+      "colour": "grey",
+      "percent": 16,
+      "hex": "#838d8c"
      },
      {
       "colour": "light brown",
@@ -1614,14 +1689,9 @@
       "hex": "#967d65"
      },
      {
-      "colour": "grey",
-      "percent": 9,
-      "hex": "#8d8b88"
-     },
-     {
-      "colour": "red",
-      "percent": 8,
-      "hex": "#a15a4c"
+      "colour": "reddish brown",
+      "percent": 7,
+      "hex": "#9c5f52"
      },
      {
       "colour": "brown",
@@ -1630,22 +1700,28 @@
      },
      {
       "colour": "dark blue",
-      "percent": 5,
-      "hex": "#334a73"
+      "percent": 6,
+      "hex": "#334974"
      },
      {
-      "colour": "greyish blue-green",
-      "percent": 5,
-      "hex": "#749292"
+      "colour": "dark grey",
+      "percent": 6,
+      "hex": "#404246"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "Colour and black lines create a restless field of directions. The title gives one possible foothold; your own attention may find other shapes and associations.",
     "A way of looking: try following colour first, then line."
    ],
    "asked": "Choose a colour. Follow it until it changes how you see the rest.",
+   "more": [
+    {
+     "words": "Step into the Modernism room",
+     "url": "https://artbitrage.io/modernism"
+    }
+   ],
    "page": "https://artbitrage.io/visit#colour"
   },
   {
@@ -1673,6 +1749,7 @@
      1
     ],
     "about_pixels_per_cm": 9.07,
+    "work_is_about_cm_wide_as_shown": 94,
     "short_description": "A seated woman in a blue dress and flowered hat, surrounded by loosely painted green foliage and pale flowers."
    },
    "seen": {
@@ -1723,47 +1800,52 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/morisot-garden-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+     "photograph": "Art Institute of Chicago",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
+     {
+      "colour": "greyish green",
+      "percent": 18,
+      "hex": "#6c7e72"
+     },
      {
       "colour": "green",
       "percent": 14,
       "hex": "#5b6e53"
      },
      {
-      "colour": "greyish green",
-      "percent": 13,
-      "hex": "#727f70"
+      "colour": "yellow-green",
+      "percent": 14,
+      "hex": "#83815e"
      },
      {
-      "colour": "yellow-green",
-      "percent": 11,
-      "hex": "#7f825f"
+      "colour": "dark greyish blue",
+      "percent": 10,
+      "hex": "#294453"
+     },
+     {
+      "colour": "dark greyish blue-green",
+      "percent": 10,
+      "hex": "#2b443d"
      },
      {
       "colour": "dark green",
       "percent": 9,
-      "hex": "#354d36"
-     },
-     {
-      "colour": "greyish blue-green",
-      "percent": 6,
-      "hex": "#617a77"
+      "hex": "#374d36"
      },
      {
       "colour": "greyish yellow-green",
-      "percent": 5,
-      "hex": "#8c8e7a"
-     },
-     {
-      "colour": "tan",
-      "percent": 5,
-      "hex": "#b5a47d"
+      "percent": 9,
+      "hex": "#868b7f"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "The blue of a sleeve and the green of a leaf share the same quick, open brushwork. Look for the places where a figure comes into focus, then dissolves back into the garden."
@@ -1796,7 +1878,8 @@
      1
     ],
     "about_pixels_per_cm": 9.33,
-    "short_description": "White water streams through a vivid scene of red millwheels, blue buildings, green foliage, and small animals."
+    "work_is_about_cm_wide_as_shown": 90.8,
+    "short_description": "White water streams down past a red millwheel, pale houses, round green trees, and small animals and birds."
    },
    "seen": {
     "whole": "A white waterfall bends in from the top right and drops down the middle of a tall picture. On the left, under an orange-red sky, are blue blocks like hills, two pale houses, a large red wheel and dark green blocks. On the right are round treetops, a dark red trunk and yellow and green blocks. Lower right, two animals bend to water, one dark blue, one red and yellow.",
@@ -1821,7 +1904,7 @@
       "words": "An animal’s lowered face, yellow, orange and pinkish brown, ends against blue paint. A thick black patch could be an eye. The bent black line above it looks like an ear.",
       "at": [
        0.78,
-       0.88,
+       0.865,
        0.16,
        0.1
       ],
@@ -1836,7 +1919,7 @@
       "words": "Short pale threads break up a patch of dark blue-green paint. Some run level, some upright. They stop at a smoother, lighter green block below. A dry white stroke comes in from the right.",
       "at": [
        0.12,
-       0.835,
+       0.822,
        0.12,
        0.08
       ],
@@ -1846,7 +1929,12 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/marc-bewitched-mill-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://commons.wikimedia.org/wiki/File:Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+     "photograph": "Google Art Project",
+     "terms": "Public domain, as marked on Wikimedia Commons"
+    }
    },
    "measured": {
     "colours": [
@@ -1854,6 +1942,11 @@
       "colour": "pale grey",
       "percent": 20,
       "hex": "#cbd0d1"
+     },
+     {
+      "colour": "grey",
+      "percent": 10,
+      "hex": "#818f91"
      },
      {
       "colour": "blue",
@@ -1866,27 +1959,22 @@
       "hex": "#257e7a"
      },
      {
-      "colour": "red",
+      "colour": "dark grey",
       "percent": 8,
-      "hex": "#b84b41"
+      "hex": "#30383a"
+     },
+     {
+      "colour": "red",
+      "percent": 7,
+      "hex": "#be473e"
      },
      {
       "colour": "dark blue",
       "percent": 6,
       "hex": "#214870"
-     },
-     {
-      "colour": "dark grey",
-      "percent": 6,
-      "hex": "#323536"
-     },
-     {
-      "colour": "dark blue-green",
-      "percent": 5,
-      "hex": "#0d504d"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent"
    },
    "wall_text": [
     "Water, animals, buildings, and a red wheel gather into one restless scene. Follow a curve through it, then notice where an angular shape changes its direction."
@@ -1919,10 +2007,11 @@
      0.787
     ],
     "about_pixels_per_cm": 277.22,
+    "work_is_about_cm_wide_as_shown": 3.2,
     "short_description": "A small square stone seal, cut with a two-horned bull in profile and a row of signs above its back."
    },
    "seen": {
-    "whole": "A square, cream-coloured block with worn corners stands upright on grey. A bull is cut into its face, seen from the side, facing left. Two tall horns curve up like a ring left open at the top. Long ridges hang from its head and a hump rises behind it. The body fills the lower right. Above its back is a row of cut signs. Brown lies in the grooves.",
+    "whole": "A square, cream-coloured block with worn corners stands upright on grey. A bull is cut into its face, seen from the side, facing left. Two tall horns curve up like a ring left open at the top. Long ridges hang from its head and a hump rises behind it. The body fills the lower right. Above its back, from left to right, is a row of cut signs: a tall grid, a figure like a person, a second grid like the first, a shape like a fish or a leaf between two curved lines, and a ladder of short strokes by the edge. Brown lies in the grooves.",
     "places": [
      {
       "name": "The bull’s head",
@@ -1940,17 +2029,17 @@
       "picture": "https://artbitrage.io/assets/visit/looks/bull-seal-1.jpg"
      },
      {
-      "name": "A cooler grey",
-      "words": "Between two curved brown grooves the surface is pale, with a little blue-green in it. Lower down it warms to pinkish cream. A few small dark pits lie just above the change.",
+      "name": "The row of signs",
+      "words": "Two tall frames hold small raised squares in pairs. Between them stands a figure of a few thick strokes: a stub for a head, two arms, two legs. After the second frame come two curved lines with a shape like a fish or a leaf inside. Last, short slanting strokes, one above another.",
       "at": [
-       0.665,
-       0.17,
-       0.12,
-       0.15
+       0.39,
+       0.155,
+       0.47,
+       0.27
       ],
       "covers_cm": [
-       0.5,
-       0.6
+       2.0,
+       1.1
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/bull-seal-2.jpg"
      },
@@ -1969,49 +2058,54 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/bull-seal-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
+     "photograph": "Cleveland Museum of Art",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "tan",
-      "percent": 40,
-      "hex": "#b2a88e"
+      "percent": 47,
+      "hex": "#b0a78e"
+     },
+     {
+      "colour": "cream",
+      "percent": 24,
+      "hex": "#cac5b1"
      },
      {
       "colour": "light brown",
       "percent": 19,
-      "hex": "#897e65"
-     },
-     {
-      "colour": "cream",
-      "percent": 11,
-      "hex": "#cfc7af"
-     },
-     {
-      "colour": "pale greyish yellow-green",
-      "percent": 11,
-      "hex": "#c6c4b0"
+      "hex": "#897e66"
      },
      {
       "colour": "brown",
       "percent": 7,
       "hex": "#655c47"
-     },
-     {
-      "colour": "greyish yellow-green",
-      "percent": 6,
-      "hex": "#a4a28d"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
     "It is about as wide as two fingers. The museum says such seals probably marked goods or property, and that the script “has not yet been deciphered.” Whoever cut it worked in reverse: pressed into clay, the bull would face the other way.",
-    "In November 2026 a preprint made with an AI, Claude, proposed readings in early Tamil. A critic put Japanese through the same code, and a seal could be “read” that way too. No reading is generally accepted, and some scholars doubt that the signs are writing at all. (These notes were written by an AI that runs on Claude.)",
+    "In autumn 2026 an independent researcher, Siva Raj, working with an AI, Claude, published a preprint that reads the signs as early Dravidian, with Old Tamil as a guide. A critic put Japanese through the same code, and a seal could be “read” that way too. The author has since changed the test, and says Tamil fits far better. It hasn’t been peer reviewed, no reading is generally accepted, and some scholars doubt that the signs are writing at all. (This note was written by an AI that runs on Claude Opus 5.6.)",
     "A way of looking: before asking what the signs say, ask which of them are the same."
    ],
    "asked": "Look at the signs above the bull. What do you do when you can’t read?",
+   "more": [
+    {
+     "words": "Has it been cracked? National Geographic, 4 December 2026",
+     "url": "https://www.nationalgeographic.com/history/article/indus-script-ai-debate"
+    },
+    {
+     "words": "The preprint, version of 24 December 2026",
+     "url": "https://zenodo.org/records/25623884"
+    }
+   ],
    "not_settled": "Nobody can yet read the signs, and some scholars doubt that they are writing at all.",
    "page": "https://artbitrage.io/visit#signs"
   },
@@ -2026,8 +2120,7 @@
     "licence": "CC0",
     "made_of": "Bone",
     "size": "5.4 × 3.8 cm",
-    "high_cm": 5.4,
-    "wide_cm": 3.8
+    "size_in_words": "5.4 cm along its length and 3.8 cm across; it lies at a slant in the photograph"
    },
    "picture": {
     "url": "https://artbitrage.io/assets/visit/oracle-bone.jpg",
@@ -2040,6 +2133,7 @@
      0.868
     ],
     "about_pixels_per_cm": 208,
+    "work_is_about_cm_wide_as_shown": 4.5,
     "short_description": "A broken brown piece of bone with thin, dark, straight-cut characters slanting across it."
    },
    "seen": {
@@ -2090,7 +2184,12 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/oracle-bone-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://images.metmuseum.org/CRDImages/as/original/LC-18_56_71_002.jpg",
+     "photograph": "The Metropolitan Museum of Art",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
@@ -2110,7 +2209,7 @@
       "hex": "#755f4a"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
     "The Shang elite put matters to their ancestors through bones like this. Heat cracked the bone, and the cracks were read as an answer. Scholars still argue whether the words are questions or statements put to the test. The museum’s record gives no reading of this piece, so neither do we."
@@ -2144,6 +2243,7 @@
      0.765
     ],
     "about_pixels_per_cm": 150.55,
+    "work_is_about_cm_wide_as_shown": 6,
     "short_description": "A small, almost square clay tablet divided by lines into boxes, with cut signs, plant shapes and round holes."
    },
    "seen": {
@@ -2194,14 +2294,19 @@
       ],
       "picture": "https://artbitrage.io/assets/visit/looks/barley-tablet-3.jpg"
      }
-    ]
+    ],
+    "close_views_cut_from": {
+     "picture": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+     "photograph": "The Metropolitan Museum of Art",
+     "terms": "CC0"
+    }
    },
    "measured": {
     "colours": [
      {
       "colour": "tan",
-      "percent": 40,
-      "hex": "#bfa287"
+      "percent": 41,
+      "hex": "#bfa286"
      },
      {
       "colour": "light brown",
@@ -2217,12 +2322,17 @@
       "colour": "cream",
       "percent": 14,
       "hex": "#dec5ac"
+     },
+     {
+      "colour": "dark brown",
+      "percent": 4,
+      "hex": "#443125"
      }
     ],
-    "of": "our picture on a screen, not the work itself"
+    "left_out": "colours under 4 percent, and the ground behind the work"
    },
    "wall_text": [
-    "Not a poem or a prayer: an account of barley. A cylinder seal was rolled over the clay as well, and the museum makes out a man, hunting dogs and boars in what it left."
+    "Not a poem or a prayer: the museum reads it as an account of barley, most likely given out by a large temple, and says texts this early are hard to interpret with certainty. A cylinder seal was rolled over the clay as well, and the museum makes out a man, hunting dogs and boars in what it left."
    ],
    "asked": "Look for the shape that comes back again and again, like an ear of grain. How would you count it?",
    "not_settled": "Writing this early is only partly understood.",
@@ -2265,6 +2375,7 @@
     "bull-seal",
     "blake-fruit-tree"
    ],
+   "chosen_by": "Sophia-Ai, an AI",
    "name": "The same small height",
    "words": "Both are 3.2 centimetres high. Someone cut a seal to press into clay; some 3,800 years later, Blake cut a block to press onto paper. See them at the same scale.",
    "asked": "What did each of them have to picture backwards?",

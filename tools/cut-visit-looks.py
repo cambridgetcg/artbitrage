@@ -49,7 +49,7 @@ def named(rgb):
         name = 'purple-brown'
     if name == 'red' and l > 62:
         name = 'pink'
-    if name == 'red' and strength < 20:
+    if name == 'red' and (strength < 20 or (strength < 40 and l < 60)):
         name = 'reddish brown'
     shade = 'dark ' if l < 36 else 'pale ' if l > 74 else ''
     return shade + ('greyish ' if strength < 14 else '') + name
@@ -72,6 +72,23 @@ def laid_over(wall, big, dim):
     return fit * (big.width / wall.width), int(inside.sum())
 
 
+def nudged(wall, big, corners, box):
+    """One map for a whole picture can be a little out in a corner. Slide the piece over the wall picture and take the best fit."""
+    x, y, w, h = (round(v * n) for v, n in zip(box, (wall.width, wall.height, wall.width, wall.height)))
+    x, y = min(x, wall.width - w), min(y, wall.height - h)
+    scale = (corners[:, 0].max() - corners[:, 0].min()) / w
+    pad = max(8, round(.03 * wall.width))
+    left, top = corners.min(0) - pad * scale
+    area = big.transform((w + 2 * pad, h + 2 * pad), Image.AFFINE, (scale, 0, left, 0, scale, top), Image.BICUBIC)  # beyond the edge it is black
+    grey = lambda i: cv2.GaussianBlur(cv2.cvtColor(np.asarray(i.convert('RGB')), cv2.COLOR_RGB2GRAY), (0, 0), 1)
+    fit = cv2.matchTemplate(grey(area), grey(wall.crop((x, y, x + w, y + h))), cv2.TM_CCOEFF_NORMED)
+    _, best, _, (dx, dy) = cv2.minMaxLoc(fit)
+    here = float(fit[pad, pad])
+    if best < here + .02:
+        return corners, 0
+    return corners + (np.array([dx, dy]) - pad) * scale, round(float(np.hypot(dx - pad, dy - pad)), 1)
+
+
 def colours(picture, box, solid):
     """Every sampled point is named by itself, then the names are counted. Averaging first would stir a bright picture into grey."""
     x, y, w, h = box
@@ -85,6 +102,15 @@ def colours(picture, box, solid):
         keep &= np.isin(mask, (cv2.GC_FGD, cv2.GC_PR_FGD))
     px = a[keep][::5]
     names = np.array([named(p) for p in px])
+    left = {name: px[names == name] for name in set(names)}
+    while True:  # two names for what the eye would call one colour are given as the commoner of the two
+        mean = {name: lab(p.mean(0)[None])[0] for name, p in left.items()}
+        pairs = [(float(np.linalg.norm(mean[a] - mean[b])), a, b) for a in left for b in left if len(left[a]) > len(left[b]) or (len(left[a]) == len(left[b]) and a < b)]
+        close = min(pairs, default=(99, None, None))
+        if close[0] > 13:
+            break
+        left[close[1]] = np.concatenate([left[close[1]], left.pop(close[2])])
+    names = np.concatenate([[name] * len(p) for name, p in left.items()]); px = np.concatenate(list(left.values()))
     out = [{'colour': name, 'percent': round(100 * float((names == name).mean())), 'hex': hexed(px[names == name].mean(0))} for name in sorted(set(names))]
     return sorted((c for c in out if c['percent'] >= 4), key=lambda c: -c['percent'])[:7]
 
@@ -112,6 +138,11 @@ def main(sources):
         for n, look in enumerate(work['looks'], 1):
             x, y, w, h = look['box']
             corners = np.array([fit[:, :2] @ (u * wall.width, v * wall.height) + fit[:, 2] for u in (x, x + w) for v in (y, y + h)])
+            moved = 0
+            if points:
+                corners, moved = nudged(wall, big, corners, look['box'])
+                if moved > 5:
+                    print(f"  {work['id']}-{n}: moved {moved} wall pixels to fit")
             left, top = np.maximum(0, corners.min(0)); right, bottom = np.minimum((big.width, big.height), corners.max(0))
             piece = big.crop(tuple(round(float(v)) for v in (left, top, right, bottom)))
             if max(piece.size) > LONGEST:

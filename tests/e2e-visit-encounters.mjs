@@ -118,13 +118,14 @@ await withBrowser('visit-encounters',async b=>{
   }
   // One scale for both, from the museums' sizes: the seal and Blake's block are both 3.2 cm high, and the Seurat is 41 times as wide as the block.
   const visit=JSON.parse(readFileSync(new URL('data/visit.json',root),'utf8'));
-  const drawn=()=>evaluate(`(() => Object.fromEntries(['left','right'].map(side=>{const img=document.querySelector('#encounter-dialog figure[data-slot="'+side+'"] img').getBoundingClientRect();return [side,{width:img.width,height:img.height,bottom:img.bottom}];})))()`);
+  const drawn=()=>evaluate(`(() => Object.fromEntries(['left','right'].map(side=>{const img=document.querySelector('#encounter-dialog figure[data-slot="'+side+'"] img').getBoundingClientRect();return [side,{width:img.width,height:img.height,top:img.top}];})))()`);
   const size=(box,id)=>{const at=visit.works.find(work=>work.id===id).picture.work_lies_at;return {wide:box.width*at[2],high:box.height*at[3]};};
   await click('#encounter-dialog button[data-pair="bull-seal,blake-fruit-tree"]');await imagesLoaded();
   assert.equal(await evaluate(`document.querySelector('.encounter-stage').dataset.view`),'scale','this pairing opens at one scale');
   let both=await drawn(),seal=size(both.left,'bull-seal'),blake=size(both.right,'blake-fruit-tree');
   assert.ok(Math.abs(seal.high/blake.high-1)<.03,`equally high on the screen: ${seal.high} and ${blake.high}`);
-  assert.ok(Math.abs(both.left.bottom-both.right.bottom)<1,'they stand on one line');
+  const foot=(box,id)=>{const at=visit.works.find(work=>work.id===id).picture.work_lies_at;return box.top+box.height*(at[1]+at[3]);};
+  assert.ok(Math.abs(foot(both.left,'bull-seal')-foot(both.right,'blake-fruit-tree'))<1.5,'the works, not their photographs, stand on one line');
   assert.match(await evaluate(`document.querySelector('#encounter-url').value`),/[?&]view=scale(?:&|#)/);
   const bar=await evaluate(`({hidden:document.querySelector('#encounter-bar').hidden,text:document.querySelector('#encounter-bar b').textContent,width:document.querySelector('#encounter-bar span').getBoundingClientRect().width})`);
   assert.equal(bar.hidden,false);assert.ok(Math.abs(bar.width/parseFloat(bar.text)-seal.high/3.2)<seal.high/3.2*.03,`the bar is ${bar.text} at the same scale`);

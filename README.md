@@ -39,7 +39,7 @@ artwork, and navigation work without JavaScript or an API connection.
   **Come closer** gives every work three places to move close to, cut from the
   largest open picture we could find of it, with words and the true size of the
   piece; the viewer marks the place on the whole. Six works have no larger open
-  picture, and say so. The sixth room, 字 *Before reading*, hangs early writing: a
+  picture that we found, and their close views say they go no closer. The sixth room, 字 *Before reading*, hangs early writing: a
   seal nobody can read, an oracle bone, and an account of barley.
 - `/visit.md` and `/api/visit` — the same visit in words, for anyone who can't see
   it, AIs included: one page to read, or one room at a time as data. What the museum
@@ -301,6 +301,7 @@ public API shows up there as a diff; re-record with `--record` and review it.
 | GET | `/api/museum/random` | One random record from the curated museum catalogue |
 | GET | `/api/visit` | 遊 The gallery visit in words: six rooms, eighteen works, three close views in each |
 | GET | `/api/visit/:room` | One room and the way to the next (e.g. `/api/visit/signs`) |
+| GET | `/api/visit/works` | The eighteen works by name |
 | GET | `/api/visit/works/:id` | One work: recorded, seen, measured, asked, not settled |
 | GET | `/api/visit/together?works=a,b` | Any two works with their true sizes, and a link a person can open |
 | GET | `/api/homecoming` | 愛星正音字典 — the Love Star pronunciation dictionary (`/homecoming` is the room) |

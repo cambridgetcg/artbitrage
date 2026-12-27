@@ -42,7 +42,7 @@
   ],
   "width": 1100,
   "height": 679,
-  "sha256": "316cbe0e5f015790e6b677371c83a9696c039dfe1a9e7dc7252eabe525e02c3f",
+  "sha256": "8877ea875f6a18306efae36ab91a564196551013f28ee787815d25946c904b98",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
   "matching_points": 807,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -56,9 +56,9 @@
    0.11,
    0.1
   ],
-  "width": 327,
+  "width": 328,
   "height": 288,
-  "sha256": "90e4ac88b74c526a0df54d84a1a373d4be0adba8853ca818a63dc88595fd9181",
+  "sha256": "145b4ac73fdd189d2dedf10c00a0c73d997502304059586f43c8c9b5a53986c3",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
   "matching_points": 929,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -88,9 +88,9 @@
    0.13,
    0.09
   ],
-  "width": 387,
-  "height": 259,
-  "sha256": "1c9c6064264e39cc0b95a4b6951d23120f137a6be05d0a8f39b81eb519c7b9b8",
+  "width": 388,
+  "height": 249,
+  "sha256": "37fd172958cb3ac09d371ede716a5cdc25cd9e411c3fe62018fbe8befaa7dfb7",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
   "matching_points": 929,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -231,7 +231,7 @@
   ],
   "width": 442,
   "height": 655,
-  "sha256": "34230e6c099201fef193ca62523040f8ca8b155a8c86c9f2d729949149e2c4b4",
+  "sha256": "5721396fcf791146184ef81f5532ce6a3abc6a2423bc3693529f5203c8789d51",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
   "matching_points": 1117,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -278,8 +278,8 @@
    0.1
   ],
   "width": 809,
-  "height": 618,
-  "sha256": "75001601ef4bf155059ed30d9b6cb79e62ffb9715875b870aa5ee8a84f84049e",
+  "height": 617,
+  "sha256": "1dd7980eeed52cdcdeba8714c7efa96ae6c054540f13bbe9af0184fd99b35940",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
   "matching_points": 3079,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -462,7 +462,7 @@
   ],
   "width": 293,
   "height": 380,
-  "sha256": "1e04bab25eb90cff5fb6c1b2d147d9a608eb2c3237380e07be5ce2ccf4c98857",
+  "sha256": "b9c2e13cc937441ee744a36792905bd56768bfe1acfe5b7f758e76511867c8fa",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
   "matching_points": 702,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -674,13 +674,13 @@
   "work": "marc-bewitched-mill",
   "box": [
    0.78,
-   0.88,
+   0.865,
    0.16,
    0.1
   ],
   "width": 662,
   "height": 599,
-  "sha256": "c99e8230f4075487ffd4c2557e03300ae48e2a922a0e36c978432c8a1c06a48d",
+  "sha256": "8c5399adda72f4c06c8d1d5d8668b3c5efffb9e04e4b90b0d995a3b9f918dd0c",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
   "matching_points": 1139,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -690,13 +690,13 @@
   "work": "marc-bewitched-mill",
   "box": [
    0.12,
-   0.835,
+   0.822,
    0.12,
    0.08
   ],
   "width": 497,
   "height": 479,
-  "sha256": "b96e8620693fe57379f2bed7da7916d1b935cb6c4d174c9caeb6837f66a974f7",
+  "sha256": "7de3bdf4a7536fdb504e959645038b0f77cafdecd6dcf26dcce0fc8809c9255b",
   "cut_from": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
   "matching_points": 1139,
   "license": "Public domain, as marked on Wikimedia Commons"
@@ -720,14 +720,14 @@
   "file": "bull-seal-2.jpg",
   "work": "bull-seal",
   "box": [
-   0.665,
-   0.17,
-   0.12,
-   0.15
+   0.39,
+   0.155,
+   0.47,
+   0.27
   ],
-  "width": 280,
-  "height": 327,
-  "sha256": "64b3c62992e41038d0be435b43ee80b4216de96c283d3c3fbf7ed237cf18d70f",
+  "width": 1095,
+  "height": 589,
+  "sha256": "482298fb2fe2ce638c4156e8a4981a897b1246603f7d78cd6170439cc4347b30",
   "cut_from": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
   "license": "CC0"
  },

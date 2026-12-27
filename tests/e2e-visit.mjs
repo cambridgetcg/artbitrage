@@ -73,7 +73,7 @@ assert.deepEqual(visit.rooms.map(room => room.id), rooms.map(room => room.id));
 assert.deepEqual(visit.works.map(work => work.id), works.map(work => work.id), 'the visit in words hangs the same works in the same order');
 for (const work of visit.works) {
   assert.equal(work.seen.places.length, 3, `${work.id} has three places`);
-  assert.ok(work.recorded.high_cm > 0 && work.recorded.wide_cm > 0 && work.measured.colours.length > 1, `${work.id} has a size and measured colours`);
+  assert.ok(work.recorded.size && work.picture.work_is_about_cm_wide_as_shown > 0 && work.measured.colours.length > 1, `${work.id} has a size and measured colours`);
   for (const [n, place] of work.seen.places.entries()) {
     const file = `${work.id}-${n + 1}.jpg`, [x, y, w, h] = place.at;
     assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1.0005 && y + h <= 1.0005, `${file} lies inside the picture`);
@@ -336,21 +336,37 @@ await withBrowser('visit', async b => {
   const second = `${exhibitFor(seal)} .looks li:nth-child(2) a`;
   await reveal(second);
   await click(second);
-  const look = () => evaluate(`({image:new URL(document.querySelector('#viewer-image').src).pathname,words:document.querySelector('#viewer-words').textContent,marked:!document.querySelector('#viewer-locator').hidden,pressed:[...document.querySelectorAll('#viewer-looks button')].map(button=>button.getAttribute('aria-pressed')),left:document.querySelector('#viewer-locator span').style.left})`);
+  const look = () => evaluate(`({image:new URL(document.querySelector('#viewer-image').src).pathname,words:document.querySelector('#viewer-words').textContent,marked:!document.querySelector('#viewer-closer').hidden,pressed:[...document.querySelectorAll('#viewer-looks button')].map(button=>button.getAttribute('aria-pressed')),left:document.querySelector('#viewer-locator span').style.left})`);
   const place = visit.works.find(work => work.id === 'bull-seal').seen.places;
   let seen = await look();
   assert.equal(seen.image, '/assets/visit/looks/bull-seal-2.jpg');
-  assert.ok(seen.words.startsWith(place[1].words) && /cm of the work\./.test(seen.words), 'the words and the true size come with the close view');
-  assert.deepEqual([seen.marked, seen.pressed, seen.left], [true, ['false', 'false', 'true', 'false'], `${place[1].at[0] * 100}%`]);
+  assert.ok(seen.words.startsWith(place[1].words) && /\u00a0cm across\./.test(seen.words), 'the words and the true size come with the close view');
+  assert.deepEqual([seen.marked, seen.pressed, seen.left], [true, ['false', 'false', 'true', 'false'], `${(place[1].at[0] + place[1].at[2] / 2) * 100}%`]);
   await shot('desktop-close-view');
   await click('#viewer-looks button:first-child');
   seen = await look();
   assert.deepEqual([seen.image, seen.words, seen.marked], ['/assets/visit/bull-seal.jpg', '', false], 'and back to the whole');
   await click('#viewer-looks button:nth-child(4)');
-  await click('#viewer-next');
+  await evaluate(`document.querySelector('#viewer-looks button:nth-child(4)').focus()`);
+  await keypress('ArrowRight', 39);
+  assert.equal(await evaluate(`document.activeElement.matches('#viewer-looks button:first-child')`), true, 'the keyboard stays in the viewer when the places change');
+  await keypress('ArrowLeft', 37);
+  await keypress('ArrowRight', 39);
   seen = await look();
   assert.deepEqual([seen.image, seen.marked], ['/assets/visit/oracle-bone.jpg', false], 'the next work begins whole');
   await closeDialog('art-viewer', second);
+  // The picture is what a close view is for: it keeps its room on small screens, and nothing lies over it.
+  for (const [width, height] of [[320, 568], [390, 664], [667, 375], [820, 1180], [1280, 800]]) {
+    await viewport(width, height);
+    await reveal(second);
+    await click(second);
+    await imageLoaded('#viewer-image');
+    const space = await evaluate(`(() => {const image=document.querySelector('#viewer-image').getBoundingClientRect(),map=document.querySelector('#viewer-locator').getBoundingClientRect(),dialog=document.querySelector('#art-viewer');return {high:image.height,over:map.top<image.bottom-1&&map.bottom>image.top+1&&map.left<image.right-1&&map.right>image.left+1,wide:dialog.scrollWidth-dialog.clientWidth};})()`);
+    assert.ok(space.high >= height * .4, `${width}×${height}: the close view is ${space.high}px high`);
+    assert.deepEqual([space.over, space.wide], [false, 0], `${width}×${height}: the map stands beside the picture, and nothing runs off`);
+    await closeDialog('art-viewer', second);
+  }
+  await viewport(1440, 1000);
   assert.equal(await evaluate('window.__audio.playCalls'), 0, 'navigation, notes, and viewers never start sound');
   assert.ok(!requests.some(request=>new URL(request.url).pathname.endsWith('.mp3')), 'the soundtrack is not requested before Play');
 

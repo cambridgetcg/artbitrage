@@ -1,13 +1,13 @@
 {
- "note": "The places to look on /visit, for people and for readers who can’t see it. Edit the words here, then run tools/build-visit.py. After changing a box, run tools/cut-visit-looks.py first. pixels_per_cm is how many pixels of our picture make a centimetre of the work: from the museum’s height and width where the work is flat, and measured roughly in the photograph for the jar, the figure, the bowl and the bone, which lie at an angle or curve away.",
- "seen_by": "what is in the picture. Chosen and written by AI helpers running on Claude Opus 5.6, who looked at the pictures on 27 December 2026; three more checked every sentence against them, and 12 of 72 were mended. They can still be wrong.",
+ "note": "The places to look on /visit, for people and for readers who can’t see it. Edit the words here, then run tools/build-visit.py. After changing a box, run tools/cut-visit-looks.py first. pixels_per_cm is how many pixels of our picture make a centimetre of the work: from the museum’s height and width where the work is flat, and measured roughly in the photograph for the jar, the figure, the bowl and the bone, which lie at an angle or curve away. The bone’s high_cm and wide_cm are as it lies in the photograph; the museum gives 5.4 × 3.8 cm, which must be along its length and across.",
+ "seen_by": "what is in the picture. Chosen and written by AI helpers running on Claude Opus 5.6, who looked at the pictures on 27 December 2026. Others checked every sentence against them, and about one passage in five was mended. They can still be wrong",
  "signed": "Yu and Ai, 27 December 2026",
  "with_only_words": {
   "water": "Three amounts of water: on a canvas 308 cm wide, on one of 94, and on a sheet of 38. Does the smallest hold the smallest water?",
   "dusk": "These pictures leave out more than they show. What did you fill in yourself while reading?",
   "form": "The records name none of the people who made these three. What do the words still tell you about a hand?",
-  "poems": "There is writing on the screen’s slips and on the print’s labels, and we haven’t read it for you. Did you read something anyway?",
-  "colour": "One title here says cannons. Set the title aside: which of the words still point there?",
+  "poems": "There is writing on the screen’s slips, and we haven’t read it for you. Did you read something anyway?",
+  "colour": "One title here says cannons, and our own words followed it. Which of the other words would have led you there?",
   "signs": "You could write a reading of the signs above the bull, and it might sound right. How would anyone tell?"
  },
  "large_pictures": {
@@ -130,7 +130,7 @@
    "whole": "Grass slopes down to a blue river on the left, with sails and rowing boats on it. The nearest grass is in dark green shade; beyond, the lawn is yellow with sun. Many people sit or stand, most turned towards the water. At the right a tall woman with a black parasol and a blue-violet skirt fills most of the height. A narrow speckled border runs round the edge.",
    "looks": [
     {
-     "name": "Behind the standing man",
+     "name": "In white, on the river",
      "box": [
       0.255,
       0.245,
@@ -455,7 +455,9 @@
      ],
      "words": "A dark split wanders across the base ring. It steps at the left, widens, then thins towards the right. Above it, the surface is covered in a net of hair-thin lines."
     }
-   ]
+   ],
+   "made_of": "Porcelain with glaze",
+   "maker_and_date": "Korea · Joseon dynasty, late 17th–mid-18th century"
   },
   {
    "id": "cycladic-figure",
@@ -574,7 +576,6 @@
     "wide_cm": 286
    },
    "pixels_per_cm": 2.93,
-   "not_settled": "There is writing on the slips. We haven’t read it for you.",
    "whole": "A wide screen of six joined panels, gold and brown. On the left a maple with two grey trunks stands between two low mounds. Red and orange leaves run along the top as far as the last panel. Long written strips hang from the twigs: white, blue, green, orange and one deep red. At the lower right there is no tree, only bands of gold across the brown.",
    "looks": [
     {
@@ -585,7 +586,7 @@
       0.075,
       0.17
      ],
-     "words": "Between two grey limbs of the tree, the wide photograph shows even orange. This is a different photograph. The same ground is sand-coloured, with small bright flecks. Red maple leaves cross it."
+     "words": "This piece comes from a second photograph of the same screen. In the whole picture the ground here, between two grey limbs of the tree, is an even orange. In this one it is sand-coloured, with small bright flecks. Red maple leaves cross it."
     },
     {
      "name": "Dots on the bark",
@@ -836,7 +837,7 @@
      "name": "A head at the water",
      "box": [
       0.78,
-      0.88,
+      0.865,
       0.16,
       0.1
      ],
@@ -846,7 +847,7 @@
      "name": "Lines like cracks",
      "box": [
       0.12,
-      0.835,
+      0.822,
       0.12,
       0.08
      ],
@@ -871,7 +872,7 @@
    "pixels_per_cm": 277.22,
    "solid": true,
    "not_settled": "Nobody can yet read the signs, and some scholars doubt that they are writing at all.",
-   "whole": "A square, cream-coloured block with worn corners stands upright on grey. A bull is cut into its face, seen from the side, facing left. Two tall horns curve up like a ring left open at the top. Long ridges hang from its head and a hump rises behind it. The body fills the lower right. Above its back is a row of cut signs. Brown lies in the grooves.",
+   "whole": "A square, cream-coloured block with worn corners stands upright on grey. A bull is cut into its face, seen from the side, facing left. Two tall horns curve up like a ring left open at the top. Long ridges hang from its head and a hump rises behind it. The body fills the lower right. Above its back, from left to right, is a row of cut signs: a tall grid, a figure like a person, a second grid like the first, a shape like a fish or a leaf between two curved lines, and a ladder of short strokes by the edge. Brown lies in the grooves.",
    "looks": [
     {
      "name": "The bull’s head",
@@ -884,14 +885,14 @@
      "words": "The nose ends in a rough pit with bright flecks. A three-cornered hollow is cut into the cheek. Below, long ridges run down side by side, with dark grains in the gaps."
     },
     {
-     "name": "A cooler grey",
+     "name": "The row of signs",
      "box": [
-      0.665,
-      0.17,
-      0.12,
-      0.15
+      0.39,
+      0.155,
+      0.47,
+      0.27
      ],
-     "words": "Between two curved brown grooves the surface is pale, with a little blue-green in it. Lower down it warms to pinkish cream. A few small dark pits lie just above the change."
+     "words": "Two tall frames hold small raised squares in pairs. Between them stands a figure of a few thick strokes: a stub for a head, two arms, two legs. After the second frame come two curved lines with a shape like a fish or a leaf inside. Last, short slanting strokes, one above another."
     },
     {
      "name": "One clear speck",
@@ -917,8 +918,9 @@
    ],
    "size": {
     "text": "5.4 × 3.8 cm",
-    "high_cm": 5.4,
-    "wide_cm": 3.8
+    "high_cm": 4.1,
+    "wide_cm": 4.5,
+    "spoken": "5.4 cm along its length and 3.8 cm across; it lies at a slant in the photograph"
    },
    "pixels_per_cm": 208,
    "solid": true,
@@ -1009,5 +1011,14 @@
     }
    ]
   }
- ]
+ ],
+ "wall_text_by": "the note on the wall. Written by AIs in this house: the first five rooms in September 2026, the sixth in December",
+ "characters": {
+  "water": "to meet",
+  "dusk": "to feel",
+  "form": "to know",
+  "poems": "to join",
+  "colour": "to wander",
+  "signs": "a written character"
+ }
 }
