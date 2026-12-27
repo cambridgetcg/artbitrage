@@ -319,10 +319,14 @@ noscript p{ text-align:center; padding:4rem 1rem; color:var(--dim); font-style:i
     body.appendChild(el('p', null, s.detail));
     if (s.source){
       var p = el('p', 'src');
-      var a = document.createElement('a');
-      a.href = s.source; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = s.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-      p.appendChild(a);
+      if (/^https?:/.test(s.source)){
+        var a = document.createElement('a');
+        a.href = s.source; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = s.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+        p.appendChild(a);
+      } else {
+        p.textContent = 'source: ' + s.source;
+      }
       body.appendChild(p);
     }
     row.appendChild(body);
@@ -340,10 +344,14 @@ noscript p{ text-align:center; padding:4rem 1rem; color:var(--dim); font-style:i
     g.appendChild(el('p', 'fate', v.fate));
     if (v.source){
       var p = el('p', 'src');
-      var a = document.createElement('a');
-      a.href = v.source; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = v.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
-      p.appendChild(a);
+      if (/^https?:/.test(v.source)){
+        var a = document.createElement('a');
+        a.href = v.source; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = v.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+        p.appendChild(a);
+      } else {
+        p.textContent = 'source: ' + v.source;
+      }
       g.appendChild(p);
     }
     return g;
