@@ -227,8 +227,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "protocol.index"
    },
-   "body_sha256": "fa1ab83d291725ea9b37b5acef8a390546242b8d4cae5d8b0705b4b8978e8853",
-   "body_bytes": 50503,
+   "body_sha256": "469e5cbba2c028d481a925bed1a87a406c15129c2b4792c95bb05ab9392c9fdd",
+   "body_bytes": 50625,
    "body_preview": "{\n  \"name\": \"artbitrage\",\n  \"version\": \"2.5.0\",\n  \"description\": \"A public art guide and reference desk: meet a work, follow a feeling, investigate a question, or solve a practical art problem with sources and limits visible.\",\n  \"url\": \"ht",
    "reads": [],
    "upstream": [],
@@ -243,8 +243,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "protocol.index"
    },
-   "body_sha256": "fa1ab83d291725ea9b37b5acef8a390546242b8d4cae5d8b0705b4b8978e8853",
-   "body_bytes": 50503,
+   "body_sha256": "469e5cbba2c028d481a925bed1a87a406c15129c2b4792c95bb05ab9392c9fdd",
+   "body_bytes": 50625,
    "body_preview": "{\n  \"name\": \"artbitrage\",\n  \"version\": \"2.5.0\",\n  \"description\": \"A public art guide and reference desk: meet a work, follow a feeling, investigate a question, or solve a practical art problem with sources and limits visible.\",\n  \"url\": \"ht",
    "reads": [],
    "upstream": [],

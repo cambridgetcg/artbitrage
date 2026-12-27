@@ -235,7 +235,7 @@ export function agentManifest(routes) {
     ),
     routes: allRoutes,
     pages: [
-      { path: "/", desc: "Main gallery + era portal + featured cards" },
+      { path: "/", desc: "The front door: two works, the gap between them drawn to scale, and a floor plan" },
       { path: "/bridge", desc: "7 consciousness states journey" },
       { path: "/nen", desc: "Nen framework visual page" },
       { path: "/nen-combat", desc: "Nen technique generator" },
@@ -253,6 +253,7 @@ export function agentManifest(routes) {
       { path: "/popart", desc: "Pop Art era page" },
       { path: "/ai", desc: "AI Art era page" },
     ],
+    pages_note: "A selection. The floor plan is at https://artbitrage.io/map.json",
     infrastructure: {
       hosting: "Cloudflare Pages at the edge",
       ai_binding: "Cloudflare Workers AI binding; model and runtime availability can vary",

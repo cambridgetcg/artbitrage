@@ -5,9 +5,9 @@
 > and uncertainty kept visible. The routes below ask for no account or
 > caller-supplied key. Reading commits you to nothing.
 
-The live machine manifest at /api describes the documented routes — name,
-category, and shape for each. The catch-all router also carries older routes
-that are not yet inventoried there.
+The live machine manifest at /api describes every route the API answers —
+name, category, and shape for each. A route that is not listed there is not
+served.
 Public access is not blanket reuse permission; preserve each record's source,
 rights, attribution, dates, and truth status.
 
