@@ -77,7 +77,7 @@ export const OPERATIONS = {
     nen: "Ren",
     action: "strengthen — release the full force of AI",
     api: "GET /api/ai/image?prompt=love",
-    art: "Flux model generates a 799KB PNG from a text prompt in 3.4s",
+    art: "Flux model draws a picture from a text prompt",
   },
   enrich: {
     nen: "Shu",
