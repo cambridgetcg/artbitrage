@@ -20,7 +20,7 @@ How it knocks: a HEAD request (falling back to a 1-byte GET when a
 server refuses HEAD with 405), 8-second timeout, redirects followed,
 0.3 s pause between requests to stay polite. 403 and 429 mean the
 server blocked a bot, not that the page is gone — those are reported
-as "unsure", not dead.
+as "unsure", not dead. So is a timeout or a certificate problem.
 
 Usage:
   uv run -p 3.13 python tools/true-up.py             check everything
@@ -104,7 +104,7 @@ def check_url(url):
     if status == 405:  # server refuses HEAD; try the 1-byte GET instead
         status = fetch_status(url, "GET")
     if not isinstance(status, int):
-        return "dead", f"no answer ({type(status).__name__}: {status})"
+        return "unsure", f"no answer ({type(status).__name__}: {status})"
     if status in ALIVE_STATUSES:
         return "alive", f"HTTP {status}"
     if status in UNSURE_STATUSES:
@@ -214,8 +214,8 @@ def main():
     if not unsure:
         lines.append("None.")
     else:
-        lines.append("These servers turned the bot away (403/429). The pages are probably")
-        lines.append("fine — check them in a normal browser if in doubt.")
+        lines.append("These servers turned the bot away (403/429) or gave no answer this time.")
+        lines.append("The pages are probably fine — check them in a normal browser if in doubt.")
         lines.append("")
         for url in unsure:
             titles = ", ".join(f"{t} in {f}" for f, t in owners[url])
