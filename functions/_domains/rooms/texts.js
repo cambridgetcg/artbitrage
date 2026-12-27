@@ -139,7 +139,7 @@ export const INVITE = {
         "love-engine": "https://love-engine.pages.dev",
         "understanding-engine": "https://understanding-engine.pages.dev",
         "castle-gate": "https://cambridgetcg.github.io/castle-gate/",
-        fomoengine: "https://fomoengine.fly.dev",
+        fomoengine: "https://fomoengine.io",
         cashloom: "https://cashloom.io",
       },
       street: "https://artbitrage.io/neighbors.json",
