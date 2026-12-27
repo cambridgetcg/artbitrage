@@ -25,12 +25,12 @@ async function jsonFrom(handler, path) {
 const catalog = aiCatalog();
 assert.equal(catalog.schema, 'artbitrage.ai-catalog/1');
 assert.equal(catalog.total_models, modelCount());
-assert.equal(catalog.total_models, 24);
+assert.equal(catalog.total_models, 16);
 assert.deepEqual(resolveAiModel('text', 'bad-key'), {
   category: 'text',
   requested_model: 'bad-key',
-  model_key: 'llama3',
-  model: catalog.models.text.llama3,
+  model_key: 'mistral-small',
+  model: catalog.models.text['mistral-small'],
   valid_requested_model: false,
   fallback_used: true,
   available_model_keys: Object.keys(catalog.models.text),
@@ -44,12 +44,12 @@ assert.equal(fromCatchall.total_models, fromAi.total_models);
 
 let generated = await jsonFrom(catchallGet, '/api/ai/generate?prompt=hi&model=bad-key');
 assert.equal(generated.fallback_used, true);
-assert.equal(generated.model_key, 'llama3');
+assert.equal(generated.model_key, 'mistral-small');
 assert.match(generated.response, /^ok:/);
 
 generated = await jsonFrom(aiGet, '/api/ai/generate?prompt=hi&model=bad-key');
 assert.equal(generated.fallback_used, true);
-assert.equal(generated.model_key, 'llama3');
+assert.equal(generated.model_key, 'mistral-small');
 assert.match(generated.response, /^ok:/);
 
 console.log('artbitrage AI catalog e2e passed');

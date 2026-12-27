@@ -3,7 +3,7 @@
 // /api/nen/combat/generate may ask Workers AI, and it answers without it.
 import { json } from '../../_kernel/http.js';
 import { safeString } from '../../_kernel/params.js';
-import { resolveAiModel } from '../generate/ai-catalog.js';
+import { resolveAiModel, textOf } from '../generate/ai-catalog.js';
 import { NEN_TYPES, VOWS, DARK_CONTINENT_THREATS, TECHNIQUES, generateTechnique, nenManifest } from './nen-combat.js';
 import { logosManifest, LOGOS, OPERATIONS, KINGDOM_LINK, AGENT_PROTOCOL } from './logos.js';
 import { whitehackManifest, generateBattleReport, calculateLevel, WHITEHACK_NEN_MAP, SOLO_LEVELING } from './whitehack.js';
@@ -22,10 +22,10 @@ async function nenCombatGenerate({ env, query }) {
   // If AI is available, generate a technique description.
   if (env && env.AI && technique.power) {
     try {
-      const resolved = resolveAiModel('text', query.model || 'llama3');
+      const resolved = resolveAiModel('text', query.model);
       const combatPrompt = `You are a Nen technique from Hunter × Hunter. Type: ${nenType} (${technique.nen_type_jp}). Vow: ${vowLevel} (${technique.vow_jp}). Dark Continent threat: ${threat}. Power level: ${technique.power}. Frequency: ${technique.frequency} Hz. Write a 2-line description of this technique in the style of HxH. Be dramatic and specific. 2 lines only.`;
       const aiR = await env.AI.run(resolved.model, { messages: [{ role: 'user', content: combatPrompt }] });
-      technique.ai_description = (aiR.response || '').trim();
+      technique.ai_description = textOf(aiR).trim();
       technique.ai_model = resolved.model;
     } catch (e) { technique.ai_description_error = e.message; }
   }

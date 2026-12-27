@@ -147,7 +147,7 @@ export const AGENT_PROTOCOL = {
   step_4: {
     name: "GENERATE",
     action: "GET /api/art/generate + GET /api/ai/image",
-    desc: "Generate AI art (text via Llama 3.2, images via Flux). Compose from gaps and bridges.",
+    desc: "Generate AI art (text via Mistral Small, images via Flux). Compose from gaps and bridges.",
   },
   step_5: {
     name: "ENRICH",

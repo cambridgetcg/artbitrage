@@ -99,14 +99,14 @@ try {
   assert.equal(out.json.schema, 'artbitrage.ai-catalog/1');
   const catalogCount = Object.values(out.json.models).reduce((sum, group) => sum + Object.keys(group).length, 0);
   assert.equal(out.json.total_models, catalogCount);
-  assert.equal(out.json.total_models, 24);
-  assert.equal(out.json.defaults.text, 'llama3');
+  assert.equal(out.json.total_models, 16);
+  assert.equal(out.json.defaults.text, 'mistral-small');
   assert.match(out.json.truth_note, /Runtime availability/);
 
   out = await get('/api/ai/generate?prompt=truth&model=not-a-real-model');
   assert.equal(out.res.status, 200);
   assert.equal(out.json.requested_model, 'not-a-real-model');
-  assert.equal(out.json.model_key, 'llama3');
+  assert.equal(out.json.model_key, 'mistral-small');
   assert.equal(out.json.fallback_used, true);
   assert.equal(out.json.response, 'Love is tested care.');
 
@@ -120,7 +120,7 @@ try {
   assert.equal(out.res.status, 200);
   assert.ok(out.json.id);
   assert.equal(out.json.form, 'word');
-  assert.equal(out.json.model_key, 'llama3');
+  assert.equal(out.json.model_key, 'mistral-small');
   assert.equal(out.json.fallback_used, true);
   assert.notEqual(out.json.error, 'art not found');
 

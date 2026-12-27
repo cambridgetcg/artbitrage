@@ -16,7 +16,7 @@ async function get(path, env) {
 }
 
 // 1. Weights: small models cost one unit, large ones more, unknown ones as large.
-assert.deepEqual(weigh('@cf/meta/llama-3.2-3b-instruct'), { class: 'text', units: 1 });
+assert.deepEqual(weigh('@cf/mistral/mistral-7b-instruct-v0.2-lora'), { class: 'text', units: 1 });
 assert.deepEqual(weigh('@cf/meta/llama-3.3-70b-instruct-fp8-fast'), { class: 'text', units: 8 });
 assert.deepEqual(weigh('@cf/black-forest-labs/flux-1-schnell'), { class: 'image', units: 1 });
 assert.equal(weigh('@cf/someone/new-model').units, 8);
@@ -27,11 +27,11 @@ assert.equal(budgetCaps({ AI_TEXT_UNITS_PER_DAY: '12' }).text_units_per_day, 12)
 let env = { ...base, AI_BUDGET: sqliteD1(), AI_TEXT_UNITS_PER_DAY: '10' };
 runs = [];
 for (let i = 1; i <= 10; i++) {
-  const { res, budget } = await get('/api/ai/generate?prompt=hi', env);
+  const { res, budget } = await get('/api/ai/generate?prompt=hi&model=mistral', env);
   assert.equal(res.status, 200);
   assert.equal(budget, `ok; text ${i}/10; d1`);
 }
-let out = await get('/api/ai/generate?prompt=hi', env);
+let out = await get('/api/ai/generate?prompt=hi&model=mistral', env);
 assert.equal(out.res.status, 429);
 assert.equal(out.json.error, 'ai_budget_spent');
 assert.equal(out.json.budget.enforcement, 'd1');
@@ -48,7 +48,7 @@ assert.match(out.budget, /^spent; text 10\/10; d1$/);
 env = { ...base, AI_BUDGET: sqliteD1(), AI_TEXT_UNITS_PER_DAY: '12' };
 assert.equal((await get('/api/ai/generate?model=llama3-70b', env)).budget, 'ok; text 8/12; d1');
 assert.equal((await get('/api/ai/generate?model=llama3-70b', env)).res.status, 429);
-assert.equal((await get('/api/ai/generate?model=llama3', env)).budget, 'ok; text 9/12; d1', 'a small run still fits');
+assert.equal((await get('/api/ai/generate?model=mistral', env)).budget, 'ok; text 9/12; d1', 'a small run still fits');
 out = await get('/api/ai/generate?model=llama3-70b', { ...base, AI_BUDGET: sqliteD1(), AI_TEXT_UNITS_PER_DAY: '5' });
 assert.equal(out.res.status, 429, 'a run larger than the whole cap is refused on the first try');
 assert.equal(out.json.budget.reason, 'too_large');
@@ -63,7 +63,7 @@ assert.equal((await get('/api/ai/generate', env)).res.status, 200);
 
 // 6. Parallel requests cannot overspend: exactly the cap is allowed.
 env = { ...base, AI_BUDGET: sqliteD1(), AI_TEXT_UNITS_PER_DAY: '7' };
-const statuses = (await Promise.all(Array.from({ length: 20 }, () => get('/api/ai/generate', env)))).map(r => r.res.status);
+const statuses = (await Promise.all(Array.from({ length: 20 }, () => get('/api/ai/generate?model=mistral', env)))).map(r => r.res.status);
 assert.equal(statuses.filter(s => s === 200).length, 7);
 assert.equal(statuses.filter(s => s === 429).length, 13);
 

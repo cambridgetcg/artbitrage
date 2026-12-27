@@ -7,6 +7,7 @@ import { buildRights } from '../../_kernel/rights.js';
 import { fetchJson } from '../../_kernel/upstream.js';
 import { DEFAULT_SOURCE_KEYS, OPEN_ART_SOURCES, searchSource, selectSources } from '../search/sources.js';
 import { openBake, readLatest, readPiece } from '../collection/baked.js';
+import { AI_DEFAULTS, AI_MODELS, textOf } from '../generate/ai-catalog.js';
 
 // The pipeline reads the site's own assets; the bake readers want a request to resolve against.
 const SITE = { url: 'https://artbitrage.io/' };
@@ -197,19 +198,19 @@ export class ArtbitragePipeline {
     if (env && env.AI) {
       try {
         const titlePrompt = `In one short phrase (max 6 words), give a title to this art piece:\n${piece.piece}\nTitle:`;
-        const titleRes = await env.AI.run("@cf/meta/llama-3.2-3b-instruct", {
+        const titleRes = await env.AI.run(AI_MODELS.text[AI_DEFAULTS.text], {
           messages: [{ role: "user", content: titlePrompt }]
         });
-        enrichment.ai_title = (titleRes.response || "").split('\n')[0].trim().slice(0, 80);
+        enrichment.ai_title = textOf(titleRes).split('\n')[0].trim().slice(0, 80);
       } catch(e) { enrichment.ai_title_error = e.message; }
 
       // 2. AI-generated tags
       try {
         const tagPrompt = `List 5 single-word tags for this art (comma-separated):\n${piece.piece}\nTags:`;
-        const tagRes = await env.AI.run("@cf/meta/llama-3.2-3b-instruct", {
+        const tagRes = await env.AI.run(AI_MODELS.text[AI_DEFAULTS.text], {
           messages: [{ role: "user", content: tagPrompt }]
         });
-        enrichment.ai_tags = (tagRes.response || "")
+        enrichment.ai_tags = textOf(tagRes)
           .split(/[,\n]/).map(t => t.trim().toLowerCase().slice(0, 30))
           .filter(t => t && t.length > 1 && t.length < 30).slice(0, 5);
       } catch(e) { enrichment.ai_tags_error = e.message; }
@@ -217,10 +218,10 @@ export class ArtbitragePipeline {
       // 3. AI interpretation
       try {
         const interpPrompt = `In one sentence, describe the emotional quality of this art:\n${piece.piece}\nQuality:`;
-        const interpRes = await env.AI.run("@cf/meta/llama-3.2-3b-instruct", {
+        const interpRes = await env.AI.run(AI_MODELS.text[AI_DEFAULTS.text], {
           messages: [{ role: "user", content: interpPrompt }]
         });
-        enrichment.ai_emotional_quality = (interpRes.response || "").trim().slice(0, 200);
+        enrichment.ai_emotional_quality = textOf(interpRes).trim().slice(0, 200);
       } catch(e) { enrichment.ai_emotional_error = e.message; }
     }
 

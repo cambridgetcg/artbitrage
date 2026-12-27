@@ -5,26 +5,18 @@
 
 export const AI_MODELS = {
   text: {
-    "llama3": "@cf/meta/llama-3.2-3b-instruct",
     "llama3-70b": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "gemma2": "@cf/google/gemma-2b-it-lora",
     "mistral": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
     "qwen-coder": "@cf/qwen/qwen2.5-coder-32b-instruct",
-    "deepseek": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
     "gpt-oss-120b": "@cf/openai/gpt-oss-120b",
     "gpt-oss-20b": "@cf/openai/gpt-oss-20b",
-    "qwq": "@cf/qwen/qwq-32b",
     "llama4-scout": "@cf/meta/llama-4-scout-17b-16e-instruct",
     "mistral-small": "@cf/mistralai/mistral-small-3.1-24b-instruct",
     "gemma4": "@cf/google/gemma-4-26b-a4b-it",
-    "nemotron": "@cf/nvidia/nemotron-3-120b-a12b",
     "glm-flash": "@cf/zai-org/glm-4.7-flash",
   },
   image: {
     "flux-schnell": "@cf/black-forest-labs/flux-1-schnell",
-    "sdxl": "@cf/stabilityai/stable-diffusion-xl-base-1.0",
-    "sdxl-lightning": "@cf/bytedance/stable-diffusion-xl-lightning",
-    "dreamshaper": "@cf/lykon/dreamshaper-8-lcm",
   },
   embeddings: {
     "bge-m3": "@cf/baai/bge-m3",
@@ -43,13 +35,16 @@ export const AI_MODELS = {
 };
 
 export const AI_DEFAULTS = {
-  text: "llama3",
+  text: "mistral-small",
   image: "flux-schnell",
   embeddings: "bge-m3",
   vision: "llava",
   stt: "whisper",
   tts: "melo",
 };
+
+// The words in a model's reply. Older models answer under `response`, newer ones under `choices`.
+export const textOf = r => String(r?.response || r?.choices?.[0]?.message?.content || '');
 
 export function modelCount(models = AI_MODELS) {
   return Object.values(models).reduce((sum, group) => sum + Object.keys(group).length, 0);
@@ -72,7 +67,7 @@ export function aiCatalog() {
     total_models: modelCount(),
     endpoints: {
       models: "GET /api/ai/models",
-      generate: "GET /api/ai/generate?prompt=...&model=llama3",
+      generate: "GET /api/ai/generate?prompt=...&model=mistral-small",
       image: "GET /api/ai/image?prompt=...&model=flux-schnell",
       embed: "GET /api/ai/embed?text=...&model=bge-m3",
       love: "GET /api/ai/love",
