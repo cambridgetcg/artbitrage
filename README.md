@@ -14,7 +14,7 @@ time with, and searches the curated static museum catalogue. Its core story,
 artwork, and navigation work without JavaScript or an API connection.
 
 - `/` — an immersive welcome, why Artbitrage exists, and ways into the collection.
-- `/visit` — a dreamlike gallery visit through five connected rooms and fifteen
+- `/visit` — a dreamlike gallery visit through six connected rooms and eighteen
   artworks, with drifting colour, close looking, and museum notes. Each room
   has a central work and two companions, with a looking prompt for each addition.
   The full-work viewer supports previous/next buttons and arrow keys within
@@ -23,8 +23,9 @@ artwork, and navigation work without JavaScript or an API connection.
   drift and the gallery soundtrack begin only when requested. Manual navigation, hidden
   tabs, and reduced-motion preferences pause drift. All rooms, artwork links,
   and museum notes also work without JavaScript.
-  **Between works** lets visitors bring any two of the fifteen works together,
-  compare complete images, or manually layer them. Three visual invitations
+  **Between works** lets visitors bring any two of the eighteen works together,
+  compare complete images, manually layer them, or see both at one true scale,
+  drawn from the sizes their museums record. Four visual invitations
   provide starting points; custom pairings use open looking questions. Enter
   from the arrival, the final room, or “Pair this work” in the full-work viewer.
   A link preserves the selected works, arrangement, and layer balance; no account
@@ -35,6 +36,21 @@ artwork, and navigation work without JavaScript or an API connection.
   its museum record and a doorway into Good Trip. A pause between Dusk and Form
   makes this slower pace part of the route. Gallery music continues if already
   playing; room drift pauses, and closing the pause returns keyboard focus.
+  **Come closer** gives every work three places to move close to, cut from the
+  largest open picture we could find of it, with words and the true size of the
+  piece; the viewer marks the place on the whole. Six works have no larger open
+  picture that we found, and their close views say they go no closer. The sixth room, 字 *Before reading*, hangs early writing: a
+  seal nobody can read, an oracle bone, and an account of barley.
+- `/visit.md` and `/api/visit` — the same visit in words, for anyone who can't see
+  it, AIs included: one page to read, or one room at a time as data. What the museum
+  records, what was seen, what a program measured, and what is only asked are kept
+  apart, and what nobody knows is said. “Copy words for an AI” in Between works
+  hands a pairing from a person to the AI they are looking with.
+  `assets/visit/looks.json` holds the places and their words;
+  `python3 tools/build-visit.py` puts them into `visit.html` and writes
+  `data/visit.json` and `visit.md` from the page's own wall text, so the two can't
+  drift apart (`--check` says if they have). `tools/cut-visit-looks.py` cuts the close
+  views; `assets/visit/looks/credits.json` records where each was cut from.
 - `/elements` — 五行, five ways of looking. Thirteen museum works make fifteen
   encounters through Wood, Fire, Earth, Metal and Water. Each phase offers three
   works, a looking prompt, material details, and a connection to the next phase.
@@ -124,8 +140,9 @@ The welcome and guide also use Kandinsky from the existing collection;
 its additional credit is in `assets/guide/credits.json`. Artwork changes are
 visitor-controlled, with reduced-motion support. The default backdrop, artwork
 links, and room directory remain available without JavaScript.
-The ten companion works in the visit are local CC0 images verified against
-the Art Institute of Chicago API. Their records, source URLs, dimensions, and
+The ten companion works in the first five rooms are local CC0 images verified against
+the Art Institute of Chicago API; the three in the room of signs come from the
+Cleveland Museum of Art and The Metropolitan Museum of Art, also CC0. Their records, source URLs, dimensions, and
 credits are in `assets/visit/credits.json`; images load lazily during the visit.
 
 The visit's original instrumental, **Rooms of Light**, moves through five gentle
@@ -282,6 +299,11 @@ public API shows up there as a diff; re-record with `--record` and review it.
 | GET | `/api/museum` | All catalogued museum works (paginated, `?q= ?wing= ?source=`) |
 | GET | `/api/museum/:source/:id` | Resolve one stable museum record with normalized source rights |
 | GET | `/api/museum/random` | One random record from the curated museum catalogue |
+| GET | `/api/visit` | 遊 The gallery visit in words: six rooms, eighteen works, three close views in each |
+| GET | `/api/visit/:room` | One room and the way to the next (e.g. `/api/visit/signs`) |
+| GET | `/api/visit/works` | The eighteen works by name |
+| GET | `/api/visit/works/:id` | One work: recorded, seen, measured, asked, not settled |
+| GET | `/api/visit/together?works=a,b` | Any two works with their true sizes, and a link a person can open |
 | GET | `/api/homecoming` | 愛星正音字典 — the Love Star pronunciation dictionary (`/homecoming` is the room) |
 | GET | `/api/ai/budget` | Today's Workers AI budget: caps, spend, and whether it is counted exactly (D1) or per edge isolate |
 | GET | `/api` | Every route, grouped by category — the complete list |

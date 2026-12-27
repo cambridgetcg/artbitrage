@@ -15,6 +15,8 @@ rights, attribution, dates, and truth status.
 
 - [Start by intent — five paths and their boundaries](https://artbitrage.io/api/start)
 - [Build Joy — one deterministic optional card](https://artbitrage.io/api/build/joy?seed=plain-task)
+- [遊 The gallery visit in words — six rooms, eighteen works, three close views in each; one page](https://artbitrage.io/visit.md)
+- [The same visit as data, one room at a time](https://artbitrage.io/api/visit)
 - [API manifest — documented routes](https://artbitrage.io/api)
 - [Civilisation Lens prototype — one attributed reading, no people score](https://artbitrage.io/api/depths/fighting-temeraire)
 - [The neighbors — the street directory, every door checked, none forced](https://artbitrage.io/neighbors.json)

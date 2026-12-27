@@ -77,7 +77,8 @@
     const onHidden = () => { if (document.hidden) pause(); };
     const onPageHide = () => pause();
     const onMotion = () => pause('Motion preference changed. Start whenever you are ready.');
-    const onClose = () => pause();
+    // The close event comes a moment late: a dialog opened again by then has a new guide running.
+    const onClose = () => { if (!dialog.open) pause(); };
     document.addEventListener('visibilitychange', onHidden);
     window.addEventListener('pagehide', onPageHide);
     motionPreference.addEventListener('change', onMotion);

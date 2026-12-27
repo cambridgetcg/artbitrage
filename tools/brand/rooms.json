@@ -35,7 +35,7 @@
    "room": "A gallery visit",
    "glyph": "遊",
    "glyph_source": "map.json / cjk",
-   "eyebrow": "Five connected rooms",
+   "eyebrow": "Six connected rooms",
    "wall": "#17281f",
    "ink": "#f2edde",
    "muted": "#c5cabb",
@@ -55,7 +55,7 @@
     "border": "#a89b7538"
    },
    "mount_source": "visit.css:148 .artwork-view: padding 5px, background var(--frame) #202317, border 1px #a89b7538",
-   "card_alt": "Artbitrage card: “A gallery visit”, beneath 遊 and “Five connected rooms”. Through an arched doorway in a dark green wall, Georges Seurat’s A Sunday on La Grande Jatte — 1884 hangs in a thin dark frame in the next room."
+   "card_alt": "Artbitrage card: “A gallery visit”, beneath 遊 and “Six connected rooms”. Through an arched doorway in a dark green wall, Georges Seurat’s A Sunday on La Grande Jatte — 1884 hangs in a thin dark frame in the next room."
   },
   {
    "slug": "elements",

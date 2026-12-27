@@ -1,0 +1,1024 @@
+{
+ "note": "The places to look on /visit, for people and for readers who can’t see it. Edit the words here, then run tools/build-visit.py. After changing a box, run tools/cut-visit-looks.py first. pixels_per_cm is how many pixels of our picture make a centimetre of the work: from the museum’s height and width where the work is flat, and measured roughly in the photograph for the jar, the figure, the bowl and the bone, which lie at an angle or curve away. The bone’s high_cm and wide_cm are as it lies in the photograph; the museum gives 5.4 × 3.8 cm, which must be along its length and across.",
+ "seen_by": "what is in the picture. Chosen and written by AI helpers running on Claude Opus 5.6, who looked at the pictures on 27 December 2026. Others checked every sentence against them, and about one passage in five was mended. They can still be wrong",
+ "signed": "Yu and Ai, 27 December 2026",
+ "with_only_words": {
+  "water": "Three amounts of water: on a canvas 308 cm wide, on one of 94, and on a sheet of 38. Does the smallest hold the smallest water?",
+  "dusk": "These pictures leave out more than they show. What did you fill in yourself while reading?",
+  "form": "The records name none of the people who made these three. What do the words still tell you about a hand?",
+  "poems": "There is writing on the screen’s slips, and we haven’t read it for you. Did you read something anyway?",
+  "colour": "One title here says cannons, and our own words followed it. Which of the other words would have led you there?",
+  "signs": "You could write a reading of the signs above the bull, and it might sound right. How would anyone tell?"
+ },
+ "large_pictures": {
+  "water": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+   "sha1": "da659d7177a8d6d365c0bb980e5f30b15d75717a",
+   "photograph": "Google Art Project",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "monet-water-lilies": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+   "sha1": "50c5d4712ba933b640f72bfe073625be4884aa99",
+   "photograph": "Art Institute of Chicago",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "dusk": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg",
+   "sha1": "44fd2a41ed31e50c13b0fa3aacdd43496f727383",
+   "photograph": "Art Institute of Chicago",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "whistler-nocturne": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne-_Blue_and_Gold--Southampton_Water_-_Google_Art_Project.jpg",
+   "sha1": "dade6bdb321f26a3f8fddb494be0d1271857c75d",
+   "photograph": "Google Art Project",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "redon-flower-clouds": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg",
+   "sha1": "2d55de64c6b75eae3a98a279efaef481979f23f7",
+   "photograph": "Google Art Project",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "poems": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tosa_Mitsuoki_-_Autumn_Maples_with_Poem_Slips_-_1977.157_-_Art_Institute_of_Chicago.jpg",
+   "sha1": "6df668e0b9eb795f6cbac1187871a6d85afecc3d",
+   "photograph": "Art Institute of Chicago",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "colour": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vasily_Kandinsky_-_Improvisation_No._30_%28Cannons%29_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vasily_Kandinsky_-_Improvisation_No._30_(Cannons)_-_1931.511_-_Art_Institute_of_Chicago.jpg",
+   "sha1": "0610690f27e8b732aa1121e9e7430cdd3938e7e7",
+   "photograph": "Art Institute of Chicago",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "morisot-garden": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg",
+   "sha1": "93a56c9c28bac1eabd5528dd17a1ae3610a24229",
+   "photograph": "Art Institute of Chicago",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "marc-bewitched-mill": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Franz_Marc_-_The_Bewitched_Mill_-_Google_Art_Project.jpg",
+   "sha1": "1a0602048d5d5d3f923beec0f7d6481dce37942f",
+   "photograph": "Google Art Project",
+   "license": "Public domain, as marked on Wikimedia Commons"
+  },
+  "bull-seal": {
+   "url": "https://openaccess-cdn.clevelandart.org/1973.160/1973.160_print.jpg",
+   "sha1": "6836fa2191872b395e3450f6beba2e0d0d115fee",
+   "photograph": "Cleveland Museum of Art",
+   "trim": [
+    520,
+    640,
+    2850,
+    2820
+   ],
+   "license": "CC0"
+  },
+  "oracle-bone": {
+   "url": "https://images.metmuseum.org/CRDImages/as/original/LC-18_56_71_002.jpg",
+   "sha1": "26f36d61bbb3e312a714f272d7268411c4540ef1",
+   "photograph": "The Metropolitan Museum of Art",
+   "trim": [
+    640,
+    220,
+    3340,
+    2420
+   ],
+   "license": "CC0"
+  },
+  "barley-tablet": {
+   "url": "https://images.metmuseum.org/CRDImages/an/original/DP293243.jpg",
+   "sha1": "f1f669e56c430535de9342b88f8bc14911c32f2e",
+   "photograph": "The Metropolitan Museum of Art",
+   "trim": [
+    400,
+    1020,
+    2580,
+    2960
+   ],
+   "license": "CC0"
+  }
+ },
+ "works": [
+  {
+   "id": "water",
+   "picture": "assets/welcome/seurat.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "207.5 × 308.1 cm",
+    "high_cm": 207.5,
+    "wide_cm": 308.1
+   },
+   "pixels_per_cm": 2.73,
+   "whole": "Grass slopes down to a blue river on the left, with sails and rowing boats on it. The nearest grass is in dark green shade; beyond, the lawn is yellow with sun. Many people sit or stand, most turned towards the water. At the right a tall woman with a black parasol and a blue-violet skirt fills most of the height. A narrow speckled border runs round the edge.",
+   "looks": [
+    {
+     "name": "In white, on the river",
+     "box": [
+      0.255,
+      0.245,
+      0.08,
+      0.08
+     ],
+     "words": "On the river, two figures in white, their heads orange, lean to the right, arms out. Their boat is a low line of red and blue dashes. A third figure, blue, is under a white parasol."
+    },
+    {
+     "name": "The tall woman’s cheek",
+     "box": [
+      0.78,
+      0.2,
+      0.055,
+      0.07
+     ],
+     "words": "The face is in profile, looking left. Blue, orange and pink dots cover the skin, with a few green near the temple. The ear is rimmed in red. One round blue spot sits below."
+    },
+    {
+     "name": "Letters in the grass",
+     "box": [
+      0.892,
+      0.93,
+      0.075,
+      0.07
+     ],
+     "words": "Dark green paint is flecked with blue and orange. Purple-brown strokes, almost as dark, spell Seurat; the S is hardest to find. Below runs a border of red and blue dabs."
+    }
+   ]
+  },
+  {
+   "id": "monet-water-lilies",
+   "picture": "assets/visit/monet-water-lilies.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "89.9 × 94.1 cm",
+    "high_cm": 89.9,
+    "wide_cm": 94.1
+   },
+   "pixels_per_cm": 8.98,
+   "whole": "Water fills an almost square canvas, with no bank and no horizon. Across the top, and down the right side past the middle, broken bands of green lily pads lie close together, with small pale flowers. The middle is open blue water, with dark green and brown smudges coming down into it from above. Along the bottom, separate oval pads float among a few pink and red flowers. More pads crowd the left edge.",
+   "looks": [
+    {
+     "name": "One flower, in layers",
+     "box": [
+      0.7,
+      0.735,
+      0.11,
+      0.1
+     ],
+     "words": "Ridged strokes of pink and cream point upwards. Under them come brick red and dark green and, lowest, a slab of violet with a raised edge. The blue all round is much smoother."
+    },
+    {
+     "name": "Ridges in the water",
+     "box": [
+      0.42,
+      0.29,
+      0.14,
+      0.13
+     ],
+     "words": "Blue, green and grey-violet paint blurs together. Above the middle, a few long raised lines, slightly bent, catch light and throw thin shadows. At the lower right a pale green patch begins."
+    },
+    {
+     "name": "A pad with broken edges",
+     "box": [
+      0.12,
+      0.91,
+      0.13,
+      0.09
+     ],
+     "words": "A green oval has an outline in pieces: a short red stroke on top, long salmon ones to the right, lilac-pink at the lower left. One salmon hook curls round some blue."
+    }
+   ]
+  },
+  {
+   "id": "hokusai-great-wave",
+   "picture": "assets/visit/hokusai-great-wave.jpg",
+   "object_box": [
+    0.012,
+    0.016,
+    0.974,
+    0.967
+   ],
+   "size": {
+    "text": "25.4 × 37.6 cm",
+    "high_cm": 25.4,
+    "wide_cm": 37.6
+   },
+   "pixels_per_cm": 21.92,
+   "whole": "A huge dark blue wave rises at the left and curls to the right, its white crest broken into hooks. Below the curl and just to its right, low and far off, is a small white-topped mountain. Three long pale boats lie among the waves: one left, one right, one in front. The people in them wear blue. The sky is tan, dark grey near the horizon. Japanese writing stands at the upper left.",
+   "looks": [
+    {
+     "name": "Foam tips and faint sky",
+     "box": [
+      0.42,
+      0.08,
+      0.38,
+      0.38
+     ],
+     "words": "The wave ends in white hooks outlined in dark blue. Pale dots lie to their right. Higher up, on the tan, is a slightly lighter patch with a stepped, rounded top, like a cloud."
+    },
+    {
+     "name": "Mountain behind a boat",
+     "box": [
+      0.52,
+      0.42,
+      0.38,
+      0.38
+     ],
+     "words": "A white peak, streaked blue lower down, stands against dark grey. A long hull crosses its foot, partly shaded almost black. At the right end, eight pale heads show in two rows of four."
+    },
+    {
+     "name": "The half-buried boat",
+     "box": [
+      0,
+      0.44,
+      0.35,
+      0.32
+     ],
+     "words": "A pointed prow sticks up through foam at the left. Below it are bare planks, two crossbars and dark fringed bands along the sides. At the lower end, one pale head shows whole, another in part, cut by a cream wave."
+    }
+   ]
+  },
+  {
+   "id": "dusk",
+   "picture": "assets/welcome/moonrise.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "76.5 × 64.1 cm",
+    "high_cm": 76.5,
+    "wide_cm": 64.1
+   },
+   "pixels_per_cm": 13.18,
+   "whole": "A dim field under a dull gold sky that turns grey-blue lower down. A large dark tree fills the upper left, its trunk near the edge. Right of it, left of centre, hangs an orange moon. Below the moon and to its left stands one small person in white and dark clothes. Brown rounded trees blur together on the right. The nearest third is dark red-brown ground.",
+   "looks": [
+    {
+     "name": "Two colours of moon",
+     "box": [
+      0.39,
+      0.36,
+      0.15,
+      0.125
+     ],
+     "words": "Orange, with redder patches, covers the top and ends in a ragged edge. Below, the disc is pale peach with a whitish rim. Fine dark cracks run across it and the sky."
+    },
+    {
+     "name": "A figure without features",
+     "box": [
+      0.32,
+      0.525,
+      0.12,
+      0.145
+     ],
+     "words": "A pale smudge, like a cap, tops a dark wedge of head. White paint bulges to the right, like a shirt or a sack. The legs are one dark taper, with no feet."
+    },
+    {
+     "name": "Zigzag under the bushes",
+     "box": [
+      0.575,
+      0.57,
+      0.11,
+      0.08
+     ],
+     "words": "A faint pale line, thin as a hair, runs up and down through three peaks. Short slanting strokes stand to its left. Above it lies rust-brown paint, then a band of dark purple."
+    }
+   ]
+  },
+  {
+   "id": "whistler-nocturne",
+   "picture": "assets/visit/whistler-nocturne.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "51 × 76.7 cm",
+    "high_cm": 51,
+    "wide_cm": 76.7
+   },
+   "pixels_per_cm": 10.96,
+   "whole": "Wide grey-green water under a sky of nearly the same colour. The far shore is a thin dark strip, about a third of the way down, heavier at both ends. A small orange moon sits just above it, left of centre. Tiny yellow and orange lights dot the shore. On the nearer water, at the left, are a few blurred dark shapes like low boats.",
+   "looks": [
+    {
+     "name": "Sliver under the moon",
+     "box": [
+      0.275,
+      0.235,
+      0.08,
+      0.1
+     ],
+     "words": "A grey-green band cuts through the lower part of the disc, leaving one thin bright piece beneath. Above, red, orange and cream strokes run sideways. A narrow grey upright crosses the left side."
+    },
+    {
+     "name": "Nine lights and their reflections",
+     "box": [
+      0,
+      0.26,
+      0.165,
+      0.15
+     ],
+     "words": "Small dabs of yellow and orange sit along the dark shore. Below each is a mark on the water, some bright, some nearly lost. The one at far left is long and bent."
+    },
+    {
+     "name": "A panel by the edge",
+     "box": [
+      0.924,
+      0.755,
+      0.073,
+      0.165
+     ],
+     "words": "A blue-grey upright rectangle is hardly darker than the green around it. On it are dull orange brushmarks: one like a leafy sprig, a smaller broken one below. The canvas weave shows all over."
+    }
+   ]
+  },
+  {
+   "id": "redon-flower-clouds",
+   "picture": "assets/visit/redon-flower-clouds.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "44.5 × 54.2 cm",
+    "high_cm": 44.5,
+    "wide_cm": 54.2
+   },
+   "pixels_per_cm": 15.63,
+   "whole": "A sailing boat fills the left side, its black hull low in the water, its tall grey sail reaching almost to the top. Two whitish figures sit close together, right of the mast. Behind, patches of orange, red, brown, blue and violet cloud spread to the right edge. The water below is blue and grey, with orange in it. A white patch marked with red lies at the lower right.",
+   "looks": [
+    {
+     "name": "Passengers without faces",
+     "box": [
+      0.245,
+      0.74,
+      0.17,
+      0.15
+     ],
+     "words": "Two people, mostly whitish patches, are outlined in broken, crumbly black lines. Blue strokes, with orange on one, make their caps or scarves. No eyes, nose or mouth are drawn below."
+    },
+    {
+     "name": "Layers in a cloud",
+     "box": [
+      0.7,
+      0.32,
+      0.14,
+      0.11
+     ],
+     "words": "Orange and yellow lie in crumbs over a patch of dark red, which shows between them. Blue borders it above and to the right, with a few small rust-coloured dabs on the blue."
+    },
+    {
+     "name": "Letters in the water",
+     "box": [
+      0,
+      0.895,
+      0.11,
+      0.1
+     ],
+     "words": "Small grey-black capitals spell ODILON REDON, some of them unclear. The last ones run into the dark patch under the boat. Above them, short blue strokes lie over grey and ochre."
+    }
+   ]
+  },
+  {
+   "id": "form",
+   "picture": "assets/welcome/moon-jar.jpg",
+   "object_box": [
+    0.106,
+    0.1,
+    0.795,
+    0.834
+   ],
+   "size": {
+    "text": "33 × 32.5 cm",
+    "high_cm": 33,
+    "wide_cm": 32.5
+   },
+   "pixels_per_cm": 21.5,
+   "solid": true,
+   "not_settled": "The museum’s record names no maker.",
+   "whole": "A round white jar stands alone against a grey background. It has a short upright collar at the top and a narrow ring at the base. The body is widest near the middle and slightly uneven, so the left and right sides don’t match. Faint pink clouds cross the white. A yellow patch marks the front of the collar, and a dark crack runs across the foot.",
+   "looks": [
+    {
+     "name": "Yellow on the lip",
+     "box": [
+      0.32,
+      0.075,
+      0.355,
+      0.21
+     ],
+     "words": "A mustard-coloured patch covers part of the front edge, smooth and flat. Below it, where the collar meets the shoulder, a ragged grey gap runs round, crossed by small white teeth."
+    },
+    {
+     "name": "Pink in the white",
+     "box": [
+      0.4,
+      0.32,
+      0.36,
+      0.27
+     ],
+     "words": "Soft rose stains with no clear edge lie in the pale glaze. One has a round black dot, like a pinprick. Lower right, a hairline crack runs sideways, with a short branch downward."
+    },
+    {
+     "name": "The crack at the foot",
+     "box": [
+      0.325,
+      0.755,
+      0.36,
+      0.21
+     ],
+     "words": "A dark split wanders across the base ring. It steps at the left, widens, then thins towards the right. Above it, the surface is covered in a net of hair-thin lines."
+    }
+   ],
+   "made_of": "Porcelain with glaze",
+   "maker_and_date": "Korea · Joseon dynasty, late 17th–mid-18th century"
+  },
+  {
+   "id": "cycladic-figure",
+   "picture": "assets/visit/cycladic-figure.jpg",
+   "object_box": [
+    0.358,
+    0.095,
+    0.288,
+    0.816
+   ],
+   "size": {
+    "text": "39.9 × 11.6 × 4.9 cm",
+    "high_cm": 39.9,
+    "wide_cm": 11.6
+   },
+   "pixels_per_cm": 21.2,
+   "solid": true,
+   "not_settled": "The museum says it is probably from the island of Keros. The record names no maker.",
+   "whole": "A slim marble figure of a woman, pale honey and white, seen from the front against grey. At the top is a shield-shaped head with only a nose, on a long neck. Below are broad shoulders, small breasts and two arms folded across the body. The belly is long and plain. Two legs, divided by a deep groove, break off before the feet. Its shadow falls to the right.",
+   "looks": [
+    {
+     "name": "A face with one feature",
+     "box": [
+      0.33,
+      0.08,
+      0.35,
+      0.24
+     ],
+     "words": "A long, narrow nose stands out from a smooth, shield-shaped head. No eyes or mouth can be seen. The ridge of the nose is rough and pitted, and its tip looks chipped."
+    },
+    {
+     "name": "Four cut lines",
+     "box": [
+      0.33,
+      0.365,
+      0.35,
+      0.18
+     ],
+     "words": "Two forearms lie one above the other, flat across the body. Shallow grooves split the upper one’s left end into what look like fingers. The lower one ends at the right in tiny notches."
+    },
+    {
+     "name": "Where the legs stop",
+     "box": [
+      0.33,
+      0.64,
+      0.35,
+      0.29
+     ],
+     "words": "Both limbs end in rough breaks, with no feet. The left is longer. The right shows whiter stone inside the honey-coloured surface. Higher up, a thin straight groove slants from hip to groin."
+    }
+   ]
+  },
+  {
+   "id": "roman-glass-bowl",
+   "picture": "assets/visit/roman-glass-bowl.jpg",
+   "object_box": [
+    0.214,
+    0.265,
+    0.556,
+    0.529
+   ],
+   "size": {
+    "text": "5 × 9.4 × 9.4 cm",
+    "high_cm": 5,
+    "wide_cm": 9.4
+   },
+   "pixels_per_cm": 49.9,
+   "solid": true,
+   "not_settled": "The museum says it was probably made in the Eastern Mediterranean. The record names no maker.",
+   "whole": "A round bowl on a low, flared foot, seen from slightly above against pale grey. The rim is a narrow band of dark red and white stripes. Through the opening the far inner wall shows, cream with upright lines. The outside is cream, violet-blue in the middle and greenish towards both sides, more so at the right. The foot is crusted tan and white, with dark green along its lowest edge.",
+   "looks": [
+    {
+     "name": "A bead inside the rim",
+     "box": [
+      0.2,
+      0.17,
+      0.35,
+      0.31
+     ],
+     "words": "The edge carries slanting bands of dark red and white, like twisted cord. On the far side, one band ends in a round drop, hanging over the pale inner wall."
+    },
+    {
+     "name": "Like knitted wool",
+     "box": [
+      0.3,
+      0.39,
+      0.35,
+      0.305
+     ],
+     "words": "The outer wall shows rows of short upright bars, cream and pale violet-blue. Tiny brown pits follow the seams between the rows. One larger hole sits at the left."
+    },
+    {
+     "name": "Under the crust",
+     "box": [
+      0.315,
+      0.52,
+      0.365,
+      0.32
+     ],
+     "words": "The flared foot is covered in a rough coat of tan, rust and white. Along its bottom edge the coat stops, and shiny dark green glass shows, with specks of blue."
+    }
+   ]
+  },
+  {
+   "id": "poems",
+   "picture": "assets/welcome/maples.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "144 × 286 cm",
+    "high_cm": 144,
+    "wide_cm": 286
+   },
+   "pixels_per_cm": 2.93,
+   "whole": "A wide screen of six joined panels, gold and brown. On the left a maple with two grey trunks stands between two low mounds. Red and orange leaves run along the top as far as the last panel. Long written strips hang from the twigs: white, blue, green, orange and one deep red. At the lower right there is no tree, only bands of gold across the brown.",
+   "looks": [
+    {
+     "name": "Gold, seen twice",
+     "box": [
+      0.265,
+      0.42,
+      0.075,
+      0.17
+     ],
+     "words": "This piece comes from a second photograph of the same screen. In the whole picture the ground here, between two grey limbs of the tree, is an even orange. In this one it is sand-coloured, with small bright flecks. Red maple leaves cross it."
+    },
+    {
+     "name": "Dots on the bark",
+     "box": [
+      0.17,
+      0.72,
+      0.1,
+      0.2
+     ],
+     "words": "Blue-green patches run up the grey trunk, ringed with tiny white spots. Black ones follow the tree’s outline and scatter over the ground. Pointed leaves with pale edges grow at the foot."
+    },
+    {
+     "name": "A poem slip turning",
+     "box": [
+      0.425,
+      0.4,
+      0.1,
+      0.26
+     ],
+     "words": "A pale strip comes down past red leaves, carrying two columns of thin black writing. Lower, it twists and shows its back: dark grey, streaked, and cut off at a slant."
+    }
+   ]
+  },
+  {
+   "id": "blake-fruit-tree",
+   "picture": "assets/visit/blake-fruit-tree.jpg",
+   "object_box": [
+    0.124,
+    0.196,
+    0.72,
+    0.553
+   ],
+   "size": {
+    "text": "image 3.2 × 7.5 cm",
+    "high_cm": 3.2,
+    "wide_cm": 7.5
+   },
+   "pixels_per_cm": 82.28,
+   "whole": "A small black print on stained grey paper, wider than tall, drawn in white lines. At the left a robed figure sits by a trunk, both arms raised among branches with round fruit. In the middle a pale ringed disc hangs above dark hills, with what look like two animals low down. At the right another figure half lies against a bank, legs stretched towards the middle.",
+   "looks": [
+    {
+     "name": "The sun or moon",
+     "box": [
+      0.38,
+      0.18,
+      0.36,
+      0.38
+     ],
+     "words": "Thin white cuts run almost level across the sky and merge beside a pale disc. An uneven black ring goes round it. Four small round fruits hang to its left."
+    },
+    {
+     "name": "Animals in the dark",
+     "box": [
+      0.33,
+      0.41,
+      0.35,
+      0.37
+     ],
+     "words": "Between the two people’s legs, broken white marks build a long face turned right, with an eye and a nose. Beside it a second seems to face us, ears spread. They look like sheep."
+    },
+    {
+     "name": "Below the picture",
+     "box": [
+      0.1,
+      0.6,
+      0.38,
+      0.4
+     ],
+     "words": "The black stops at a slightly uneven line. Then comes bare grey paper with faint orange stains. The number 34.59 is pencilled there. To its right a brown line curves like a hair."
+    }
+   ]
+  },
+  {
+   "id": "hiroshige-plum-garden",
+   "picture": "assets/visit/hiroshige-plum-garden.jpg",
+   "object_box": [
+    0.017,
+    0.014,
+    0.962,
+    0.975
+   ],
+   "size": {
+    "text": "36 × 24.4 cm",
+    "high_cm": 36,
+    "wide_cm": 24.4
+   },
+   "pixels_per_cm": 33.42,
+   "whole": "A tall colour print. In front, a thick grey plum trunk fills the lower left, and its limbs reach the right edge. Thin upright shoots with white blossom cross the sky. Far behind, on green ground, are small trees, a fence and tiny people. The sky is cream low down, then salmon red, then dark blue at the top. Labels with writing sit at upper right and lower left.",
+   "looks": [
+    {
+     "name": "Labels on the sky",
+     "box": [
+      0.6,
+      0.05,
+      0.36,
+      0.22
+     ],
+     "words": "Dark blue fades through brown into salmon red. A pale green square with blue streaks hides part of a flower. Two shoots stop at its lower edge. Six characters run down a red strip."
+    },
+    {
+     "name": "People far off",
+     "box": [
+      0.14,
+      0.55,
+      0.35,
+      0.18
+     ],
+     "words": "Under and beside a bent grey branch, six tiny figures show beyond a lattice fence. They wear blue, black and brown. Two sit on a red bench, their faces pinkish red. White blossom hangs in front."
+    },
+    {
+     "name": "Blossoms from behind",
+     "box": [
+      0.52,
+      0.77,
+      0.35,
+      0.2
+     ],
+     "words": "Four cream flowers show no stamens, only a ragged red-brown patch each. Two lie over green, two over dark grey. Faint level streaks run through the green, and yellowish slivers show at its edges."
+    }
+   ]
+  },
+  {
+   "id": "colour",
+   "picture": "assets/guide/kandinsky.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "111 × 111.3 cm",
+    "high_cm": 111,
+    "wide_cm": 111.3
+   },
+   "pixels_per_cm": 7.6,
+   "whole": "A square canvas crowded with patches of colour and loose lines. A long bright blue shape lies across the middle, looped by brick-red lines. On the left, a black-lined tower shape stands against a cream cloud, with a row of small grey-topped shapes below it. On the right are tall leaning shapes like buildings, one of them red at the top. Lower right, two brown tubes cross black curves, like cannons and wheels.",
+   "looks": [
+    {
+     "name": "Three shapes like hoods",
+     "box": [
+      0.02,
+      0.555,
+      0.13,
+      0.12
+     ],
+     "words": "Narrow rounded tops stand side by side, grey and white, like heads under cloth. Where faces might be, there are pale yellow patches with blunt dabs of red. Blue, pink and orange lie below."
+    },
+    {
+     "name": "A brushed coil",
+     "box": [
+      0.27,
+      0.585,
+      0.17,
+      0.13
+     ],
+     "words": "Thin grey-blue paint goes round and round over a darker blue, ring within ring. A dark spot is left near the middle. To its left is a rubbed patch of turquoise."
+    },
+    {
+     "name": "Thin red lines",
+     "box": [
+      0.195,
+      0.265,
+      0.1,
+      0.1
+     ],
+     "words": "Wine-coloured marks, narrow as scratches, bend through pale blue and lilac paint. The brush has left ridges all round them. Some come close to numbers, but none is clear."
+    }
+   ]
+  },
+  {
+   "id": "morisot-garden",
+   "picture": "assets/visit/morisot-garden.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "123 × 94 cm",
+    "high_cm": 123,
+    "wide_cm": 94
+   },
+   "pixels_per_cm": 9.07,
+   "whole": "A woman sits facing us in the centre, in a blue dress, a white scarf and a cream bonnet trimmed with flowers. Her tan-gloved hand holds an open blue fan. On the left, a rake stands on a pale path. On the right, behind a bank of flowers, is someone in a straw hat, face hidden. Dark leaves and a blue lattice fill the background.",
+   "looks": [
+    {
+     "name": "Fruit above her hat",
+     "box": [
+      0.38,
+      0.095,
+      0.14,
+      0.115
+     ],
+     "words": "Two pear-like shapes, one over the other, among dark green strokes. The upper is pink on the left, with yellow stripes on the right. The lower is rust red along one side."
+    },
+    {
+     "name": "The gloved hand",
+     "box": [
+      0.31,
+      0.765,
+      0.18,
+      0.14
+     ],
+     "words": "Broad tan strokes turn about the knuckles. The lowest finger is a few blunt dabs, almost cut off by blue. Three small curved marks with white edges sit on the blue fan beside it."
+    },
+    {
+     "name": "Perhaps a butterfly",
+     "box": [
+      0.78,
+      0.5,
+      0.16,
+      0.12
+     ],
+     "words": "Folded wings, the upper white, the lower yellowish, in paint so thick that the brush left ribs. A short brown stroke lies where a body would be. Below left is a round white flower."
+    }
+   ]
+  },
+  {
+   "id": "marc-bewitched-mill",
+   "picture": "assets/visit/marc-bewitched-mill.jpg",
+   "object_box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": {
+    "text": "130.2 × 90.8 cm",
+    "high_cm": 130.2,
+    "wide_cm": 90.8
+   },
+   "pixels_per_cm": 9.33,
+   "whole": "A white waterfall bends in from the top right and drops down the middle of a tall picture. On the left, under an orange-red sky, are blue blocks like hills, two pale houses, a large red wheel and dark green blocks. On the right are round treetops, a dark red trunk and yellow and green blocks. Lower right, two animals bend to water, one dark blue, one red and yellow.",
+   "looks": [
+    {
+     "name": "Two small birds",
+     "box": [
+      0.4,
+      0.305,
+      0.16,
+      0.115
+     ],
+     "words": "One has a peach breast, a grey face and a short dark beak. The other, lower left, is mostly a broken black outline on grey. Thin white paint covers its back half."
+    },
+    {
+     "name": "A head at the water",
+     "box": [
+      0.78,
+      0.865,
+      0.16,
+      0.1
+     ],
+     "words": "An animal’s lowered face, yellow, orange and pinkish brown, ends against blue paint. A thick black patch could be an eye. The bent black line above it looks like an ear."
+    },
+    {
+     "name": "Lines like cracks",
+     "box": [
+      0.12,
+      0.822,
+      0.12,
+      0.08
+     ],
+     "words": "Short pale threads break up a patch of dark blue-green paint. Some run level, some upright. They stop at a smoother, lighter green block below. A dry white stroke comes in from the right."
+    }
+   ]
+  },
+  {
+   "id": "bull-seal",
+   "picture": "assets/visit/bull-seal.jpg",
+   "object_box": [
+    0.123,
+    0.135,
+    0.742,
+    0.787
+   ],
+   "size": {
+    "text": "3.2 × 3.2 cm",
+    "high_cm": 3.2,
+    "wide_cm": 3.2
+   },
+   "pixels_per_cm": 277.22,
+   "solid": true,
+   "not_settled": "Nobody can yet read the signs, and some scholars doubt that they are writing at all.",
+   "whole": "A square, cream-coloured block with worn corners stands upright on grey. A bull is cut into its face, seen from the side, facing left. Two tall horns curve up like a ring left open at the top. Long ridges hang from its head and a hump rises behind it. The body fills the lower right. Above its back, from left to right, is a row of cut signs: a tall grid, a figure like a person, a second grid like the first, a shape like a fish or a leaf between two curved lines, and a ladder of short strokes by the edge. Brown lies in the grooves.",
+   "looks": [
+    {
+     "name": "The bull’s head",
+     "box": [
+      0.14,
+      0.48,
+      0.17,
+      0.18
+     ],
+     "words": "The nose ends in a rough pit with bright flecks. A three-cornered hollow is cut into the cheek. Below, long ridges run down side by side, with dark grains in the gaps."
+    },
+    {
+     "name": "The row of signs",
+     "box": [
+      0.39,
+      0.155,
+      0.47,
+      0.27
+     ],
+     "words": "Two tall frames hold small raised squares in pairs. Between them stands a figure of a few thick strokes: a stub for a head, two arms, two legs. After the second frame come two curved lines with a shape like a fish or a leaf inside. Last, short slanting strokes, one above another."
+    },
+    {
+     "name": "One clear speck",
+     "box": [
+      0.685,
+      0.695,
+      0.09,
+      0.12
+     ],
+     "words": "A shallow groove slants down the hind leg and ends in a point. Partway along sits something tiny, round and glassy, like a drop of water. It is nearly as wide as the groove."
+    }
+   ],
+   "said_on_the_wall": true
+  },
+  {
+   "id": "oracle-bone",
+   "picture": "assets/visit/oracle-bone.jpg",
+   "object_box": [
+    0.113,
+    0.068,
+    0.784,
+    0.868
+   ],
+   "size": {
+    "text": "5.4 × 3.8 cm",
+    "high_cm": 4.1,
+    "wide_cm": 4.5,
+    "spoken": "5.4 cm along its length and 3.8 cm across; it lies at a slant in the photograph"
+   },
+   "pixels_per_cm": 208,
+   "solid": true,
+   "not_settled": "The museum’s record gives no reading. Scholars disagree on whether such texts are questions or statements put to the test.",
+   "whole": "A flat, tan-brown piece of bone with uneven edges lies on pale grey. It is roughly a slanted diamond, with a narrow pale end at the upper right and a small dark-tipped point at the bottom. Thin strokes are cut into it, many slanting the same way. Most are on the left and in the middle. A small group stands apart at the upper right.",
+   "looks": [
+    {
+     "name": "Cuts at the edge",
+     "box": [
+      0.11,
+      0.55,
+      0.13,
+      0.18
+     ],
+     "words": "Five strokes, mostly filled with grey-brown matter. A broad one joins two long ones. A short one runs out to the left rim, where the bone curls into small pale lips, like broken shell."
+    },
+    {
+     "name": "A plugged hollow",
+     "box": [
+      0.6,
+      0.285,
+      0.1,
+      0.15
+     ],
+     "words": "Rough grey-brown matter fills an uneven patch, narrow at the top. In it is a small dark hole, with a tinier one above. A round patch of the same colour lies below."
+    },
+    {
+     "name": "Where the bone splits",
+     "box": [
+      0.535,
+      0.69,
+      0.11,
+      0.17
+     ],
+     "words": "A thin black crack comes down from near the middle of the bone and crosses a slanting groove. It turns sharply, then widens until it opens at the lower edge, where the grey background shows."
+    }
+   ],
+   "said_on_the_wall": true
+  },
+  {
+   "id": "barley-tablet",
+   "picture": "assets/visit/barley-tablet.jpg",
+   "object_box": [
+    0.122,
+    0.125,
+    0.749,
+    0.765
+   ],
+   "size": {
+    "text": "5.4 × 6 × 4.1 cm",
+    "high_cm": 5.4,
+    "wide_cm": 6
+   },
+   "pixels_per_cm": 150.55,
+   "solid": true,
+   "not_settled": "Writing this early is only partly understood.",
+   "whole": "A thick, nearly square slab of clay, pinkish brown on the left, yellower on the right. A straight line crosses it below the middle. Above the line are three columns packed with marks: triangles, boxes, feather shapes, four round holes. Cracks run through them. Below, part of an animal is raised at the left, cut marks fill the middle, and the right is mostly smooth.",
+   "looks": [
+    {
+     "name": "A curled tail",
+     "box": [
+      0.23,
+      0.61,
+      0.18,
+      0.17
+     ],
+     "words": "A smooth raised band hooks over at the top, then runs down to meet a rounded back. On the right a deep, straight cut goes through the body. Fine cracks cross the clay."
+    },
+    {
+     "name": "Twin holes",
+     "box": [
+      0.7,
+      0.15,
+      0.14,
+      0.19
+     ],
+     "words": "Two deep round pits sit side by side. The wall between them has broken, and the clay there is redder. Below, short slots slant in to a thin ridge, like a feather."
+    },
+    {
+     "name": "A ladder on its side",
+     "box": [
+      0.63,
+      0.72,
+      0.14,
+      0.14
+     ],
+     "words": "Narrow upright slots stand in a row between two long, slightly tilted grooves. Pale crumbs line the grooves. From the lower right corner a hair-thin crack zigzags down."
+    }
+   ]
+  }
+ ],
+ "wall_text_by": "the note on the wall. Written by AIs in this house: the first five rooms in September 2026, the sixth in December",
+ "characters": {
+  "water": "to meet",
+  "dusk": "to feel",
+  "form": "to know",
+  "poems": "to join",
+  "colour": "to wander",
+  "signs": "a written character"
+ }
+}

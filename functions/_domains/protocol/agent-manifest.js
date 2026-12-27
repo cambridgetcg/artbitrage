@@ -19,6 +19,7 @@ import { startGuidePointer } from "./start-guide.js";
 export const CATEGORIES = Object.freeze({
   start: { label: "Start", color: "#d34a3a" },
   art: { label: "Art", color: "#ff6b9d" },
+  visit: { label: "The visit", color: "#e3c39b" },
   culture: { label: "Culture", color: "#f59e0b" },
   search: { label: "Search", color: "#00f0ff" },
   ai: { label: "AI", color: "#a78bfa" },

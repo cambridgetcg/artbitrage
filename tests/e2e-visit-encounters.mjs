@@ -1,4 +1,4 @@
-// Comparison stays within the fifteen local artworks. Browser fixtures never
+// Comparison stays within the eighteen local artworks. Browser fixtures never
 // reach the network, clipboard, or speakers outside this isolated test.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,23 +8,23 @@ const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('visit.html', root), 'utf8');
 const companions = JSON.parse(readFileSync(new URL('assets/visit/credits.json', root), 'utf8'));
 const works = [
-  { id:'water', image:'assets/welcome/seurat.jpg', title:'A Sunday on La Grande Jatte — 1884', maker:'Georges Seurat · 1884–86', source:'27992' },
-  { id:'dusk', image:'assets/welcome/moonrise.jpg', title:'Moonrise', maker:'George Inness · 1891', source:'64754' },
-  { id:'form', image:'assets/welcome/moon-jar.jpg', title:'Moon Jar', maker:'Korea · Joseon dynasty', source:'158472' },
-  { id:'poems', image:'assets/welcome/maples.jpg', title:'Autumn Maples with Poem Slips', maker:'Tosa Mitsuoki · c. 1675', source:'127644' },
-  { id:'colour', image:'assets/guide/kandinsky.jpg', title:'Improvisation No. 30 (Cannons)', maker:'Vasily Kandinsky · 1913', source:'8991' },
-  ...companions.map(work => ({id:work.id,image:`assets/visit/${work.file}`,title:work.display_title,maker:`${work.artist} · ${work.date}`,source:String(work.museum_id)})),
+  { id:'water', image:'assets/welcome/seurat.jpg', title:'A Sunday on La Grande Jatte — 1884', maker:'Georges Seurat · 1884–86', source:'https://www.artic.edu/artworks/27992' },
+  { id:'dusk', image:'assets/welcome/moonrise.jpg', title:'Moonrise', maker:'George Inness · 1891', source:'https://www.artic.edu/artworks/64754' },
+  { id:'form', image:'assets/welcome/moon-jar.jpg', title:'Moon Jar', maker:'Korea · Joseon dynasty', source:'https://www.artic.edu/artworks/158472' },
+  { id:'poems', image:'assets/welcome/maples.jpg', title:'Autumn Maples with Poem Slips', maker:'Tosa Mitsuoki · c. 1675', source:'https://www.artic.edu/artworks/127644' },
+  { id:'colour', image:'assets/guide/kandinsky.jpg', title:'Improvisation No. 30 (Cannons)', maker:'Vasily Kandinsky · 1913', source:'https://www.artic.edu/artworks/8991' },
+  ...companions.map(work => ({id:work.id,image:`assets/visit/${work.file}`,title:work.display_title,maker:`${work.artist} · ${work.date}`,source:work.url})),
 ];
 const byId = new Map(works.map(work => [work.id,work]));
-assert.equal(byId.size,15);
+assert.equal(byId.size,18);
 for (const file of ['visit.html','visit.css','visit.js']) assert.deepEqual(readFileSync(new URL(file,root)),readFileSync(new URL(`dist/${file}`,root)),`${file} deploy mirror`);
-assert.equal((html.match(/class="gallery-room\b/g)||[]).length,5,'the gallery keeps five rooms');
-assert.equal((html.match(/<details class="museum-note">/g)||[]).length,15,'all artwork notes remain');
+assert.equal((html.match(/class="gallery-room\b/g)||[]).length,6,'the gallery keeps six rooms');
+assert.equal((html.match(/<details class="museum-note">/g)||[]).length,18,'all artwork notes remain');
 assert.equal((html.match(/<audio\b/g)||[]).length,1,'comparison shares the existing soundtrack');
-assert.equal((html.match(/class="echo-card"/g)||[]).length,3,'three pairings are present without JavaScript');
+assert.equal((html.match(/class="echo-card"/g)||[]).length,4,'four pairings are present without JavaScript');
 assert.ok(html.includes('id="between-works"') && html.includes('id="encounter-dialog"'));
 assert.ok(process.argv.slice(2).every(arg=>arg==='--browser'));
-console.log('encounter static checks passed: five rooms, fifteen notes, one soundtrack, comparison markup and deploy mirrors');
+console.log('encounter static checks passed: six rooms, eighteen notes, one soundtrack, comparison markup and deploy mirrors');
 if(!process.argv.includes('--browser'))process.exit(0);
 
 const files = new Set(['visit.css','visit.js','breathing.css','breathing.js',...works.map(work=>work.image)]);
@@ -67,7 +67,7 @@ await withBrowser('visit-encounters',async b=>{
     assert.equal(actual.image,`/${work.image}`);
     assert.equal(actual.title,work.title);
     assert.equal(actual.maker,work.maker);
-    assert.equal(actual.source,`https://www.artic.edu/artworks/${work.source}`);
+    assert.equal(actual.source,work.source);
     assert.equal(actual.alt,await evaluate(`document.querySelector('.artwork-view[data-art="${id}"] img').alt`));
   };
   const layout = async label => {
@@ -87,10 +87,10 @@ await withBrowser('visit-encounters',async b=>{
   assert.equal(await evaluate(`document.querySelector('#encounter-dialog').open`),false);
   assert.equal(await evaluate('__audio.plays'),0,'comparison is opt-in and never starts music');
   const cards=await evaluate(`Array.from(document.querySelectorAll('.echo-card'),card=>({pair:card.dataset.pair.split(','),prompt:card.querySelector('.echo-description').textContent,question:card.querySelector('.echo-question').textContent}))`);
-  assert.equal(cards.length,3);
+  assert.equal(cards.length,4);
   for(const side of ['left','right']){
     const options=await evaluate(`Array.from(document.querySelector('#encounter-${side}').options,option=>({id:option.value,title:option.textContent}))`);
-    assert.deepEqual(options.map(option=>option.id).sort(),works.map(work=>work.id).sort(),`${side} offers all fifteen works`);
+    assert.deepEqual(options.map(option=>option.id).sort(),works.map(work=>work.id).sort(),`${side} offers all eighteen works`);
     for(const option of options)assert.equal(option.title,byId.get(option.id).title);
     assert.equal(await evaluate(`document.querySelector('#encounter-${side}').tagName`),'SELECT');
     assert.ok(await evaluate(`document.querySelector('#encounter-${side}').labels.length > 0`),`${side} has an accessible label`);
@@ -116,6 +116,30 @@ await withBrowser('visit-encounters',async b=>{
     assert.equal(await evaluate(`document.querySelector('#encounter-prompt').textContent`),card.prompt);
     assert.equal(await evaluate(`document.querySelector('#encounter-question').textContent`),card.question);
   }
+  // One scale for both, from the museums' sizes: the seal and Blake's block are both 3.2 cm high, and the Seurat is 41 times as wide as the block.
+  const visit=JSON.parse(readFileSync(new URL('data/visit.json',root),'utf8'));
+  const drawn=()=>evaluate(`(() => Object.fromEntries(['left','right'].map(side=>{const img=document.querySelector('#encounter-dialog figure[data-slot="'+side+'"] img').getBoundingClientRect();return [side,{width:img.width,height:img.height,top:img.top}];})))()`);
+  const size=(box,id)=>{const at=visit.works.find(work=>work.id===id).picture.work_lies_at;return {wide:box.width*at[2],high:box.height*at[3]};};
+  await click('#encounter-dialog button[data-pair="bull-seal,blake-fruit-tree"]');await imagesLoaded();
+  assert.equal(await evaluate(`document.querySelector('.encounter-stage').dataset.view`),'scale','this pairing opens at one scale');
+  let both=await drawn(),seal=size(both.left,'bull-seal'),blake=size(both.right,'blake-fruit-tree');
+  assert.ok(Math.abs(seal.high/blake.high-1)<.03,`equally high on the screen: ${seal.high} and ${blake.high}`);
+  const foot=(box,id)=>{const at=visit.works.find(work=>work.id===id).picture.work_lies_at;return box.top+box.height*(at[1]+at[3]);};
+  assert.ok(Math.abs(foot(both.left,'bull-seal')-foot(both.right,'blake-fruit-tree'))<1.5,'the works, not their photographs, stand on one line');
+  assert.match(await evaluate(`document.querySelector('#encounter-url').value`),/[?&]view=scale(?:&|#)/);
+  const bar=await evaluate(`({hidden:document.querySelector('#encounter-bar').hidden,text:document.querySelector('#encounter-bar b').textContent,width:document.querySelector('#encounter-bar span').getBoundingClientRect().width})`);
+  assert.equal(bar.hidden,false);assert.ok(Math.abs(bar.width/parseFloat(bar.text)-seal.high/3.2)<seal.high/3.2*.03,`the bar is ${bar.text} at the same scale`);
+  await choose('left','water');await imagesLoaded();
+  both=await drawn();const seurat=size(both.left,'water');blake=size(both.right,'blake-fruit-tree');
+  assert.ok(Math.abs(seurat.wide/blake.wide-308.1/7.5)<1.5,`the Seurat is ${seurat.wide/blake.wide} times as wide`);
+  await click('#encounter-for-ai');
+  await until(()=>evaluate('__clipboard.writes.length===1'),'the words for an AI are copied');
+  const words=await evaluate(`__clipboard.writes.at(-1)`);
+  assert.ok(words.includes('https://artbitrage.io/api/visit/together?works=water,blake-fruit-tree')&&words.includes('Georges Seurat')&&words.includes('Thenot Under Fruit Tree'),'the words for an AI name both works and where to read them');
+  await evaluate('__clipboard.writes.length=0;__clipboard.attempts=0');
+  await click('#encounter-beside');
+  assert.equal(await evaluate(`document.querySelector('#encounter-bar').hidden`),true);
+  assert.equal(await evaluate(`document.querySelector('#encounter-dialog figure img').style.width`),'','the pictures take their usual size again');
   for(const side of ['left','right']){
     const other=side==='left'?'right':'left';
     for(const work of works){
@@ -239,7 +263,7 @@ await withBrowser('visit-encounters',async b=>{
     assert.equal(await evaluate(`document.querySelector('#encounter-dialog').open`),false,`${query}: invalid shared state is ignored`);
     assert.equal(await evaluate('__injected'),0);
     assert.equal(await evaluate('__audio.plays'),0);
-    assert.equal(await evaluate(`document.querySelectorAll('.gallery-room').length`),5);
+    assert.equal(await evaluate(`document.querySelectorAll('.gallery-room').length`),6);
   }
 
   for(const width of [320,390,768,1440]){
@@ -284,8 +308,8 @@ await withBrowser('visit-encounters',async b=>{
   await load({html,path:'/visit.html',route});
   await viewport(320,900,true);
   assert.equal(await evaluate(`document.querySelector('#encounter-dialog').open`),false);
-  assert.equal(await evaluate(`document.querySelectorAll('.echo-card').length`),3);
-  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .artwork-view').length`),15);
+  assert.equal(await evaluate(`document.querySelectorAll('.echo-card').length`),4);
+  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .artwork-view').length`),18);
   assert.ok(await evaluate(`Array.from(document.querySelectorAll('.echo-open')).every(button=>button.hidden)`),'enhanced actions are hidden without JavaScript');
   await click(entrance);
   await until(()=>evaluate(`location.hash==='#between-works'`),'the static invitation remains a working anchor');
@@ -303,5 +327,5 @@ await withBrowser('visit-encounters',async b=>{
   const fallback=cards[2].pair[1];
   await click(`.echo-card[data-pair="${cards[2].pair.join(',')}"] .echo-pictures figure:last-child a`);
   await until(()=>evaluate(`location.pathname===${JSON.stringify('/'+byId.get(fallback).image)} && document.querySelector('img')?.naturalWidth>0`),'the static comparison opens a full artwork image without JavaScript');
-  console.log('encounter browser passed: all fifteen works on either side, curated/custom prompts, duplicate protection, layer keyboard controls, exact share state + malformed input, mocked clipboard fallback, focus return, music continuity, responsive layouts, and static no-JavaScript pairings');
+  console.log('encounter browser passed: all eighteen works on either side, curated/custom prompts, duplicate protection, layer keyboard controls, exact share state + malformed input, mocked clipboard fallback, focus return, music continuity, responsive layouts, and static no-JavaScript pairings');
 });

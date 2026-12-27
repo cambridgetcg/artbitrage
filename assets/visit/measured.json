@@ -1,0 +1,1007 @@
+{
+ "water": {
+  "colours": [
+   {
+    "colour": "grey",
+    "percent": 23,
+    "hex": "#76797c"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 20,
+    "hex": "#4a4f4f"
+   },
+   {
+    "colour": "greyish green",
+    "percent": 18,
+    "hex": "#586959"
+   },
+   {
+    "colour": "yellow-green",
+    "percent": 13,
+    "hex": "#929063"
+   },
+   {
+    "colour": "greyish violet",
+    "percent": 8,
+    "hex": "#6d5e6a"
+   },
+   {
+    "colour": "light brown",
+    "percent": 7,
+    "hex": "#8d7e68"
+   },
+   {
+    "colour": "tan",
+    "percent": 5,
+    "hex": "#aca080"
+   }
+  ],
+  "looks": [
+   {
+    "width": 1100,
+    "height": 728,
+    "covers_cm": [
+     24.7,
+     16.6
+    ]
+   },
+   {
+    "width": 1100,
+    "height": 926,
+    "covers_cm": [
+     17.0,
+     14.5
+    ]
+   },
+   {
+    "width": 1100,
+    "height": 679,
+    "covers_cm": [
+     23.2,
+     14.5
+    ]
+   }
+  ]
+ },
+ "monet-water-lilies": {
+  "colours": [
+   {
+    "colour": "blue",
+    "percent": 67,
+    "hex": "#517287"
+   },
+   {
+    "colour": "blue-green",
+    "percent": 10,
+    "hex": "#406e6b"
+   },
+   {
+    "colour": "green",
+    "percent": 6,
+    "hex": "#567f5f"
+   },
+   {
+    "colour": "grey",
+    "percent": 5,
+    "hex": "#7d8884"
+   },
+   {
+    "colour": "dark blue",
+    "percent": 4,
+    "hex": "#2d5169"
+   },
+   {
+    "colour": "dark blue-green",
+    "percent": 4,
+    "hex": "#245253"
+   }
+  ],
+  "looks": [
+   {
+    "width": 328,
+    "height": 288,
+    "covers_cm": [
+     10.3,
+     9.0
+    ]
+   },
+   {
+    "width": 417,
+    "height": 374,
+    "covers_cm": [
+     13.1,
+     11.7
+    ]
+   },
+   {
+    "width": 388,
+    "height": 249,
+    "covers_cm": [
+     12.2,
+     8.1
+    ]
+   }
+  ]
+ },
+ "hokusai-great-wave": {
+  "colours": [
+   {
+    "colour": "cream",
+    "percent": 39,
+    "hex": "#dac9ac"
+   },
+   {
+    "colour": "tan",
+    "percent": 23,
+    "hex": "#c2b196"
+   },
+   {
+    "colour": "dark blue",
+    "percent": 14,
+    "hex": "#243954"
+   },
+   {
+    "colour": "grey",
+    "percent": 7,
+    "hex": "#858b89"
+   },
+   {
+    "colour": "pale grey",
+    "percent": 5,
+    "hex": "#afb9b2"
+   }
+  ],
+  "looks": [
+   {
+    "width": 320,
+    "height": 220,
+    "covers_cm": [
+     14.6,
+     10.0
+    ]
+   },
+   {
+    "width": 321,
+    "height": 219,
+    "covers_cm": [
+     14.6,
+     10.0
+    ]
+   },
+   {
+    "width": 295,
+    "height": 185,
+    "covers_cm": [
+     13.5,
+     8.4
+    ]
+   }
+  ]
+ },
+ "dusk": {
+  "colours": [
+   {
+    "colour": "dark brown",
+    "percent": 33,
+    "hex": "#3f2713"
+   },
+   {
+    "colour": "brown",
+    "percent": 27,
+    "hex": "#70562f"
+   },
+   {
+    "colour": "near black",
+    "percent": 27,
+    "hex": "#2b1112"
+   },
+   {
+    "colour": "light brown",
+    "percent": 10,
+    "hex": "#866f48"
+   }
+  ],
+  "looks": [
+   {
+    "width": 375,
+    "height": 375,
+    "covers_cm": [
+     9.6,
+     9.6
+    ]
+   },
+   {
+    "width": 301,
+    "height": 435,
+    "covers_cm": [
+     7.7,
+     11.1
+    ]
+   },
+   {
+    "width": 275,
+    "height": 240,
+    "covers_cm": [
+     7.0,
+     6.1
+    ]
+   }
+  ]
+ },
+ "whistler-nocturne": {
+  "colours": [
+   {
+    "colour": "grey",
+    "percent": 56,
+    "hex": "#62665b"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 43,
+    "hex": "#515449"
+   }
+  ],
+  "looks": [
+   {
+    "width": 482,
+    "height": 399,
+    "covers_cm": [
+     6.2,
+     5.1
+    ]
+   },
+   {
+    "width": 993,
+    "height": 601,
+    "covers_cm": [
+     12.7,
+     7.6
+    ]
+   },
+   {
+    "width": 442,
+    "height": 655,
+    "covers_cm": [
+     5.6,
+     8.4
+    ]
+   }
+  ]
+ },
+ "redon-flower-clouds": {
+  "colours": [
+   {
+    "colour": "light brown",
+    "percent": 25,
+    "hex": "#8b725f"
+   },
+   {
+    "colour": "grey",
+    "percent": 23,
+    "hex": "#796d6d"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 16,
+    "hex": "#423e43"
+   },
+   {
+    "colour": "brown",
+    "percent": 15,
+    "hex": "#735948"
+   },
+   {
+    "colour": "reddish brown",
+    "percent": 10,
+    "hex": "#906254"
+   }
+  ],
+  "looks": [
+   {
+    "width": 1100,
+    "height": 816,
+    "covers_cm": [
+     9.2,
+     6.7
+    ]
+   },
+   {
+    "width": 1029,
+    "height": 680,
+    "covers_cm": [
+     7.6,
+     4.9
+    ]
+   },
+   {
+    "width": 809,
+    "height": 617,
+    "covers_cm": [
+     5.9,
+     4.5
+    ]
+   }
+  ]
+ },
+ "form": {
+  "colours": [
+   {
+    "colour": "pale grey",
+    "percent": 34,
+    "hex": "#d6cdc2"
+   },
+   {
+    "colour": "tan",
+    "percent": 34,
+    "hex": "#a99f94"
+   },
+   {
+    "colour": "light brown",
+    "percent": 24,
+    "hex": "#8e8275"
+   },
+   {
+    "colour": "white",
+    "percent": 7,
+    "hex": "#eae6dd"
+   }
+  ],
+  "looks": [
+   {
+    "width": 299,
+    "height": 186,
+    "covers_cm": [
+     13.9,
+     8.6
+    ]
+   },
+   {
+    "width": 304,
+    "height": 239,
+    "covers_cm": [
+     14.1,
+     11.1
+    ]
+   },
+   {
+    "width": 303,
+    "height": 186,
+    "covers_cm": [
+     14.1,
+     8.6
+    ]
+   }
+  ]
+ },
+ "cycladic-figure": {
+  "colours": [
+   {
+    "colour": "cream",
+    "percent": 39,
+    "hex": "#e1caae"
+   },
+   {
+    "colour": "tan",
+    "percent": 36,
+    "hex": "#bea587"
+   },
+   {
+    "colour": "light brown",
+    "percent": 15,
+    "hex": "#957c5e"
+   },
+   {
+    "colour": "grey",
+    "percent": 7,
+    "hex": "#9b9792"
+   }
+  ],
+  "looks": [
+   {
+    "width": 295,
+    "height": 253,
+    "covers_cm": [
+     13.9,
+     11.9
+    ]
+   },
+   {
+    "width": 295,
+    "height": 189,
+    "covers_cm": [
+     13.9,
+     8.9
+    ]
+   },
+   {
+    "width": 295,
+    "height": 305,
+    "covers_cm": [
+     13.9,
+     14.4
+    ]
+   }
+  ]
+ },
+ "roman-glass-bowl": {
+  "colours": [
+   {
+    "colour": "tan",
+    "percent": 37,
+    "hex": "#b2a88d"
+   },
+   {
+    "colour": "pale grey",
+    "percent": 23,
+    "hex": "#c3bfb3"
+   },
+   {
+    "colour": "light brown",
+    "percent": 12,
+    "hex": "#8f7d5c"
+   },
+   {
+    "colour": "brown",
+    "percent": 10,
+    "hex": "#6b5232"
+   },
+   {
+    "colour": "dark brown",
+    "percent": 7,
+    "hex": "#4f2f1a"
+   },
+   {
+    "colour": "yellow-green",
+    "percent": 5,
+    "hex": "#9a9677"
+   }
+  ],
+  "looks": [
+   {
+    "width": 295,
+    "height": 178,
+    "covers_cm": [
+     5.9,
+     3.6
+    ]
+   },
+   {
+    "width": 295,
+    "height": 175,
+    "covers_cm": [
+     5.9,
+     3.5
+    ]
+   },
+   {
+    "width": 307,
+    "height": 184,
+    "covers_cm": [
+     6.2,
+     3.7
+    ]
+   }
+  ]
+ },
+ "poems": {
+  "colours": [
+   {
+    "colour": "tan",
+    "percent": 43,
+    "hex": "#bc9c70"
+   },
+   {
+    "colour": "light brown",
+    "percent": 22,
+    "hex": "#a07c52"
+   },
+   {
+    "colour": "orange",
+    "percent": 13,
+    "hex": "#c48147"
+   },
+   {
+    "colour": "brown",
+    "percent": 8,
+    "hex": "#6f5940"
+   },
+   {
+    "colour": "gold",
+    "percent": 4,
+    "hex": "#c9924e"
+   }
+  ],
+  "looks": [
+   {
+    "width": 219,
+    "height": 249,
+    "covers_cm": [
+     21.6,
+     24.3
+    ]
+   },
+   {
+    "width": 293,
+    "height": 293,
+    "covers_cm": [
+     28.8,
+     28.5
+    ]
+   },
+   {
+    "width": 293,
+    "height": 380,
+    "covers_cm": [
+     28.8,
+     37.1
+    ]
+   }
+  ]
+ },
+ "blake-fruit-tree": {
+  "colours": [
+   {
+    "colour": "near black",
+    "percent": 62,
+    "hex": "#1a1a17"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 23,
+    "hex": "#36352f"
+   },
+   {
+    "colour": "brown",
+    "percent": 4,
+    "hex": "#5d5747"
+   },
+   {
+    "colour": "grey",
+    "percent": 4,
+    "hex": "#747169"
+   },
+   {
+    "colour": "light brown",
+    "percent": 4,
+    "hex": "#837d6d"
+   }
+  ],
+  "looks": [
+   {
+    "width": 304,
+    "height": 184,
+    "covers_cm": [
+     3.7,
+     2.2
+    ]
+   },
+   {
+    "width": 295,
+    "height": 180,
+    "covers_cm": [
+     3.6,
+     2.2
+    ]
+   },
+   {
+    "width": 321,
+    "height": 194,
+    "covers_cm": [
+     3.9,
+     2.4
+    ]
+   }
+  ]
+ },
+ "hiroshige-plum-garden": {
+  "colours": [
+   {
+    "colour": "dark grey",
+    "percent": 21,
+    "hex": "#4c4a44"
+   },
+   {
+    "colour": "cream",
+    "percent": 20,
+    "hex": "#e9cfb0"
+   },
+   {
+    "colour": "pink",
+    "percent": 19,
+    "hex": "#ea9b7b"
+   },
+   {
+    "colour": "green",
+    "percent": 14,
+    "hex": "#5b836f"
+   },
+   {
+    "colour": "grey",
+    "percent": 11,
+    "hex": "#63584d"
+   },
+   {
+    "colour": "light brown",
+    "percent": 5,
+    "hex": "#937b65"
+   },
+   {
+    "colour": "tan",
+    "percent": 5,
+    "hex": "#b5a388"
+   }
+  ],
+  "looks": [
+   {
+    "width": 303,
+    "height": 273,
+    "covers_cm": [
+     9.1,
+     8.2
+    ]
+   },
+   {
+    "width": 295,
+    "height": 223,
+    "covers_cm": [
+     8.8,
+     6.7
+    ]
+   },
+   {
+    "width": 295,
+    "height": 248,
+    "covers_cm": [
+     8.8,
+     7.4
+    ]
+   }
+  ]
+ },
+ "colour": {
+  "colours": [
+   {
+    "colour": "tan",
+    "percent": 22,
+    "hex": "#b49f80"
+   },
+   {
+    "colour": "grey",
+    "percent": 16,
+    "hex": "#838d8c"
+   },
+   {
+    "colour": "light brown",
+    "percent": 11,
+    "hex": "#967d65"
+   },
+   {
+    "colour": "reddish brown",
+    "percent": 7,
+    "hex": "#9c5f52"
+   },
+   {
+    "colour": "brown",
+    "percent": 6,
+    "hex": "#685141"
+   },
+   {
+    "colour": "dark blue",
+    "percent": 6,
+    "hex": "#334974"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 6,
+    "hex": "#404246"
+   }
+  ],
+  "looks": [
+   {
+    "width": 392,
+    "height": 363,
+    "covers_cm": [
+     14.4,
+     13.4
+    ]
+   },
+   {
+    "width": 513,
+    "height": 394,
+    "covers_cm": [
+     18.9,
+     14.5
+    ]
+   },
+   {
+    "width": 301,
+    "height": 303,
+    "covers_cm": [
+     11.1,
+     11.1
+    ]
+   }
+  ]
+ },
+ "morisot-garden": {
+  "colours": [
+   {
+    "colour": "greyish green",
+    "percent": 18,
+    "hex": "#6c7e72"
+   },
+   {
+    "colour": "green",
+    "percent": 14,
+    "hex": "#5b6e53"
+   },
+   {
+    "colour": "yellow-green",
+    "percent": 14,
+    "hex": "#83815e"
+   },
+   {
+    "colour": "dark greyish blue",
+    "percent": 10,
+    "hex": "#294453"
+   },
+   {
+    "colour": "dark greyish blue-green",
+    "percent": 10,
+    "hex": "#2b443d"
+   },
+   {
+    "colour": "dark green",
+    "percent": 9,
+    "hex": "#374d36"
+   },
+   {
+    "colour": "greyish yellow-green",
+    "percent": 9,
+    "hex": "#868b7f"
+   }
+  ],
+  "looks": [
+   {
+    "width": 233,
+    "height": 256,
+    "covers_cm": [
+     13.0,
+     14.3
+    ]
+   },
+   {
+    "width": 300,
+    "height": 312,
+    "covers_cm": [
+     16.7,
+     17.4
+    ]
+   },
+   {
+    "width": 267,
+    "height": 268,
+    "covers_cm": [
+     14.9,
+     14.9
+    ]
+   }
+  ]
+ },
+ "marc-bewitched-mill": {
+  "colours": [
+   {
+    "colour": "pale grey",
+    "percent": 20,
+    "hex": "#cbd0d1"
+   },
+   {
+    "colour": "grey",
+    "percent": 10,
+    "hex": "#818f91"
+   },
+   {
+    "colour": "blue",
+    "percent": 9,
+    "hex": "#5282a2"
+   },
+   {
+    "colour": "blue-green",
+    "percent": 9,
+    "hex": "#257e7a"
+   },
+   {
+    "colour": "dark grey",
+    "percent": 8,
+    "hex": "#30383a"
+   },
+   {
+    "colour": "red",
+    "percent": 7,
+    "hex": "#be473e"
+   },
+   {
+    "colour": "dark blue",
+    "percent": 6,
+    "hex": "#214870"
+   }
+  ],
+  "looks": [
+   {
+    "width": 662,
+    "height": 688,
+    "covers_cm": [
+     14.5,
+     15.0
+    ]
+   },
+   {
+    "width": 662,
+    "height": 599,
+    "covers_cm": [
+     14.5,
+     13.1
+    ]
+   },
+   {
+    "width": 497,
+    "height": 479,
+    "covers_cm": [
+     10.8,
+     10.5
+    ]
+   }
+  ]
+ },
+ "bull-seal": {
+  "colours": [
+   {
+    "colour": "tan",
+    "percent": 47,
+    "hex": "#b0a78e"
+   },
+   {
+    "colour": "cream",
+    "percent": 24,
+    "hex": "#cac5b1"
+   },
+   {
+    "colour": "light brown",
+    "percent": 19,
+    "hex": "#897e66"
+   },
+   {
+    "colour": "brown",
+    "percent": 7,
+    "hex": "#655c47"
+   }
+  ],
+  "looks": [
+   {
+    "width": 396,
+    "height": 393,
+    "covers_cm": [
+     0.7,
+     0.7
+    ]
+   },
+   {
+    "width": 1095,
+    "height": 589,
+    "covers_cm": [
+     2.0,
+     1.1
+    ]
+   },
+   {
+    "width": 210,
+    "height": 262,
+    "covers_cm": [
+     0.4,
+     0.5
+    ]
+   }
+  ]
+ },
+ "oracle-bone": {
+  "colours": [
+   {
+    "colour": "light brown",
+    "percent": 72,
+    "hex": "#997c5f"
+   },
+   {
+    "colour": "tan",
+    "percent": 21,
+    "hex": "#b39473"
+   },
+   {
+    "colour": "brown",
+    "percent": 7,
+    "hex": "#755f4a"
+   }
+  ],
+  "looks": [
+   {
+    "width": 351,
+    "height": 396,
+    "covers_cm": [
+     0.8,
+     0.8
+    ]
+   },
+   {
+    "width": 270,
+    "height": 330,
+    "covers_cm": [
+     0.6,
+     0.7
+    ]
+   },
+   {
+    "width": 298,
+    "height": 374,
+    "covers_cm": [
+     0.6,
+     0.8
+    ]
+   }
+  ]
+ },
+ "barley-tablet": {
+  "colours": [
+   {
+    "colour": "tan",
+    "percent": 41,
+    "hex": "#bfa286"
+   },
+   {
+    "colour": "light brown",
+    "percent": 26,
+    "hex": "#977963"
+   },
+   {
+    "colour": "brown",
+    "percent": 14,
+    "hex": "#715644"
+   },
+   {
+    "colour": "cream",
+    "percent": 14,
+    "hex": "#dec5ac"
+   },
+   {
+    "colour": "dark brown",
+    "percent": 4,
+    "hex": "#443125"
+   }
+  ],
+  "looks": [
+   {
+    "width": 393,
+    "height": 330,
+    "covers_cm": [
+     1.4,
+     1.2
+    ]
+   },
+   {
+    "width": 305,
+    "height": 369,
+    "covers_cm": [
+     1.1,
+     1.3
+    ]
+   },
+   {
+    "width": 306,
+    "height": 271,
+    "covers_cm": [
+     1.1,
+     1.0
+    ]
+   }
+  ]
+ }
+}

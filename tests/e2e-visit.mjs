@@ -1,6 +1,9 @@
 // A visit is usable as a document; movement, viewers, and sound add optional layers.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { withBrowser, until } from './helpers/browser.mjs';
 
@@ -13,32 +16,35 @@ const rooms = [
   { id: 'form', name: 'A quiet form', image: 'assets/welcome/moon-jar.jpg', source: '158472', title: 'Moon Jar', maker: 'Korea · Joseon dynasty' },
   { id: 'poems', name: 'Among poems', image: 'assets/welcome/maples.jpg', source: '127644', title: 'Autumn Maples with Poem Slips', maker: 'Tosa Mitsuoki · c. 1675' },
   { id: 'colour', name: 'Colour in motion', image: 'assets/guide/kandinsky.jpg', source: '8991', title: 'Improvisation No. 30 (Cannons)', maker: 'Vasily Kandinsky · 1913' },
+  { id: 'signs', name: 'Before reading', lead: 'bull-seal' }, // its first work is in the credits like the companions
 ];
+const RECORDS = { 'Art Institute of Chicago': /^https:\/\/www\.artic\.edu\/artworks\/\d+$/, 'Cleveland Museum of Art': /^https:\/\/www\.clevelandart\.org\/art\/[\d.]+$/, 'The Metropolitan Museum of Art': /^https:\/\/www\.metmuseum\.org\/art\/collection\/search\/\d+$/ };
 const credits = JSON.parse(readFileSync(new URL('assets/visit/credits.json', root), 'utf8'));
-assert.equal(credits.length, 10, 'ten companion works have recorded credits');
+assert.equal(credits.length, 13, 'the companion works and the room of signs have recorded credits');
 for (const credit of credits) {
   assert.ok(rooms.some(room => room.id === credit.room), `${credit.id} belongs to an existing room`);
   assert.match(credit.file, /^[a-z0-9-]+\.jpg$/);
-  assert.equal(credit.url, `https://www.artic.edu/artworks/${credit.museum_id}`);
+  assert.match(credit.url, RECORDS[credit.source_name], `${credit.id} links to its own museum's record`);
   assert.equal(credit.license, 'CC0');
   assert.equal(credit.is_public_domain, true);
   assert.ok(credit.display_title && credit.artist && credit.date && credit.alt && credit.width > 0 && credit.height > 0, `${credit.id} has complete display metadata`);
 }
 for (const room of rooms) {
   const companions = credits.filter(credit => credit.room === room.id);
-  assert.equal(companions.length, 2, `${room.id} has two companions`);
-  room.works = [{ ...room, room: room.id }, ...companions.map(credit => ({
+  assert.equal(companions.length, room.lead ? 3 : 2, `${room.id} has two companions`);
+  if (room.lead) assert.equal(companions[0].id, room.lead);
+  room.works = [...(room.lead ? [] : [{ ...room, room: room.id, source: `https://www.artic.edu/artworks/${room.source}` }]), ...companions.map(credit => ({
     id: credit.id, room: credit.room, image: `assets/visit/${credit.file}`,
     title: credit.display_title, maker: `${credit.artist} · ${credit.date}`,
-    source: String(credit.museum_id), alt: credit.alt, width: credit.width, height: credit.height,
+    source: credit.url, alt: credit.alt, width: credit.width, height: credit.height,
   }))];
 }
 const works = rooms.flatMap(room => room.works);
-assert.equal(new Set(works.map(work => work.id)).size, 15, 'all artwork identifiers are unique');
+assert.equal(new Set(works.map(work => work.id)).size, 18, 'all artwork identifiers are unique');
 for (const file of ['visit.html', 'visit.css', 'visit.js', 'assets/visit/credits.json', ...works.map(work => work.image)]) {
   assert.deepEqual(readFileSync(new URL(file, root)), readFileSync(new URL(`dist/${file}`, root)), `${file} deploy mirror`);
 }
-assert.equal((html.match(/class="gallery-room\b/g) || []).length, 5);
+assert.equal((html.match(/class="gallery-room\b/g) || []).length, 6);
 for (const room of rooms) {
   assert.ok(html.includes(`id="${room.id}"`), `${room.id} is a real section`);
   assert.ok(html.includes(`href="#${room.id}-companions"`), `${room.id} leads to its companions`);
@@ -46,26 +52,46 @@ for (const room of rooms) {
 for (const work of works) {
   assert.ok(html.includes(`data-art="${work.id}"`), `${work.id} has an opener`);
   assert.ok(html.includes(`src="${work.image}"`), `${work.id} has local art`);
-  assert.ok(html.includes(`href="https://www.artic.edu/artworks/${work.source}"`), `${work.id} retains its museum source`);
+  assert.ok(html.includes(`href="${work.source}"`), `${work.id} retains its museum source`);
   assert.ok(html.includes(`href="${work.image}"`), `${work.id} offers a direct-image fallback`);
 }
 assert.match(html, /Art helps us feel, understand, and connect/);
-assert.equal((html.match(/class="room-companions"/g) || []).length, 5);
-assert.equal((html.match(/class="exhibit companion-exhibit"/g) || []).length, 10);
-assert.equal((html.match(/<details class="museum-note">/g) || []).length, 15);
-assert.equal((html.match(/class="museum-source"/g) || []).length, 15);
+assert.equal((html.match(/class="room-companions"/g) || []).length, 6);
+assert.equal((html.match(/class="exhibit companion-exhibit"/g) || []).length, 12);
+assert.equal((html.match(/<details class="museum-note">/g) || []).length, 18);
+assert.equal((html.match(/class="museum-source"/g) || []).length, 18);
 assert.doesNotMatch(html, /<audio[^>]*autoplay|<video[^>]*autoplay/i);
 assert.equal((html.match(/<audio\b/g) || []).length, 1, 'one shared soundtrack player');
 assert.match(html, /<audio\b[^>]*id="gallery-soundtrack"/);
 assert.match(html, /src="assets\/audio\/rooms-of-light\.mp3"/);
+// Three places to move close to under every work: the page, the visit in words and the pictures say the same.
+execFileSync('python3', [fileURLToPath(new URL('tools/build-visit.py', root)), '--check']);
+const visit = JSON.parse(readFileSync(new URL('data/visit.json', root), 'utf8'));
+const inWords = readFileSync(new URL('visit.md', root), 'utf8');
+const cuts = new Map(JSON.parse(readFileSync(new URL('assets/visit/looks/credits.json', root), 'utf8')).map(cut => [cut.file, cut]));
+assert.deepEqual(visit.rooms.map(room => room.id), rooms.map(room => room.id));
+assert.deepEqual(visit.works.map(work => work.id), works.map(work => work.id), 'the visit in words hangs the same works in the same order');
+for (const work of visit.works) {
+  assert.equal(work.seen.places.length, 3, `${work.id} has three places`);
+  assert.ok(work.recorded.size && work.picture.work_is_about_cm_wide_as_shown > 0 && work.measured.colours.length > 1, `${work.id} has a size and measured colours`);
+  for (const [n, place] of work.seen.places.entries()) {
+    const file = `${work.id}-${n + 1}.jpg`, [x, y, w, h] = place.at;
+    assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1.0005 && y + h <= 1.0005, `${file} lies inside the picture`);
+    assert.deepEqual(cuts.get(file).box, place.at, `${file} was cut where the words say`);
+    const bytes = readFileSync(new URL(`assets/visit/looks/${file}`, root));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), cuts.get(file).sha256, `${file} is the recorded cut`);
+    assert.deepEqual(bytes, readFileSync(new URL(`dist/assets/visit/looks/${file}`, root)), `${file} deploy mirror`);
+    assert.ok(inWords.includes(place.words) && html.includes(`assets/visit/looks/${file}`), `${file} is on the page and in words`);
+  }
+}
 new Script(script);
 assert.doesNotMatch(script, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b/);
 assert.doesNotMatch(script, /\bnew\s+(?:window\.)?(?:AudioContext|webkitAudioContext)\b|\bcreateOscillator\s*\(/, 'the local soundtrack replaces realtime synthesis');
 assert.ok(process.argv.slice(2).every(arg => arg === '--browser'));
-console.log('visit static checks passed: five rooms, fifteen works and museum notes, ten companion credits, local images, direct-image fallbacks, deploy mirrors');
+console.log('visit static checks passed: six rooms, eighteen works and museum notes, fifty-four close views that match their words, recorded credits, local images, direct-image fallbacks, deploy mirrors');
 if (!process.argv.includes('--browser')) process.exit(0);
 
-const fixtures = new Set(['visit.css', 'visit.js', 'breathing.css', 'breathing.js', ...works.map(work => work.image)]);
+const fixtures = new Set(['visit.css', 'visit.js', 'breathing.css', 'breathing.js', ...works.map(work => work.image), ...[...cuts.keys()].map(file => `assets/visit/looks/${file}`)]);
 const route = url => {
   const path = url.pathname.slice(1);
   if (!fixtures.has(path)) return null;
@@ -150,7 +176,7 @@ await withBrowser('visit', async b => {
       nextDisabled:document.querySelector('#viewer-next').disabled
     })`), {
       open:true, title:work.title, maker:work.maker, image:`/${work.image}`,
-      source:`https://www.artic.edu/artworks/${work.source}`,
+      source:work.source,
       position:`${room.name} · ${index + 1} of 3`, previousDisabled:index === 0, nextDisabled:index === 2,
     }, `${work.id}: viewer metadata, room position, and bounds`);
     assert.equal(await evaluate(`document.querySelector('#viewer-image').alt === document.querySelector(${JSON.stringify(openerFor(work) + ' img')}).alt`), true, `${work.id}: viewer retains image description`);
@@ -211,20 +237,20 @@ await withBrowser('visit', async b => {
   await driftState(false);
   await evaluate('__setHidden(false)');
   await driftState(false);
-  await navigate('colour');
+  await navigate('signs');
   await click('#drift-toggle');
   await active('water');
   await driftState(true);
   await click('#drift-toggle');
-  await navigate('poems');
+  await navigate('colour');
   await click('#drift-toggle');
   await evaluate('__fireDrift()');
-  await active('colour');
+  await active('signs');
   await evaluate('__fireDrift()');
   await driftState(false);
   assert.match(await evaluate(`document.querySelector('#drift-status').textContent`), /last room/);
 
-  // Normal anchors and the room-map dialog lead to the same five real rooms.
+  // Normal anchors and the room-map dialog lead to the same six real rooms.
   await media([{ name:'prefers-reduced-motion', value:'reduce' }]);
   assert.equal(await evaluate('document.body.dataset.motion'), 'off');
   assert.equal(await evaluate(`document.querySelector('#motion-toggle').disabled && document.querySelector('#drift-toggle').disabled`), true);
@@ -249,17 +275,17 @@ await withBrowser('visit', async b => {
 
   for (const [index, room] of rooms.entries()) {
     await navigate(room.id);
-    assert.equal(await evaluate(`document.querySelector('#room-count').textContent`), `${String(index + 1).padStart(2, '0')} / 05`);
+    assert.equal(await evaluate(`document.querySelector('#room-count').textContent`), `${String(index + 1).padStart(2, '0')} / 06`);
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#${room.id} .artwork-view'),link=>link.dataset.art)`), room.works.map(work => work.id), `${room.id}: original then two companions`);
     assert.equal(await evaluate(`document.querySelectorAll('#${room.id} > .room-inner > .room-companions > .companion-grid > .companion-exhibit').length`), 2);
-    assert.equal(await evaluate(`document.querySelector('#${room.id} .companions-footer a').getAttribute('href')`), index < 4 ? `#${rooms[index + 1].id}` : '#between-works');
+    assert.equal(await evaluate(`document.querySelector('#${room.id} .companions-footer a').getAttribute('href')`), index < rooms.length - 1 ? `#${rooms[index + 1].id}` : '#between-works');
     for (const [workIndex, work] of room.works.entries()) {
       const exhibit = exhibitFor(work), opener = openerFor(work), note = `${exhibit} .museum-note`;
       await reveal(opener);
       await imageLoaded(`${opener} img`);
       await click(`${note} summary`);
       assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note)}).open`), true);
-      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note + ' .museum-source')}).getAttribute('href')`), `https://www.artic.edu/artworks/${work.source}`);
+      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note + ' .museum-source')}).getAttribute('href')`), work.source);
       assert.ok(await evaluate(`document.querySelector(${JSON.stringify(note + ' .note-body')}).innerText.length > 100`), `${work.id}: museum note is available`);
       if (work.alt) {
         assert.deepEqual(await evaluate(`(() => {const image=document.querySelector(${JSON.stringify(opener + ' img')});return {alt:image.alt,width:image.naturalWidth,height:image.naturalHeight};})()`), {alt:work.alt,width:work.width,height:work.height}, `${work.id}: credited image and dimensions`);
@@ -303,6 +329,44 @@ await withBrowser('visit', async b => {
     }
     if (room.id === 'water' || room.id === 'poems') await shot(`desktop-${room.id}-companions`, `#${room.id}-companions`);
   }
+  // Come closer: the same three places from the list and from inside the viewer, with the place marked on the whole.
+  const seal = works.find(work => work.id === 'bull-seal');
+  await navigate('signs');
+  await click(`${exhibitFor(seal)} .closer summary`);
+  const second = `${exhibitFor(seal)} .looks li:nth-child(2) a`;
+  await reveal(second);
+  await click(second);
+  const look = () => evaluate(`({image:new URL(document.querySelector('#viewer-image').src).pathname,words:document.querySelector('#viewer-words').textContent,marked:!document.querySelector('#viewer-closer').hidden,pressed:[...document.querySelectorAll('#viewer-looks button')].map(button=>button.getAttribute('aria-pressed')),left:document.querySelector('#viewer-locator span').style.left})`);
+  const place = visit.works.find(work => work.id === 'bull-seal').seen.places;
+  let seen = await look();
+  assert.equal(seen.image, '/assets/visit/looks/bull-seal-2.jpg');
+  assert.ok(seen.words.startsWith(place[1].words) && /\u00a0cm across\./.test(seen.words), 'the words and the true size come with the close view');
+  assert.deepEqual([seen.marked, seen.pressed, seen.left], [true, ['false', 'false', 'true', 'false'], `${(place[1].at[0] + place[1].at[2] / 2) * 100}%`]);
+  await shot('desktop-close-view');
+  await click('#viewer-looks button:first-child');
+  seen = await look();
+  assert.deepEqual([seen.image, seen.words, seen.marked], ['/assets/visit/bull-seal.jpg', '', false], 'and back to the whole');
+  await click('#viewer-looks button:nth-child(4)');
+  await evaluate(`document.querySelector('#viewer-looks button:nth-child(4)').focus()`);
+  await keypress('ArrowRight', 39);
+  assert.equal(await evaluate(`document.activeElement.matches('#viewer-looks button:first-child')`), true, 'the keyboard stays in the viewer when the places change');
+  await keypress('ArrowLeft', 37);
+  await keypress('ArrowRight', 39);
+  seen = await look();
+  assert.deepEqual([seen.image, seen.marked], ['/assets/visit/oracle-bone.jpg', false], 'the next work begins whole');
+  await closeDialog('art-viewer', second);
+  // The picture is what a close view is for: it keeps its room on small screens, and nothing lies over it.
+  for (const [width, height] of [[320, 568], [390, 664], [667, 375], [820, 1180], [1280, 800]]) {
+    await viewport(width, height);
+    await reveal(second);
+    await click(second);
+    await imageLoaded('#viewer-image');
+    const space = await evaluate(`(() => {const image=document.querySelector('#viewer-image').getBoundingClientRect(),map=document.querySelector('#viewer-locator').getBoundingClientRect(),dialog=document.querySelector('#art-viewer');return {high:image.height,over:map.top<image.bottom-1&&map.bottom>image.top+1&&map.left<image.right-1&&map.right>image.left+1,wide:dialog.scrollWidth-dialog.clientWidth};})()`);
+    assert.ok(space.high >= height * .4, `${width}×${height}: the close view is ${space.high}px high`);
+    assert.deepEqual([space.over, space.wide], [false, 0], `${width}×${height}: the map stands beside the picture, and nothing runs off`);
+    await closeDialog('art-viewer', second);
+  }
+  await viewport(1440, 1000);
   assert.equal(await evaluate('window.__audio.playCalls'), 0, 'navigation, notes, and viewers never start sound');
   assert.ok(!requests.some(request=>new URL(request.url).pathname.endsWith('.mp3')), 'the soundtrack is not requested before Play');
 
@@ -434,9 +498,9 @@ await withBrowser('visit', async b => {
 
   await send('Emulation.setScriptExecutionDisabled', { value:true });
   await load({ html, route });
-  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room').length`), 5);
-  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .museum-source').length`), 15);
-  assert.equal(await evaluate(`document.querySelectorAll('.companion-exhibit').length`), 10);
+  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room').length`), 6);
+  assert.equal(await evaluate(`document.querySelectorAll('.gallery-room .museum-source').length`), 18);
+  assert.equal(await evaluate(`document.querySelectorAll('.companion-exhibit').length`), 12);
   assert.ok(await evaluate(`Array.from(document.querySelectorAll('.gallery-room')).every(room=>getComputedStyle(room).display!=='none' && getComputedStyle(room).visibility!=='hidden')`));
   assert.equal(await evaluate(`document.querySelector('#sound-toggle').hidden`), true);
   assert.equal(await evaluate(`document.querySelector('#room-map-toggle').hidden`), true);
@@ -462,7 +526,7 @@ await withBrowser('visit', async b => {
       assert.equal(await evaluate(`document.querySelector(${JSON.stringify(exhibit + ' cite')}).textContent`), work.title);
       await click(`${note} summary`);
       assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note)}).open`), true);
-      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note + ' .museum-source')}).getAttribute('href')`), `https://www.artic.edu/artworks/${work.source}`);
+      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(note + ' .museum-source')}).getAttribute('href')`), work.source);
       await reveal(`${note} .museum-source`);
       await layout(`${work.id}: no-JavaScript note at 320px`);
     }
