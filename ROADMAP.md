@@ -110,6 +110,8 @@ but has never run.
 **Done when:** each loop either produces something that is kept or is retired,
 and the remaining schedules match what actually runs.
 
+**Status (27 December 2026): done, both removed.**
+
 ## 8. Settle the GitHub Pages mirror
 
 **Seen:** the README lists `https://cambridgetcg.github.io/artbitrage/` under
