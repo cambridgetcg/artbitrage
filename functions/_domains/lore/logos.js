@@ -59,7 +59,7 @@ export const OPERATIONS = {
     nen: "Ten",
     action: "focus — hold your aura close, sense the current state",
     api: "GET /api/stats",
-    art: "the engine senses the collection: 475+ pieces, 16 forms, 20 gaps",
+    art: "the engine senses the collection: 28,000 pieces, 16 forms, 33 gaps",
   },
   vision: {
     nen: "Gyo",
