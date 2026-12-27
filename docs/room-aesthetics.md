@@ -57,7 +57,8 @@ Prefer tools whose every step can be written down.
   3 November (storytold/artcraft#2589). When a generated texture is the
   right tool, the foyer's way still works: grok.com/imagine, words only,
   with the prompt, the original's hash and the processing written to
-  `assets/welcome/textures.json`.
+  `assets/welcome/textures.json` (now in git history:
+  `git show 8ae8e9624:assets/welcome/textures.json`).
 
 A dashed circle with a thick stroke is the quickest way to draw radial
 ticks in VectorCraft: one dash per tick, with the gap set to the
