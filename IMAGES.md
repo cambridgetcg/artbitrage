@@ -19,11 +19,11 @@ That's the whole pipeline.
 
 ## What still hotlinks (on purpose)
 
-- **index.html** keeps 15 images from the Met and Cleveland Museum CDNs —
-  both serve everyone without challenges, so no need to copy them.
-- **catalog/*.json + functions/api** still carry artic.edu IIIF URLs. That's
-  the art engine's living output (hermes regenerates it); freezing a snapshot
-  here would just drift. If artic.edu ever blocks browsers too, revisit.
+- **explore, dark-continent, greed-island, zeroone, rhymes and lamp** load
+  pictures from the Met and Cleveland, which serve everyone, so no need to copy
+  them.
+- **catalog/*.json** still carry artic.edu addresses. It is a list made in July
+  and October 2026. If artic.edu ever blocks browsers too, revisit.
 - Museum **credit links** (the "source" lines under artworks) always point at
   the museums. Those are attributions, not image loads.
 
