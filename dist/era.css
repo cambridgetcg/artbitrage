@@ -342,39 +342,6 @@ html { scroll-padding-top: calc(var(--visitor-nav-height) + 1rem); }
   padding-top: .75rem;
 }
 
-/* ── Audio player ────────────────────────────────────────────── */
-.era-audio {
-  background: var(--era-surface);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin: 2rem 0;
-}
-.era-audio-header {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1rem;
-}
-.era-audio-header .audio-icon { font-size: 1.4rem; }
-.era-audio-header .audio-title { font-weight: bold; }
-.era-audio-header .audio-sub { font-size: .82rem; color: color-mix(in srgb, var(--era-dim) 60%, var(--era-fg) 40%); }
-.era-audio-player {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.era-audio-player audio {
-  flex: 1;
-  height: 36px;
-}
-.era-audio-note {
-  font-size: .82rem;
-  color: color-mix(in srgb, var(--era-dim) 60%, var(--era-fg) 40%);
-  font-style: italic;
-  margin-top: .75rem;
-}
-
 /* ── Palette swatches ────────────────────────────────────────── */
 .palette-strip {
   display: flex;
