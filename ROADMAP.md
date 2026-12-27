@@ -97,6 +97,8 @@ are stored.
 searches the Met's `v1.1` endpoint (see item 11). The search cache and the
 archive filtering are still open.
 
+**Status (27 December 2026):** the cache is out of git.
+
 ## 7. Quiet the loops that only keep warm
 
 **Seen:** `heartbeat.yml` is scheduled every 15 minutes and every 2 hours, but
