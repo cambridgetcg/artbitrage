@@ -14,7 +14,7 @@
   section.className = 'era-section era-section-wide';
   section.innerHTML = '<div class="era-section-label">Real museum artworks</div>' +
     '<h2>Real art from the <em>' + era + '</em> era</h2>' +
-    '<p>Live from the Metropolitan Museum of Art open access collection. Click any piece to view at the museum.</p>' +
+    '<p>From the Metropolitan Museum of Art open access collection. Click any piece to view at the museum.</p>' +
     '<div class="era-real-grid" id="era-real-grid"></div>';
 
   // Insert before footer
@@ -52,7 +52,7 @@
       if (!grid) return;
       var artworks = data.artworks || [];
       if (artworks.length === 0) {
-        grid.innerHTML = '<p style="color:var(--era-dim);font-style:italic;">No museum artworks found for this era yet.</p>';
+        section.remove();
         return;
       }
 
