@@ -354,7 +354,7 @@ noscript p{ text-align:center; padding:4rem 1rem; color:var(--dim); font-style:i
       });
       if (location.hash){
         var t = document.getElementById(location.hash.slice(1));
-        if (t) t.scrollIntoView();
+        if (t) t.scrollIntoView({behavior:'instant'});
       }
     })
     .catch(function(){

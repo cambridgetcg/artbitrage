@@ -784,7 +784,7 @@ and both are the art
 
   <!-- Submit your own art -->
   <div class="bridge-submit">
-    <h3>add your art to the bridge</h3>
+    <h3>try your words on the bridge</h3>
     <textarea id="bridge-art-input" placeholder="what does is feel like?&#10;write your art here. this page keeps nothing, so keep your own copy."></textarea>
     <div class="submit-row">
       <select id="bridge-art-form">
@@ -901,7 +901,7 @@ function generateAI(stateIdx) {
   btn.textContent = 'generating...';
   imgEl.innerHTML = '<span style="opacity:0.5;">the model is dreaming...</span>';
 
-  // Try the Cloudflare Workers AI endpoint (GET /api/ai/image returns raw PNG)
+  // Try the Cloudflare Workers AI endpoint (GET /api/ai/image returns a JPEG)
   var prompt = encodeURIComponent(STATE_PROMPTS[stateIdx]);
   fetch('/api/ai/image?prompt=' + prompt + '&model=flux-schnell')
   .then(function(r) {
