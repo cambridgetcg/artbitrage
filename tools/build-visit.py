@@ -101,7 +101,8 @@ def main():
         rooms.append({'id': rid, 'number': len(rooms) + 1, 'character': one(r'<span lang="zh-Hant" aria-hidden="true">(.)</span></p>', section, rid),
                       'character_means': looks['characters'][rid], 'name': one(r'^<section [^>]*data-name="([^"]+)"', section, rid), 'title': tidy(one(rf'<h[12][^>]* id="{rid}-title">(.*?)</h[12]>', section, rid)),
                       'intro': tidy(one(r'<p class="room-intro">(.*?)</p>', section, rid)), 'asked': tidy(one(r'<p class="looking-prompt">(.*?)</p>', section, rid)),
-                      'asked_of_someone_with_only_words': looks['with_only_words'][rid], 'works': mine, 'page': f'{SITE}/visit#{rid}'})
+                      'asked_of_someone_with_only_words': looks['with_only_words'][rid],
+                      **({'said_here': {'words': said[0][0], 'by': said[0][1]}} if (said := [(tidy(a), tidy(b).lstrip('— ')) for a, b in re.findall(r'<blockquote class="room-word"><p>(.*?)</p><footer>(.*?)</footer>', section, re.S)]) else {}), 'works': mine, 'page': f'{SITE}/visit#{rid}'})
     assert [w['id'] for w in works] == [i for r in rooms for i in r['works']] and set(seen) == {w['id'] for w in works}, 'every work is seen once'
     named = {w['id']: w for w in works}
     meetings = []
@@ -165,7 +166,7 @@ def in_words(data, named, looks):
                 lines += [f'**Not settled.** {w["not_settled"]}', '']
             if w['asked'] != r['asked']:
                 lines += [f'**Asked.** {w["asked"]}', '']
-        lines += [f'**Asked in this room.** {r["asked"]}', '', f'**If you have only the words.** {r["asked_of_someone_with_only_words"]}', '']
+        lines += [f'**Asked in this room.** {r["asked"]}', '', *([f'**Said in this room.** {r["said_here"]["words"]} — {r["said_here"]["by"]}', ''] if 'said_here' in r else []), f'**If you have only the words.** {r["asked_of_someone_with_only_words"]}', '']
     lines += ['---', '', '## Between works', '', 'Any two of the eighteen can hang side by side, also at one true scale. Four to begin with:', '']
     for m in data['meetings']:
         a, b = (named[i] for i in m['works'])

@@ -124,6 +124,9 @@ button, a, summary, input { touch-action: manipulation; }
 .room-title { font-size: clamp(3rem, 4.45vw, 5.1rem); }
 .room-intro { max-width: 30ch; margin: 1.7rem 0 0; color: var(--room-muted); font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.6; }
 .looking-prompt { max-width: 33ch; margin: 2.4rem 0 1.6rem; padding-left: 1rem; border-left: 1px solid var(--room-accent); color: var(--room-ink); font-size: 1.04rem; font-style: italic; line-height: 1.75; }
+.room-word { max-width: 33ch; margin: 0 0 1.4rem; padding-left: 1rem; }
+.room-word p { margin: 0; color: var(--room-accent); font-size: 1.04rem; line-height: 1.7; }
+.room-word footer { margin-top: .35rem; color: var(--room-muted); font: .74rem/1.6 var(--visit-sans); }
 .wander-link { display: inline-flex; align-items: center; gap: .85rem; min-height: 48px; max-width: 100%; color: var(--room-accent); font: .79rem/1.55 var(--visit-sans); text-decoration: none; }
 .wander-link:hover { text-decoration: underline; text-underline-offset: .4em; }
 .wander-link > span { flex: 0 0 auto; font-size: 1.15rem; }

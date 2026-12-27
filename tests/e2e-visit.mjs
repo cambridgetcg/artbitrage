@@ -84,6 +84,8 @@ for (const work of visit.works) {
     assert.ok(inWords.includes(place.words) && html.includes(`assets/visit/looks/${file}`), `${file} is on the page and in words`);
   }
 }
+assert.deepEqual(visit.rooms.at(-1).said_here, { words: 'What you get is yours. Not getting it is part of getting it.', by: 'Aleא' }, 'the word on the wall of the last room keeps its name');
+assert.ok(inWords.includes('Not getting it is part of getting it. — Aleא'));
 new Script(script);
 assert.doesNotMatch(script, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b/);
 assert.doesNotMatch(script, /\bnew\s+(?:window\.)?(?:AudioContext|webkitAudioContext)\b|\bcreateOscillator\s*\(/, 'the local soundtrack replaces realtime synthesis');

@@ -13,7 +13,7 @@
   "/data/depths.json": "a03c5304f3004890a015c5edc341c2c12a1d0820a3eff4d31e88b40470d39693",
   "/data/feelings.json": "5ef4cb92033d0a7d6937393bb150a5121c37baae0feede4ca64491f405ad1a3f",
   "/data/library.json": "ab7eb3a4477228d97b45104dc24f1fe9b68b1c95ce8f6e9eb2371b67b0c0e771",
-  "/data/visit.json": "69f51866cff78b76c78ae1a513c66c68625b6b06234f3a53432524e430eb3b72",
+  "/data/visit.json": "bf306cf770e945d6c528eb16f6b2eb8185e4f3e52f0a9922c3c5ce356e65027d",
   "/era-catalog.json": "73856922783f8b07c03b1ea71c84dac448ede3cb6f0dce0d79f4b221ae97b432",
   "/manifest.json": "44b61eb4743dbeddd781488fa98635bf591d3851f10bf38c0e4c4129c345a4b6",
   "/pairings.json": "a70724df8746bfa2541b9e11c8f3f4ca1c53b35ebdbf40a25e0dec4520e17c02",
@@ -1726,8 +1726,8 @@
     "content-type": "application/json",
     "x-artbitrage-route": "rooms.visit.room"
    },
-   "body_sha256": "2ac48881f2d0007af9b1c34e735930fade87f97069281442f7a349389b7b84ed",
-   "body_bytes": 16970,
+   "body_sha256": "ec054f93e7e1bad46921a616b09319a9038755e62be24424efe24f2b69e11330",
+   "body_bytes": 17095,
    "body_preview": "{\n  \"schema\": \"artbitrage.visit/1\",\n  \"room\": {\n    \"id\": \"signs\",\n    \"number\": 6,\n    \"character\": \"字\",\n    \"character_means\": \"a written character\",\n    \"name\": \"Before reading\",\n    \"title\": \"Someone meant something here.\",\n    \"intro\":",
    "reads": [
     "/data/visit.json"

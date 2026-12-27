@@ -387,6 +387,8 @@ More: [Has it been cracked? National Geographic, 4 December 2026](https://www.na
 
 **Asked in this room.** Look at the signs above the bull. What do you do when you can’t read?
 
+**Said in this room.** What you get is yours. Not getting it is part of getting it. — Aleא
+
 **If you have only the words.** You could write a reading of the signs above the bull, and it might sound right. How would anyone tell?
 
 ---
