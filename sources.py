@@ -50,7 +50,6 @@ import urllib.request
 import urllib.parse
 import ssl
 import hashlib
-import time
 import datetime
 from pathlib import Path
 
@@ -547,7 +546,7 @@ if __name__ == "__main__":
                 print()
     
     # Save results
-    output_file = fetcher.cache_dir / f"search-{query}-{int(time.time())}.json"
+    output_file = fetcher.cache_dir / f"search-{query}.json"
     with open(output_file, "w") as f:
         json.dump(results, f, indent=2)
     print(f"  Results saved to: {output_file}")

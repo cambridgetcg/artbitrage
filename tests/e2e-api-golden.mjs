@@ -210,7 +210,7 @@ const options = path => ({ method: 'OPTIONS', path });
 const FUN = ['/api/fun/joke', '/api/fun/dad', '/api/fun/cat', '/api/fun/useless', '/api/fun/trivia', '/api/fun/pokemon', '/api/fun/yesno', '/api/fun/advice', '/api/fun/quote',
   '/api/anime/top', '/api/anime/search', '/api/anime/search?q=frieren', '/api/anime/quote', '/api/anime/season', '/api/ghibli/films', '/api/ghibli/locations', '/api/games/trivia'];
 const PLAY_AI = ['/api/play/haiku', '/api/play/koan', '/api/play/poem', '/api/play/limerick', '/api/play/riddle', '/api/play/fungal-haiku', '/api/play/mycelial-koan', '/api/play/decompose', '/api/play/decompose?q=doubt', '/api/fungi/wisdom'];
-const AI = ['/api/ai/generate', '/api/ai/generate?prompt=hello&model=llama3', '/api/ai/generate?model=nope', '/api/ai/love', '/api/ai/embed', '/api/ai/embed?text=hi', '/api/ai/image', '/api/ai/image?prompt=x',
+const AI = ['/api/ai/generate', '/api/ai/generate?prompt=hello&model=mistral-small', '/api/ai/generate?model=nope', '/api/ai/love', '/api/ai/embed', '/api/ai/embed?text=hi', '/api/ai/image', '/api/ai/image?prompt=x',
   '/api/art/generate', '/api/art/generate?form=light&gap=g&bridge=b&awakening=a', '/api/nen/art', '/api/nen/art?type=conjurer', '/api/nen/combat/generate', '/api/nen/combat/generate?type=enhancer&vow=vow&threat=ai&name=Test',
   '/api/pipeline/enrich?id=a1bd700a06c1'];
 const VERTICALS = {
@@ -324,10 +324,10 @@ async function runCase(dispatch, c) {
   // under the frozen clock, so budget headers never depend on case order.
   const AI_BUDGET = sqliteD1();
   if (c.spent) {
-    // A day whose budget is already used up: one unit and one image, with caps of one each.
-    AI_BUDGET._db.exec("CREATE TABLE ai_budget (day TEXT NOT NULL, class TEXT NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (day, class)); INSERT INTO ai_budget VALUES ('2026-10-18', 'text', 1), ('2026-10-18', 'image', 1);");
+    // A day whose budget is already used up: four units (one run of the default text model) and one image, with caps to match.
+    AI_BUDGET._db.exec("CREATE TABLE ai_budget (day TEXT NOT NULL, class TEXT NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (day, class)); INSERT INTO ai_budget VALUES ('2026-10-18', 'text', 4), ('2026-10-18', 'image', 1);");
   }
-  const env = { ASSETS, AI: fixtureAI(c.ai || 'live'), AI_BUDGET, AI_RUNS_PER_MINUTE: '1000000', ...(c.spent ? { AI_TEXT_UNITS_PER_DAY: '1', AI_IMAGES_PER_DAY: '1' } : {}), ...(c.kv === 'none' ? {} : { PEBBLES: memoryKV(KV_SEED) }), ...(c.env || {}) };
+  const env = { ASSETS, AI: fixtureAI(c.ai || 'live'), AI_BUDGET, AI_RUNS_PER_MINUTE: '1000000', ...(c.spent ? { AI_TEXT_UNITS_PER_DAY: '4', AI_IMAGES_PER_DAY: '1' } : {}), ...(c.kv === 'none' ? {} : { PEBBLES: memoryKV(KV_SEED) }), ...(c.env || {}) };
   const init = { method: c.method };
   if (c.method === 'POST') {
     init.headers = { 'Content-Type': c.contentType || 'application/json' };

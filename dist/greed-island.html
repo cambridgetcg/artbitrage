@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>卡書 THE CARD BOOK — greed island · ARTBITRAGE</title>
-<meta name="description" content="Say the word. A Greed Island homage: 100 designated slots for restricted masterpiece cards (30 designated so far), free slots drawn from the 64,000-card cycle. Love is the strongest Nen.">
+<meta name="description" content="Say the word. A Greed Island homage: 100 designated slots for restricted masterpiece cards (30 designated so far), free slots drawn from 28,000 cards. Love is the strongest Nen.">
 <meta property="og:title" content="卡書 THE CARD BOOK · greed island · ARTBITRAGE">
 <meta property="og:description" content="100 designated slots. 30 masterpieces bound so far. Say「Book」.">
 <meta property="og:image" content="/art/artic-under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-also-known.jpg">
@@ -368,7 +368,7 @@ document.addEventListener('error', function(e){
   <div class="counts">
     <span>designated slots <b>100</b></span>
     <span>bound so far <b>30</b></span>
-    <span>free-slot cards <b>64,000+</b></span>
+    <span>free-slot cards <b>28,000</b></span>
     <span>transform limit <b>SS-1 · S-3 · A-10 · B-30</b></span>
   </div>
 </header>
@@ -397,7 +397,7 @@ document.addEventListener('error', function(e){
       <div class="rule">
         <span class="r-no">rule iii</span>
         <h3>Free slots<span class="cjk" lang="zh">自由</span></h3>
-        <p>Beyond the designated hundred, the book holds free-slot cards — drawn from the 64,000-piece cycle that never stops writing. Draw as many as you like.</p>
+        <p>Beyond the designated hundred, the book holds free-slot cards — drawn from the 28,000 pieces in the collection. Draw as many as you like.</p>
       </div>
       <div class="rule">
         <span class="r-no">rule iv</span>
@@ -1013,7 +1013,7 @@ mid-18th century · Art Institute of Chicago<br>
 
     <div class="drawbar rise">
       <button type="button" id="draw">draw 6 cards</button>
-      <span class="note">each draw reaches into 64,000+ pieces the engine has written · nen type assigned by the card itself</span>
+      <span class="note">each draw reaches into 28,000 pieces the engine has written · nen type assigned by the card itself</span>
     </div>
     <p class="draw-status" id="draw-status" role="status"></p>
     <div class="freegrid" id="freegrid" aria-live="off"></div>
@@ -1101,7 +1101,7 @@ mid-18th century · Art Institute of Chicago<br>
       status = document.getElementById('draw-status');
   document.getElementById('draw').addEventListener('click', function(){
     status.textContent = 'reaching into the cycle…';
-    fetch('/api/art?limit=6&offset=' + Math.floor(Math.random() * 60000))
+    fetch('/api/art?limit=6&offset=' + Math.floor(Math.random() * 28000))
       .then(function(r){ return r.json(); })
       .then(function(d){
         var pieces = (d && (d.pieces || d.art || d.items)) || [];

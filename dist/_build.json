@@ -1,8 +1,8 @@
 {
  "schema": "artbitrage.build/1",
- "built_at": "2026-12-27T22:29:28.326Z",
+ "built_at": "2026-12-27T22:46:50.959Z",
  "source_commit": {
-  "sha": "2e07beb7d34b46d1a5fe6c3b588ff81429d34ade",
+  "sha": "d73bc5f98ece333d1b6b57c208ba16ea40c1bbdf",
   "collection_uncommitted": false
  },
  "collection": {
@@ -566,7 +566,7 @@
   "/data/collection/pages/00279.json": "f7f5324a12ced283686d64b03e509db08b29eb210af7a2aa08269cf40eeae5af",
   "/data/collection/pages/00280.json": "2bf194f996fa664f4a00710c4e82c34289d9052d09e3eac8867b729c72122179",
   "/data/collection/pages/00281.json": "8e017731158a67d9f6a2573ad4385b0fe1a50d7f7558278f41ea83efd7cfddde",
-  "/data/collection/summary.json": "850633e71cd6a0042ac50ba7677319a0a8055413cdf52575fd6f05c901fb30cf"
+  "/data/collection/summary.json": "8b1f33d4e9388b55c34ba361b8076089bded63bcc3b956452519522bac73536b"
  },
  "note": "Written by node tools/build-dist.mjs. Functions are compiled from the root functions/ directory at deploy time and are not part of dist/."
 }

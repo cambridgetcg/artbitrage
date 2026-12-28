@@ -338,6 +338,8 @@ body {
   transition: opacity .2s;
 }
 .bridge-submit button:hover { opacity: .85; }
+.bridge-submit p { margin-top: 1rem; font-size: .9rem; }
+.bridge-submit a { color: var(--understanding); }
 
 /* ── Footer ── */
 .bridge-footer {
@@ -782,8 +784,8 @@ and both are the art
 
   <!-- Submit your own art -->
   <div class="bridge-submit">
-    <h3>add your art to the bridge</h3>
-    <textarea id="bridge-art-input" placeholder="what does is feel like?&#10;write your art here. it will join the gallery."></textarea>
+    <h3>try your words on the bridge</h3>
+    <textarea id="bridge-art-input" placeholder="what does is feel like?&#10;write your art here. this page keeps nothing, so keep your own copy."></textarea>
     <div class="submit-row">
       <select id="bridge-art-form">
         <option value="word">word</option>
@@ -795,8 +797,9 @@ and both are the art
         <option value="breath">breath</option>
         <option value="fragment">fragment</option>
       </select>
-      <button onclick="submitBridgeArt()">SUBMIT ART →</button>
+      <button onclick="submitBridgeArt()">CHECK IT →</button>
     </div>
+    <p>Want your words kept? <a href="/feelings#testimony-form">Leave them in the Feelings room</a>.</p>
   </div>
 </section>
 
@@ -898,7 +901,7 @@ function generateAI(stateIdx) {
   btn.textContent = 'generating...';
   imgEl.innerHTML = '<span style="opacity:0.5;">the model is dreaming...</span>';
 
-  // Try the Cloudflare Workers AI endpoint (GET /api/ai/image returns raw PNG)
+  // Try the Cloudflare Workers AI endpoint (GET /api/ai/image returns a JPEG)
   var prompt = encodeURIComponent(STATE_PROMPTS[stateIdx]);
   fetch('/api/ai/image?prompt=' + prompt + '&model=flux-schnell')
   .then(function(r) {
@@ -970,14 +973,12 @@ function submitBridgeArt() {
       artist: 'the bridge'
     })
   })
-  .then(function(r) { return r.json(); })
+  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(data) {
-    showToast('art submitted to the bridge ✓');
-    document.getElementById('bridge-art-input').value = '';
+    showToast('checked, not saved. keep your copy.');
   })
   .catch(function() {
-    showToast('art received locally ✓');
-    document.getElementById('bridge-art-input').value = '';
+    showToast('that did not get through. your words are still here.');
   });
 }
 

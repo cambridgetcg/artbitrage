@@ -21,8 +21,6 @@ export const AI_BUDGET_DEFAULTS = Object.freeze({
 
 // Units per run, by model. Unknown text models are weighed as large.
 export const MODEL_UNITS = Object.freeze({
-  '@cf/meta/llama-3.2-3b-instruct': 1,
-  '@cf/google/gemma-2b-it-lora': 1,
   '@cf/mistral/mistral-7b-instruct-v0.2-lora': 1,
   '@cf/baai/bge-m3': 1,
   '@cf/baai/bge-small-en-v1.5': 1,
@@ -32,11 +30,8 @@ export const MODEL_UNITS = Object.freeze({
   '@cf/meta/llama-4-scout-17b-16e-instruct': 4,
   '@cf/mistralai/mistral-small-3.1-24b-instruct': 4,
   '@cf/qwen/qwen2.5-coder-32b-instruct': 4,
-  '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b': 6,
-  '@cf/qwen/qwq-32b': 6,
   '@cf/openai/gpt-oss-120b': 6,
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast': 8,
-  '@cf/nvidia/nemotron-3-120b-a12b': 8,
 });
 const UNKNOWN_TEXT_UNITS = 8;
 const IMAGE_MODELS = new Set(Object.values(AI_MODELS.image));

@@ -221,7 +221,7 @@ export function getStats(artList) {
   for (const a of artList) {
     const f = a.form || 'unknown';
     forms[f] = (forms[f] || 0) + 1;
-    for (const s of [a.from_state, a.to_state]) { if (s) states[s] = (states[s] || 0) + 1; }
+    for (const s of new Set([a.from_state, a.to_state])) { if (s) states[s] = (states[s] || 0) + 1; }
     if (a.gap) gaps.add(a.gap);
   }
   return { total_pieces: artList.length, unique_forms: Object.keys(forms).length, unique_gaps: gaps.size, forms, states };

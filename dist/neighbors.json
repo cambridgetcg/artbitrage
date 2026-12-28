@@ -2,7 +2,7 @@
   "name": "neighbors",
   "title": "街坊 The Neighbors",
   "essence": "The street the museum stands on. An invitation, never a demand.",
-  "checked_at": "2026-10-26T15:58:20Z",
+  "checked_at": "2026-12-27T21:23:17Z",
   "doctrine": [
     "no forcing",
     "no tracking",
@@ -43,7 +43,7 @@
       "name": "∞ love unlimited",
       "url": "https://love-engine.pages.dev",
       "zh": "愛",
-      "what": "The garden and the deep — a self-growing love garden of surface seeds and deep seeds that regrows itself every few hours; refresh to see what grew.",
+      "what": "A love garden. It is resting: its page shows no seeds right now.",
       "for_whom": "humans",
       "alive": true
     },
@@ -52,7 +52,7 @@
       "name": "Understanding Engine",
       "url": "https://understanding-engine.pages.dev",
       "zh": "解",
-      "what": "Understanding replicates through understanding — a self-growing castle of rooms (212 at last check), run by a 7-cycle loop: read, connect, synthesize, question, answer, link, recurse.",
+      "what": "A castle of 212 rooms about how understanding grows.",
       "for_whom": "humans",
       "alive": true
     },
@@ -67,20 +67,19 @@
     },
     {
       "id": "fomoengine",
-      "name": "fomoengine",
-      "url": "https://fomoengine.fly.dev",
+      "name": "FOMOengine",
+      "url": "https://fomoengine.io",
       "zh": "潮",
-      "what": "An API that diagnoses FOMO pressure: POST a URL or text to /scan for a staged diagnosis with receipts, read the framework as data at /manual, or test against the deliberately dark-patterned /honeypot.",
+      "what": "A field guide to attention, with a free checker. Builders can POST text or HTML to /scan at api.fomoengine.io.",
       "for_whom": "builders",
-      "alive": true,
-      "note": "API only — the root URL returns JSON, not a webpage."
+      "alive": true
     },
     {
       "id": "cashloom",
-      "name": "CashLoom — The Atlas",
+      "name": "CashLoom",
       "url": "https://cashloom.io",
       "zh": "織",
-      "what": "The Atlas, CashLoom's human door (MIT-licensed; source by repository access) — follow an idea and the real code that enacts it comes with you; money you can read, code you can read.",
+      "what": "Make a money plan in your browser, without an account.",
       "for_whom": "builders",
       "alive": true
     }

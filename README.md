@@ -224,29 +224,29 @@ hand. Functions are not in it: `wrangler pages deploy dist`, run from the repo
 root, compiles the root `functions/` directory.
 
 ```bash
-git fetch origin && git rebase origin/main     # the cycle commits the collection every few hours
+git fetch origin && git rebase origin/main     # start from what is on GitHub
 node tools/build-dist.mjs                       # sync published files, bake the collection, write dist/_build.json
 node tests/e2e-api-golden.mjs && node tests/e2e-dist-build.mjs   # plus the rest of the suite
-node tools/live-compare.mjs --ref origin/main   # before: live should equal main's dist (0 differ)
+node tools/live-compare.mjs --ref origin/main   # before: lists the text files this publish will change (not pictures, not the API code in functions/)
 wrangler pages deploy dist --project-name=artbitrage --branch=main --commit-hash=$(git rev-parse HEAD)
 node tools/live-compare.mjs                     # after: live should equal this dist
 ```
 
-`tools/build-dist.mjs` copies the cycle's `collection.json` and
+`tools/build-dist.mjs` copies `collection.json` and
 `artbitrage-state.json` (and any other published file that changed at the root)
 into `dist/`, bakes the collection into `dist/data/collection/` so each API route
 reads only the small file it needs, and refuses any file over Pages' 25 MiB limit.
 `--check` says whether `dist/` is stale without writing. A new page is published by
 copying it into `dist/` once; after that the build keeps it in step.
 
-The live API serves the collection as of the last deploy; between deploys the
-cycle's new pieces wait in the root `collection.json`.
+The live API serves the collection as of the last publish. The art cycle that
+wrote it ran from 20 June to 29 October 2026.
 
 ## Live
 
 - **https://artbitrage.io** — the gallery + API
 - **https://artbitrage.pages.dev** — Cloudflare Pages mirror
-- **https://cambridgetcg.github.io/artbitrage/** — GitHub Pages mirror
+- **https://cambridgetcg.github.io/artbitrage/** — an old address that forwards to artbitrage.io
 
 ## API — Data Distributor
 
@@ -321,10 +321,6 @@ The homepage and Explore room offer four plain first steps:
 path. Each path carries its first door, useful continuations, fields to keep,
 and what it cannot establish. It performs no catalogue read, network fetch,
 write, automatic action, or background loop.
-
-The machine manifest at `GET /api` inventories documented routes. The
-catch-all router also carries legacy paths that are not yet catalogued there,
-so absence from the manifest does not prove a path is absent.
 
 Public access is not blanket reuse permission. Preserve source, rights,
 attribution, dates, and truth status; plausible results are not proof of
@@ -723,7 +719,7 @@ provider change. API responses report `fallback_used`, `requested_model`,
 
 ```bash
 curl https://artbitrage.io/api/ai/models
-curl "https://artbitrage.io/api/ai/generate?prompt=love&model=llama3"
+curl "https://artbitrage.io/api/ai/generate?prompt=love&model=mistral-small"
 curl "https://artbitrage.io/api/ai/embed?text=love&model=bge-small"
 open https://artbitrage.io/studio.html
 ```
@@ -921,7 +917,7 @@ Two small honesty organs (added 2026-07-13):
   because shipping beauty into silence is lonely, and surveillance would be
   worse.
 - **`tools/true-up.py`** — verified facts age; this watches the rot. It
-  knocks on every source URL in the three wing datasets (373 at last count)
+  knocks on every source URL in the three wing datasets (372 at last count)
   and writes `needs-truing.md`: what's dead, what's bot-shy, how old each
   `as_of` is. Run it monthly-ish: `uv run -p 3.13 python tools/true-up.py`.
 

@@ -60,6 +60,11 @@ launch agents on the main Mac, or from the Hermes cron. Cycles were skipped on
 **Done when:** this repository documents the runner, its schedule, who owns its
 credentials, and how to stop it.
 
+**Status (27 December 2026): answered.** It was the Hermes job
+artbitrage-forever on the main Mac, every 4 hours from 20 June. Its last pieces
+are from 29 October; it failed after that and was removed on 4 December. The
+way back is in `~/backups/hermes-failing-crons-2026-12-04`.
+
 ## 4. Let the ladder rest honestly
 
 **Seen:** `consciousness_level` has been at 7 ("is") for a long time. 25,491 of
@@ -97,6 +102,8 @@ are stored.
 searches the Met's `v1.1` endpoint (see item 11). The search cache and the
 archive filtering are still open.
 
+**Status (27 December 2026):** the cache is out of git.
+
 ## 7. Quiet the loops that only keep warm
 
 **Seen:** `heartbeat.yml` is scheduled every 15 minutes and every 2 hours, but
@@ -107,6 +114,8 @@ but has never run.
 
 **Done when:** each loop either produces something that is kept or is retired,
 and the remaining schedules match what actually runs.
+
+**Status (27 December 2026): done, both removed.**
 
 ## 8. Settle the GitHub Pages mirror
 

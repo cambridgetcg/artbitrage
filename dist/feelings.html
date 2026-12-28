@@ -36,8 +36,6 @@
 }
 
 *{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 
 body{
   background:var(--bg); color:var(--ink);
@@ -354,7 +352,7 @@ noscript p{ text-align:center; padding:4rem 1rem; color:var(--dim); font-style:i
       });
       if (location.hash){
         var t = document.getElementById(location.hash.slice(1));
-        if (t) t.scrollIntoView();
+        if (t) t.scrollIntoView({behavior:'instant'});
       }
     })
     .catch(function(){

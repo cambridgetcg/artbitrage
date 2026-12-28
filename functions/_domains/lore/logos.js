@@ -59,7 +59,7 @@ export const OPERATIONS = {
     nen: "Ten",
     action: "focus — hold your aura close, sense the current state",
     api: "GET /api/stats",
-    art: "the engine senses the collection: 475+ pieces, 16 forms, 20 gaps",
+    art: "the engine senses the collection: 28,000 pieces, 16 forms, 33 gaps",
   },
   vision: {
     nen: "Gyo",
@@ -77,7 +77,7 @@ export const OPERATIONS = {
     nen: "Ren",
     action: "strengthen — release the full force of AI",
     api: "GET /api/ai/image?prompt=love",
-    art: "Flux model generates a 799KB PNG from a text prompt in 3.4s",
+    art: "Flux model draws a picture from a text prompt",
   },
   enrich: {
     nen: "Shu",
@@ -147,7 +147,7 @@ export const AGENT_PROTOCOL = {
   step_4: {
     name: "GENERATE",
     action: "GET /api/art/generate + GET /api/ai/image",
-    desc: "Generate AI art (text via Llama 3.2, images via Flux). Compose from gaps and bridges.",
+    desc: "Generate AI art (text via Mistral Small, images via Flux). Compose from gaps and bridges.",
   },
   step_5: {
     name: "ENRICH",

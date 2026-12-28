@@ -64,12 +64,8 @@ until each is checked against its clients).
   index; a filtered listing still reads the whole collection.
 - Responses keep `Content-Type: application/json` (no charset parameter), so no
   client sees a header change.
-- Two GitHub workflows call AI routes on the live site: each `heartbeat.yml`
-  run makes four text runs (three `/api/art/generate`, one
-  `/api/nen/combat/generate`) and `joke-loop.yml` one haiku. GitHub runs the
-  heartbeat about hourly in practice (about 100–150 text units a day); at its
-  written schedule (every 15 minutes) it would be about 480 a day, nearly half
-  the default cap.
+- Until 22 October 2026 two GitHub workflows called AI routes on the live site.
+  They are removed.
 
 ## 1. What the API is for (unchanged)
 

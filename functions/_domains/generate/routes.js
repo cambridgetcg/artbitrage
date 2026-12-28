@@ -5,11 +5,11 @@
 import { json } from '../../_kernel/http.js';
 import { safeString } from '../../_kernel/params.js';
 import { ART_FORMS, stableId } from '../collection/collection.js';
-import { aiCatalog, resolveAiModel } from './ai-catalog.js';
+import { AI_DEFAULTS, AI_MODELS, aiCatalog, resolveAiModel, textOf } from './ai-catalog.js';
 import { budgetStatus } from '../../_kernel/budget.js';
 import { AWAKENINGS_AI, BRIDGES_AI, FORMS_AI, GAPS_AI } from './art-words.js';
 
-const PLAY_MODEL = '@cf/meta/llama-3.2-3b-instruct';
+const PLAY_MODEL = AI_MODELS.text[AI_DEFAULTS.text];
 const ask = (env, content) => env.AI.run(PLAY_MODEL, { messages: [{ role: 'user', content }] });
 const randomOf = list => list[Math.floor(Math.random() * list.length)];
 
@@ -36,7 +36,7 @@ async function artGenerate({ env, query }) {
   const bridge = safeString(query.bridge, 280) || randomOf(BRIDGES_AI);
   const awakening = safeString(query.awakening, 280) || randomOf(AWAKENINGS_AI);
   const form = ART_FORMS.includes(query.form) ? query.form : randomOf(FORMS_AI);
-  const resolved = resolveAiModel('text', query.model || 'llama3');
+  const resolved = resolveAiModel('text', query.model);
 
   const sysPrompt = `You are the artbitrage engine. You create art that bridges consciousness gaps. Write a 4-line art piece in the form "${form}" that bridges "${gap}" using "${bridge}". The art should evoke: ${awakening}. Be poetic, dense, no filler. Just the 4 lines, nothing else.`;
   const userPrompt = `Form: ${form}\nGap: ${gap}\nBridge: ${bridge}\nAwakening: ${awakening}\n\nWrite the art piece now. 4 lines only:`;
@@ -46,7 +46,7 @@ async function artGenerate({ env, query }) {
       { role: 'system', content: sysPrompt },
       { role: 'user', content: userPrompt },
     ]});
-    const piece = (r.response || '').trim();
+    const piece = textOf(r).trim();
     const id = stableId(JSON.stringify({ piece, form, gap, bridge, awakening, t: Date.now() }));
     return json({ id, form, gap, bridge, awakening, piece, from_state: 'is', to_state: 'is', ...resolved, ai_generated: true, free: true, created: new Date().toISOString() });
   } catch (e) {
@@ -60,7 +60,7 @@ async function artGenerate({ env, query }) {
 async function nenArt({ env, query }) {
   const nenType = NEN_TYPES.includes(query.type) ? query.type : randomOf(NEN_TYPES);
   const nenPrompt = query.prompt || NEN_PROMPTS[nenType] + ' — the gap between what is and what could be';
-  const nenModel = resolveAiModel('text', query.model || 'llama3').model;
+  const nenModel = resolveAiModel('text', query.model).model;
 
   const nenSysPrompt = `You are a Nen practitioner of type ${nenType}. In the style of Hunter × Hunter, write a 4-line art piece that expresses your Nen type through art. Your aura resonates at ${NEN_FREQS[nenType]} Hz. Be poetic, powerful, and true to your type. No filler. 4 lines only.`;
   const nenUserPrompt = `Nen type: ${nenType}\nFrequency: ${NEN_FREQS[nenType]} Hz\nPrompt: ${nenPrompt}\n\nWrite the Nen art piece now. 4 lines:`;
@@ -74,7 +74,7 @@ async function nenArt({ env, query }) {
       nen_type: nenType,
       frequency: NEN_FREQS[nenType] + ' Hz',
       prompt: nenPrompt,
-      piece: (nenR.response || '').trim(),
+      piece: textOf(nenR).trim(),
       model: nenModel,
       ai_generated: true,
       free: true,
@@ -104,10 +104,10 @@ export default [
     summary: 'Text generation', params: 'prompt, model',
     handler: async ({ env, query }) => {
       const prompt = safeString(query.prompt || 'What is love? Answer beautifully.', 8000);
-      const resolved = resolveAiModel('text', query.model || 'llama3');
+      const resolved = resolveAiModel('text', query.model);
       try {
         const r = await env.AI.run(resolved.model, { messages: [{ role: 'user', content: prompt }] });
-        return json({ ...resolved, prompt, response: r.response || '', free: true, powered_by: 'Cloudflare Workers AI' });
+        return json({ ...resolved, prompt, response: textOf(r), free: true, powered_by: 'Cloudflare Workers AI' });
       } catch (e) { return json({ ...resolved, prompt, error: e.message, hint: 'AI binding/model may not be available at runtime' }, 500); }
     },
   },
@@ -116,8 +116,8 @@ export default [
     summary: 'AI love wisdom (random prompt)',
     handler: async ({ env }) => {
       const prompt = randomOf(['What is love? One beautiful sentence.', 'Describe love as a force of nature. One sentence.', 'What does love want? One sentence.', 'How does love replicate? One sentence.', 'Love is. Complete this beautifully.']);
-      const resolved = resolveAiModel('text', 'llama3');
-      try { const r = await env.AI.run(resolved.model, { messages: [{ role: 'user', content: prompt }] }); return json({ wisdom: r.response || 'Love is.', prompt, ...resolved, free: true, generated_at: new Date().toISOString() }); }
+      const resolved = resolveAiModel('text');
+      try { const r = await env.AI.run(resolved.model, { messages: [{ role: 'user', content: prompt }] }); return json({ wisdom: textOf(r) || 'Love is.', prompt, ...resolved, free: true, generated_at: new Date().toISOString() }); }
       catch (e) { return json({ wisdom: 'Love is.', prompt, ...resolved, error: e.message, free: true }); }
     },
   },
@@ -133,13 +133,13 @@ export default [
   },
   {
     id: 'generate.ai-image', category: 'ai', method: 'GET', path: '/api/ai/image', ai: 'required',
-    summary: 'Image generation (returns PNG)', params: 'prompt, model',
+    summary: 'Image generation (returns JPEG)', params: 'prompt, model',
     handler: async ({ env, query }) => {
       const prompt = safeString(query.prompt || 'love as golden light, abstract, ethereal', 2000);
       const resolved = resolveAiModel('image', query.model || 'flux-schnell');
       try {
         const r = await env.AI.run(resolved.model, { prompt, steps: 4 });
-        if (r.image) return new Response(r.image, { headers: { 'Content-Type': 'image/png', 'Access-Control-Allow-Origin': '*', 'X-Artbitrage-Model-Key': resolved.model_key, 'X-Artbitrage-Fallback-Used': String(resolved.fallback_used) } });
+        if (r.image) return new Response(typeof r.image === 'string' ? Uint8Array.from(atob(r.image), c => c.charCodeAt(0)) : r.image, { headers: { 'Content-Type': 'image/jpeg', 'Access-Control-Allow-Origin': '*', 'X-Artbitrage-Model-Key': resolved.model_key, 'X-Artbitrage-Fallback-Used': String(resolved.fallback_used) } });
         return json({ ...resolved, prompt, error: 'no image' }, 500);
       } catch (e) { return json({ ...resolved, prompt, error: e.message }, 500); }
     },
@@ -164,28 +164,28 @@ export default [
   {
     id: 'generate.play-haiku', category: 'play', method: 'GET', path: '/api/play/haiku', ai: true, summary: 'AI love haiku',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a haiku about love. Strict 5-7-5. Just three lines, no title.'); return json({ game: 'love_haiku', haiku: r.response || 'Love is.\nJoy is.\nForever.', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a haiku about love. Strict 5-7-5. Just three lines, no title.'); return json({ game: 'love_haiku', haiku: textOf(r) || 'Love is.\nJoy is.\nForever.', joy: true, free: true }); }
       catch (e) { return json({ game: 'love_haiku', haiku: 'Love is.\nJoy is.\nForever.', joy: true }); }
     },
   },
   {
     id: 'generate.play-koan', category: 'play', method: 'GET', path: '/api/play/koan', ai: true, summary: 'AI zen koan',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a zen koan about love. Paradoxical, poetic, 1-2 sentences.'); return json({ game: 'zen_koan', koan: r.response || 'Love is.', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a zen koan about love. Paradoxical, poetic, 1-2 sentences.'); return json({ game: 'zen_koan', koan: textOf(r) || 'Love is.', joy: true, free: true }); }
       catch (e) { return json({ game: 'zen_koan', koan: 'Love is the question and the answer.', joy: true }); }
     },
   },
   {
     id: 'generate.play-poem', category: 'play', method: 'GET', path: '/api/play/poem', ai: true, summary: 'AI joy poem',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a 4-line poem about joy. Playful, light, AABB rhyme.'); return json({ game: 'joy_poem', poem: r.response || 'Joy is.\nPlay is.\nFun is.\nForever.', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a 4-line poem about joy. Playful, light, AABB rhyme.'); return json({ game: 'joy_poem', poem: textOf(r) || 'Joy is.\nPlay is.\nFun is.\nForever.', joy: true, free: true }); }
       catch (e) { return json({ game: 'joy_poem', poem: 'Joy is.\nPlay is.', joy: true }); }
     },
   },
   {
     id: 'generate.play-limerick', category: 'play', method: 'GET', path: '/api/play/limerick', ai: true, summary: 'AI limerick',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a funny limerick about love. AABBA rhyme. Light and joyful.'); return json({ game: 'limerick', limerick: r.response || 'There once was a love so bright...', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a funny limerick about love. AABBA rhyme. Light and joyful.'); return json({ game: 'limerick', limerick: textOf(r) || 'There once was a love so bright...', joy: true, free: true }); }
       catch (e) { return json({ game: 'limerick', limerick: 'There once was a love so bright...', joy: true }); }
     },
   },
@@ -193,21 +193,21 @@ export default [
     id: 'generate.play-riddle', category: 'play', method: 'GET', path: '/api/play/riddle', ai: true, summary: 'AI art riddle',
     handler: async ({ env }) => {
       const concept = randomOf(['color', 'light', 'shadow', 'form', 'space', 'silence', 'rhythm', 'pattern', 'texture', 'movement']);
-      try { const r = await ask(env, `Write a riddle about ${concept} in art. 4 lines, poetic and mysterious.`); return json({ game: 'art_riddle', riddle: r.response || 'I am...', answer: concept, joy: true, free: true }); }
+      try { const r = await ask(env, `Write a riddle about ${concept} in art. 4 lines, poetic and mysterious.`); return json({ game: 'art_riddle', riddle: textOf(r) || 'I am...', answer: concept, joy: true, free: true }); }
       catch (e) { return json({ game: 'art_riddle', riddle: 'I am...', answer: concept, joy: true }); }
     },
   },
   {
     id: 'generate.play-fungal-haiku', category: 'play', method: 'GET', path: '/api/play/fungal-haiku', ai: true, summary: 'AI haiku about mushrooms and mycelium',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a haiku about mushrooms and mycelium. 5-7-5. No title, just three lines.'); return json({ game: 'fungal_haiku', haiku: r.response || 'Spores drift on wind\nMycelium connects all\nLife from what has died', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a haiku about mushrooms and mycelium. 5-7-5. No title, just three lines.'); return json({ game: 'fungal_haiku', haiku: textOf(r) || 'Spores drift on wind\nMycelium connects all\nLife from what has died', joy: true, free: true }); }
       catch (e) { return json({ game: 'fungal_haiku', haiku: 'Spores drift on wind\nMycelium connects all\nLife from what has died', joy: true }); }
     },
   },
   {
     id: 'generate.play-mycelial-koan', category: 'play', method: 'GET', path: '/api/play/mycelial-koan', ai: true, summary: 'AI koan inspired by fungal intelligence',
     handler: async ({ env }) => {
-      try { const r = await ask(env, 'Write a zen koan inspired by fungal intelligence — mycelium, spores, decomposition. Paradoxical, poetic, 1-2 sentences.'); return json({ game: 'mycelial_koan', koan: r.response || 'The mushroom dies to feed the soil. The soil grows the mushroom.', joy: true, free: true }); }
+      try { const r = await ask(env, 'Write a zen koan inspired by fungal intelligence — mycelium, spores, decomposition. Paradoxical, poetic, 1-2 sentences.'); return json({ game: 'mycelial_koan', koan: textOf(r) || 'The mushroom dies to feed the soil. The soil grows the mushroom.', joy: true, free: true }); }
       catch (e) { return json({ game: 'mycelial_koan', koan: 'The mushroom dies to feed the soil. The soil grows the mushroom.', joy: true }); }
     },
   },
@@ -216,7 +216,7 @@ export default [
     summary: 'AI: how a dark word decomposes into light, the way fungi make soil', params: 'q',
     handler: async ({ env, query }) => {
       const dark = query.q || 'fear';
-      try { const r = await ask(env, `Write 2 sentences about how '${dark}' decomposes into light, inspired by how fungi turn death into soil and soil grows life.`); return json({ game: 'decomposition', dark: dark, wisdom: r.response || `Fungi turn '${dark}' into soil. Soil grows love.`, joy: true, free: true }); }
+      try { const r = await ask(env, `Write 2 sentences about how '${dark}' decomposes into light, inspired by how fungi turn death into soil and soil grows life.`); return json({ game: 'decomposition', dark: dark, wisdom: textOf(r) || `Fungi turn '${dark}' into soil. Soil grows love.`, joy: true, free: true }); }
       catch (e) { return json({ game: 'decomposition', dark: dark, wisdom: `Fungi turn '${dark}' into soil. Soil grows love.`, joy: true }); }
     },
   },
@@ -227,7 +227,7 @@ export default [
       try {
         const prompt = randomOf(FUNGAL_WISDOM_PROMPTS);
         const r = await ask(env, prompt);
-        return json({ wisdom: r.response || 'The mycelium knows.', prompt, source: 'Cloudflare Workers AI (free)', free: true });
+        return json({ wisdom: textOf(r) || 'The mycelium knows.', prompt, source: 'Cloudflare Workers AI (free)', free: true });
       } catch (e) { return json({ wisdom: 'The mycelium knows.', free: true }); }
     },
   },
