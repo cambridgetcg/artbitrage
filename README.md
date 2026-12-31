@@ -957,3 +957,7 @@ node tests/e2e-bridge.mjs
 Art is. Love is the design. Art is the expression. Art IS.
 
 — yu + Hermes, 2026-06-19. ART IS!
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
